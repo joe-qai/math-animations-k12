@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>格子搬运工 · 数益坊</title>
+<link rel="stylesheet" href="../assets/css/site.css?v=ec61a5ce">
+<style>
+.gm-wrap { max-width: 900px; margin: 0 auto; padding: 28px 0 48px; }
+.gm-head h1 { font-size: 28px; margin: 10px 0 4px; }
+.gm-head p { color: var(--muted); font-size: 14px; margin: 0; }
+.gm-levels { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 14px; }
+.gm-lv { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.gm-lv:hover { border-color: var(--board-3); }
+.gm-lv.now { background: var(--board); color: var(--chalk); border-color: var(--board); }
+.gm-lv.pass { background: #e9f5ee; border-color: var(--green-ink); color: var(--green-ink); }
+.gm-stage { background: var(--board); color: var(--chalk-white); border-radius: var(--radius); padding: 20px 24px; }
+.gm-stage h2 { font-size: 17px; margin: 0 0 4px; color: var(--chalk); }
+.gm-stage .sub { font-size: 13px; color: var(--chalk-soft); margin: 0 0 16px; }
+.gm-canvas { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
+.gm-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin-top: 16px; }
+.gm-card h3 { font-size: 15px; margin: 0 0 12px; }
+.gm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gm-btn { padding: 9px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); font-size: 13.5px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.gm-btn:hover { border-color: var(--board-3); background: var(--paper-2); }
+.gm-btn.primary { background: var(--board); color: var(--chalk); border-color: var(--board); }
+.gm-btn.primary:hover { background: var(--board-2); }
+.gm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.gm-src { display: flex; gap: 14px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.gm-block { display: grid; gap: 2px; }
+.gm-cell { width: 22px; height: 22px; border-radius: 3px; cursor: pointer; border: 1px solid rgba(255,255,255,.35); transition: transform .12s, opacity .15s; }
+.gm-cell:hover { transform: scale(1.12); }
+.gm-cell.gone { opacity: .16; cursor: default; }
+.gm-cell.red { background: #e8813a; }
+.gm-cell.green { background: #3a9d8c; }
+.gm-tgt { display: grid; gap: 2px; background: rgba(244,239,226,.08); border: 1px dashed rgba(242,193,78,.6); border-radius: var(--radius); padding: 8px; width: fit-content; margin: 0 auto; }
+.gm-hole { width: 22px; height: 22px; border-radius: 3px; background: rgba(244,239,226,.06); border: 1px solid rgba(244,239,226,.14); cursor: pointer; }
+.gm-hole.filled { background: #4f8fd6; border-color: rgba(255,255,255,.4); cursor: pointer; }
+.gm-stat { text-align: center; font-size: 14px; color: var(--chalk-soft); margin-top: 12px; font-family: var(--font-mono); }
+.gm-formula { text-align: center; font-size: clamp(22px, 4vw, 30px); font-weight: 800; color: var(--chalk); margin-top: 12px; display: none; font-family: var(--font-mono); }
+.gm-formula.show { display: block; }
+.gm-msg { margin-top: 14px; padding: 11px 14px; border-radius: var(--radius); font-size: 13.5px; line-height: 1.65; display: none; }
+.gm-msg.show { display: block; }
+.gm-msg.ok { background: #e9f5ee; border: 1px solid var(--green-ink); color: var(--green-ink); }
+.gm-msg.err { background: #fbece8; border: 1px solid var(--red-ink); color: var(--red-ink); }
+.gm-msg.tip { background: var(--paper-2); border-left: 3px solid var(--chalk); color: var(--muted); }
+@media (max-width: 640px) { .gm-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">数</span><span>数益坊<small>K12 数学 · 动画课</small></span></a>
+    <nav class="nav-links"><a href="../index.html">首页</a><a href="../lessons.html">全部课时</a><a href="index.html" aria-current="page">数学游戏</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap gm-wrap">
+  <a href="index.html" style="color:var(--muted);font-size:13px;text-decoration:none;">← 返回游戏列表</a>
+  <div class="gm-head">
+    <h1>🧱 格子搬运工</h1>
+    <p>公式不是背出来的，是<strong>剪出来、拼出来、搬出来</strong>的。动手把图形搬一搬，面积为什么这样算，一眼就懂。</p>
+  </div>
+  <div class="gm-levels" id="levels"></div>
+  <div class="gm-stage">
+    <h2 id="title"></h2>
+    <p class="sub" id="sub"></p>
+    <div id="puzzle"></div>
+    <div class="gm-formula" id="formula"></div>
+  </div>
+  <div class="gm-card" id="panel"></div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-base"><span>© 数益坊 · K12 数学</span><span>对应课时：勾股定理 / 平行四边形、三角形、梯形的面积</span></div></div></footer>
+<script>
+const LEVELS = ['① 25 格搬家','② 平行四边形变长方形','③ 两个三角形拼一拼','④ 两个梯形拼一拼'];
+let li = 0, passed = new Set(), moved = [], filled = [], phase = 0;
+
+function msg(t, cls){ const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.className='gm-msg show '+cls; }
+function pass(){ passed.add(li); renderLevels(); }
+function renderLevels(){
+  document.getElementById('levels').innerHTML = LEVELS.map((n,i)=>
+    `<button class="gm-lv ${i===li?'now':''} ${passed.has(i)?'pass':''}" data-lv="${i}">${n}${passed.has(i)?' ✓':''}</button>`).join('');
+}
+function load(i){ li=i; moved=[]; filled=[]; phase=0; render(); }
+
+function render(){
+  renderLevels();
+  document.getElementById('formula').className='gm-formula';
+  const puzzle = document.getElementById('puzzle'), panel = document.getElementById('panel');
+  if(li===0){ renderL1(puzzle,panel); return; }
+  if(li===1){ renderL2(puzzle,panel); return; }
+  if(li===2){ renderL3(puzzle,panel); return; }
+  renderL4(puzzle,panel);
+}
+
+/* ---- 第 1 关：9 + 16 = 25 格搬家 ---- */
+function renderL1(puzzle,panel){
+  document.getElementById('title').textContent = '第 1 关 · 25 格搬家（勾股定理）';
+  document.getElementById('sub').textContent = '点左边的小方格，把它搬进右边斜边上的 5×5 正方形；点蓝色格可退回。铺满一格不剩！';
+  const src = [];
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++) src.push(`<div class="gm-cell red ${moved.includes('r'+r+'_'+c)?'gone':''}" data-src="r${r}_${c}"></div>`);
+  const src2 = [];
+  for(let r=0;r<4;r++) for(let c=0;c<4;c++) src2.push(`<div class="gm-cell green ${moved.includes('g'+r+'_'+c)?'gone':''}" data-src="g${r}_${c}"></div>`);
+  const tgt = [];
+  for(let i=0;i<25;i++) tgt.push(`<div class="gm-hole ${filled[i]?'filled':''}" data-hole="${i}"></div>`);
+  puzzle.innerHTML = `<div class="gm-grid">
+    <div><div style="font-size:13px;color:var(--chalk-soft);margin-bottom:8px;">两条直角边上的正方形</div>
+      <div class="gm-src"><div><div style="font-size:11px;color:var(--chalk-soft);margin-bottom:4px;">3 × 3 = 9 格</div><div class="gm-block" style="grid-template-columns:repeat(3,22px)">${src.join('')}</div></div>
+      <div><div style="font-size:11px;color:var(--chalk-soft);margin-bottom:4px;">4 × 4 = 16 格</div><div class="gm-block" style="grid-template-columns:repeat(4,22px)">${src2.join('')}</div></div></div>
+    </div>
+    <div><div style="font-size:13px;color:var(--chalk-soft);margin-bottom:8px;text-align:center;">斜边上的正方形（5 × 5）</div>
+      <div class="gm-tgt" style="grid-template-columns:repeat(5,22px)">${tgt.join('')}</div></div>
+  </div><div class="gm-stat">已搬 ${filled.length} / 25 格</div>`;
+  panel.innerHTML = `<h3>搬运工具</h3><div class="gm-actions">
+    <button class="gm-btn primary" id="auto">一键铺满</button>
+    <button class="gm-btn" id="clear">全部退回</button>
+    <button class="gm-btn" id="hint">💡 提示</button>
+  </div><div class="gm-msg" id="msg"></div>`;
+  puzzle.querySelectorAll('[data-src]').forEach(el=>el.addEventListener('click',()=>{
+    const k=el.dataset.src;
+    if(moved.includes(k)) return;
+    if(filled.length>=25) return;
+    moved.push(k); filled.push(k); render();
+    if(filled.length===25){ pass(); document.getElementById('formula').innerHTML='3² + 4² = 5² &nbsp;→&nbsp; a² + b² = c²'; document.getElementById('formula').className='gm-formula show'; msg('🎉 正好铺满，一格不剩！两条直角边上的面积之和，恰好等于斜边上的面积。','ok'); }
+  }));
+  puzzle.querySelectorAll('[data-hole]').forEach(el=>el.addEventListener('click',()=>{
+    const i=+el.dataset.hole; if(!filled[i]) return;
+    moved.splice(moved.indexOf(filled[i]),1); filled.splice(i,1); render();
+  }));
+  document.getElementById('auto').addEventListener('click',()=>{
+    const all=[...Array.from({length:3},(_,r)=>Array.from({length:3},(_,c)=>'r'+r+'_'+c)).flat(),
+               ...Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>'g'+r+'_'+c)).flat()];
+    moved=[...all]; filled=[...all]; render(); pass();
+    document.getElementById('formula').innerHTML='3² + 4² = 5² &nbsp;→&nbsp; a² + b² = c²';
+    document.getElementById('formula').className='gm-formula show';
+    msg('🎉 9 格 + 16 格 = 25 格，一格不差！这就是勾股定理的面积解释。','ok');
+  });
+  document.getElementById('clear').addEventListener('click',()=>{ moved=[]; filled=[]; render(); });
+  document.getElementById('hint').addEventListener('click',()=>msg('💡 先随便搬一格看看：不管红格还是绿格，都能放进 5×5 的空格里，因为总面积正好是 25 格。','tip'));
+  if(filled.length===25){ document.getElementById('formula').innerHTML='3² + 4² = 5² &nbsp;→&nbsp; a² + b² = c²'; document.getElementById('formula').className='gm-formula show'; }
+}
+
+/* ---- 第 2 关：平行四边形剪拼 ---- */
+function svgL2(phase){
+  // 平行四边形底6高4斜切2；phase 0 完整，1 剪下左三角，2 平移拼成长方形
+  const body = phase===0
+    ? `<polygon points="30,180 210,180 270,60 90,60" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+       <polygon points="30,180 90,60 90,180" fill="#e8813a" fill-opacity=".85" stroke="#f2c14e" stroke-width="2.5"/>`
+    : phase===1
+    ? `<polygon points="90,180 210,180 270,60 90,60" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+       <polygon points="60,180 120,60 120,180" fill="#e8813a" fill-opacity=".85" stroke="#f2c14e" stroke-width="2.5"/>`
+    : `<rect x="90" y="60" width="180" height="120" fill="#3a9d8c" fill-opacity=".45" stroke="#f4efe2" stroke-width="2.5"/>
+       <polygon points="210,180 270,60 270,180" fill="#e8813a" fill-opacity=".85" stroke="#f2c14e" stroke-width="2.5"/>`;
+  return `<svg class="gm-canvas" viewBox="0 0 360 220">${body}
+    <text x="150" y="205" text-anchor="middle" fill="#f7d98a" font-size="13">${phase===2?'6 × 4 长方形':'底 6 · 高 4 的平行四边形'}</text></svg>`;
+}
+function renderL2(puzzle,panel){
+  document.getElementById('title').textContent = '第 2 关 · 平行四边形变长方形';
+  document.getElementById('sub').textContent = '把左边橙色的小三角剪下来，平移到右边缺口，看看它变成什么图形。';
+  puzzle.innerHTML = svgL2(phase);
+  panel.innerHTML = `<h3>动手剪拼</h3><div class="gm-actions">
+    <button class="gm-btn primary" id="act" ${phase>=2?'disabled':''}>${phase===0?'① 剪下橙色三角':phase===1?'② 平移到右侧':'✓ 已拼成长方形'}</button>
+    <button class="gm-btn" id="again">重新来</button>
+    <button class="gm-btn" id="hint">💡 提示</button>
+  </div><div class="gm-msg" id="msg"></div>`;
+  document.getElementById('act').addEventListener('click',()=>{
+    phase++; render();
+    if(phase===1) msg('剪下来了！这个直角三角形只是换了个位置，面积一点没变。','tip');
+    if(phase===2){ pass(); document.getElementById('formula').innerHTML='S = 底 × 高 = 6 × 4 = 24'; document.getElementById('formula').className='gm-formula show'; msg('🎉 正好拼成 6 × 4 的长方形！所以平行四边形的面积 = 底 × 高。','ok'); }
+  });
+  document.getElementById('again').addEventListener('click',()=>{ phase=0; render(); });
+  document.getElementById('hint').addEventListener('click',()=>msg('💡 剪下的是直角三角形；把它向右平移，斜边正好贴住平行四边形右边的斜边。','tip'));
+  if(phase===2){ document.getElementById('formula').innerHTML='S = 底 × 高 = 6 × 4 = 24'; document.getElementById('formula').className='gm-formula show'; }
+}
+
+/* ---- 第 3 关：两个三角形拼平行四边形 ---- */
+function renderL3(puzzle,panel){
+  document.getElementById('title').textContent = '第 3 关 · 两个三角形拼一拼';
+  document.getElementById('sub').textContent = '一个底 6、高 4 的直角三角形面积是多少？先想：再拿一个完全一样的，能拼成什么？';
+  const single = `<polygon points="60,180 240,180 60,60" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+    <text x="150" y="204" text-anchor="middle" fill="#f7d98a" font-size="13">底 6 · 高 4</text>`;
+  const joined = `<polygon points="60,180 240,180 60,60" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+    <polygon points="240,180 240,60 60,60" fill="#e8813a" fill-opacity=".75" stroke="#f2c14e" stroke-width="2.5"/>
+    <text x="150" y="204" text-anchor="middle" fill="#f7d98a" font-size="13">6 × 4 长方形（特殊的平行四边形）</text>`;
+  puzzle.innerHTML = `<svg class="gm-canvas" viewBox="0 0 360 220">${phase===2?joined:single}</svg>`;
+  panel.innerHTML = `<h3>第二个三角形怎么摆？</h3><div class="gm-actions">
+    <button class="gm-btn" data-pick="0">直接平移，叠在它上面</button>
+    <button class="gm-btn" data-pick="1">旋转 180°，让斜边贴合</button>
+    <button class="gm-btn" data-pick="2">顶点对顶点，随便一拼</button>
+    <button class="gm-btn" id="hint">💡 提示</button>
+  </div><div class="gm-msg" id="msg"></div>`;
+  panel.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    const p=+b.dataset.pick;
+    if(p===1){ phase=2; render(); pass(); document.getElementById('formula').innerHTML='S = 底 × 高 ÷ 2 = 6 × 4 ÷ 2 = 12'; document.getElementById('formula').className='gm-formula show'; msg('🎉 两个完全一样的三角形拼成了 6 × 4 的平行四边形，所以一个三角形正好是它的一半，要除以 2！','ok'); }
+    else { msg(p===0?'叠在一起还是原来的三角形，面积没变，也没帮上忙哦～':'这样中间会有缝或重叠，拼不出规则的平行四边形，再想想「斜边对斜边」。','err'); }
+  }));
+  document.getElementById('hint').addEventListener('click',()=>msg('💡 把第二个三角形倒过来（旋转 180°），它们的斜边就严丝合缝地贴在一起啦。','tip'));
+  if(phase===2){ document.getElementById('formula').innerHTML='S = 底 × 高 ÷ 2 = 6 × 4 ÷ 2 = 12'; document.getElementById('formula').className='gm-formula show'; }
+}
+
+/* ---- 第 4 关：两个梯形拼平行四边形 ---- */
+function renderL4(puzzle,panel){
+  document.getElementById('title').textContent = '第 4 关 · 两个梯形拼一拼';
+  document.getElementById('sub').textContent = '上底 2、下底 4、高 3 的梯形，自己推一推：两个完全一样的梯形能拼成什么？';
+  const single = `<polygon points="60,180 180,180 90,90 30,90" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+    <text x="105" y="204" text-anchor="middle" fill="#f7d98a" font-size="13">上底 2 · 下底 4 · 高 3</text>`;
+  const joined = `<polygon points="60,180 180,180 90,90 30,90" fill="#4f8fd6" fill-opacity=".55" stroke="#f4efe2" stroke-width="2.5"/>
+    <polygon points="180,180 240,180 210,90 90,90" fill="#e8813a" fill-opacity=".75" stroke="#f2c14e" stroke-width="2.5"/>
+    <text x="150" y="204" text-anchor="middle" fill="#f7d98a" font-size="13">底 = 2 + 4 = 6，高 = 3</text>`;
+  puzzle.innerHTML = `<svg class="gm-canvas" viewBox="0 0 360 220">${phase===2?joined:single}</svg>`;
+  panel.innerHTML = `<h3>第二个梯形怎么摆？</h3><div class="gm-actions">
+    <button class="gm-btn" data-pick="0">直接平移，放在旁边</button>
+    <button class="gm-btn" data-pick="1">旋转 180°，让腰贴合</button>
+    <button class="gm-btn" data-pick="2">上下翻过来叠起来</button>
+    <button class="gm-btn" id="hint">💡 提示</button>
+  </div><div class="gm-msg" id="msg"></div>`;
+  panel.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    const p=+b.dataset.pick;
+    if(p===1){ phase=2; render(); pass(); document.getElementById('formula').innerHTML='S = (上底 + 下底) × 高 ÷ 2 = (2+4)×3÷2 = 9'; document.getElementById('formula').className='gm-formula show'; msg('🎉 拼成了底为「上底 + 下底」、高不变的平行四边形！一个梯形正好是它的一半。','ok'); }
+    else msg('这样还没拼成平行四边形哦～ 试试把第二个梯形倒过来，让斜着的腰贴在一起。','err');
+  }));
+  document.getElementById('hint').addEventListener('click',()=>msg('💡 旋转 180° 后，第一个梯形的上底接上第二个梯形的下底，底边就成了「上底 + 下底」。','tip'));
+  if(phase===2){ document.getElementById('formula').innerHTML='S = (上底 + 下底) × 高 ÷ 2 = (2+4)×3÷2 = 9'; document.getElementById('formula').className='gm-formula show'; }
+}
+document.getElementById('levels').addEventListener('click',e=>{ const b=e.target.closest('[data-lv]'); if(b) load(+b.dataset.lv); });
+load(0);
+</script>
+</body>
+</html>

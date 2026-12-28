@@ -15052,7 +15052,7 @@ LESSONS.append({
         {
             "prompt": "对数函数 y = log₂x 的图像一定经过哪个点？",
             "options": ["(1, 0)", "(0, 0)", "(0, 1)"],
-            "answer": 2,
+            "answer": 0,
             "explanation": "log₂1 = 0，所以图像一定过 (1, 0)。",
         },
         {

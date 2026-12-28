@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错因急诊室 · 数益坊</title>
+<link rel="stylesheet" href="../assets/css/site.css?v=ec61a5ce">
+<style>
+.ed-wrap { max-width: 860px; margin: 0 auto; padding: 28px 0 48px; }
+.ed-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.ed-head h1 { font-size: 28px; margin: 10px 0 4px; }
+.ed-head p { color: var(--muted); font-size: 14px; margin: 0; }
+.ed-badge { background: var(--board); color: var(--chalk); border-radius: var(--radius); padding: 8px 14px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ed-progress { height: 6px; background: var(--paper-3); border-radius: 99px; overflow: hidden; margin: 22px 0 8px; }
+.ed-progress > i { display: block; height: 100%; background: var(--chalk); width: 0; transition: width .3s; }
+.ed-meta { font-size: 12px; color: var(--faint); display: flex; justify-content: space-between; }
+.ed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 18px; box-shadow: var(--shadow-sm); }
+.ed-card h2 { font-size: 16px; margin: 0 0 12px; color: var(--ink); }
+.ed-question { font-size: 18px; font-weight: 700; line-height: 1.7; margin: 0 0 14px; }
+.ed-opts { display: grid; gap: 8px; }
+.ed-opt { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); cursor: pointer; font-size: 15px; text-align: left; color: var(--ink); transition: all .15s; }
+.ed-opt:hover { border-color: var(--board-3); }
+.ed-opt .k { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+.ed-opt.sel { background: #fff7df; border-color: var(--chalk); }
+.ed-opt.sel .k { background: var(--chalk); border-color: var(--chalk); }
+.ed-opt.ok { background: #e9f5ee; border-color: var(--green-ink); }
+.ed-opt.bad { background: #fbece8; border-color: var(--red-ink); }
+.ed-board { background: var(--board); color: var(--chalk-white); border-radius: var(--radius); padding: 22px 24px; margin-top: 18px; }
+.ed-board .lbl { font-size: 12px; letter-spacing: 1px; color: var(--chalk-soft); margin-bottom: 14px; }
+.ed-steps { display: grid; gap: 8px; }
+.ed-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid rgba(244,239,226,.14); border-radius: var(--radius); cursor: pointer; transition: all .15s; font-size: 14.5px; line-height: 1.65; }
+.ed-step:hover { background: rgba(244,239,226,.07); }
+.ed-step .n { width: 22px; height: 22px; border-radius: 50%; background: rgba(244,239,226,.12); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; margin-top: 2px; }
+.ed-step.pick { border-color: var(--chalk); background: rgba(242,193,78,.13); }
+.ed-step.reveal-wrong { border-color: #f09a84; background: rgba(224,110,84,.18); }
+.ed-step.reveal-ok { border-color: #8fd9a8; }
+.ed-section { margin-top: 20px; }
+.ed-section .t { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+.ed-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed-tag { padding: 7px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-size: 13px; cursor: pointer; color: var(--ink); transition: all .15s; }
+.ed-tag:hover { border-color: var(--board-3); }
+.ed-tag.sel { background: var(--board); color: var(--chalk); border-color: var(--board); }
+.ed-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+.ed-btn { padding: 10px 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.ed-btn:hover { border-color: var(--board-3); background: var(--paper-2); }
+.ed-btn.primary { background: var(--board); color: var(--chalk); border-color: var(--board); }
+.ed-btn.primary:hover { background: var(--board-2); }
+.ed-result { margin-top: 18px; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper-2); display: none; }
+.ed-result.show { display: block; }
+.ed-result.cured { background: #e9f5ee; border-color: var(--green-ink); }
+.ed-result.miss { background: #fbece8; border-color: var(--red-ink); }
+.ed-result h3 { margin: 0 0 8px; font-size: 16px; }
+.ed-result p { margin: 6px 0; font-size: 14px; line-height: 1.7; }
+.ed-result .src { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--blue-ink); font-weight: 600; }
+.ed-tip { background: var(--paper-2); border-left: 3px solid var(--chalk); padding: 10px 14px; font-size: 13px; color: var(--muted); margin-top: 12px; display: none; }
+.ed-tip.show { display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">数</span><span>数益坊<small>K12 数学 · 动画课</small></span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html">首页</a><a href="../lessons.html">全部课时</a><a href="index.html" aria-current="page">数学游戏</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap ed-wrap">
+  <a href="index.html" style="color:var(--muted);font-size:13px;text-decoration:none;">← 返回游戏列表</a>
+  <div class="ed-head">
+    <div>
+      <h1>🩺 错因急诊室</h1>
+      <p>小粉笔又做错题啦！你来当医生：找出<strong>第一步出错</strong>、贴对<strong>病因标签</strong>，再开出<strong>正确答案</strong>。</p>
+    </div>
+    <div class="ed-badge" id="badge">已治愈 0 / 12</div>
+  </div>
+  <div class="ed-progress"><i id="bar"></i></div>
+  <div class="ed-meta"><span id="caseNo">病例 1 / 12</span><span id="stageNo">小学</span></div>
+
+  <div class="ed-card">
+    <h2>① 病历：原题</h2>
+    <p class="ed-question" id="prompt"></p>
+    <div class="ed-opts" id="opts"></div>
+  </div>
+
+  <div class="ed-board">
+    <div class="lbl">② 小粉笔的解答 · 点出第一处出错的步骤</div>
+    <div class="ed-steps" id="steps"></div>
+  </div>
+
+  <div class="ed-card ed-section">
+    <div class="t">③ 贴病因标签</div>
+    <div class="ed-tags" id="tags"></div>
+    <div class="ed-tip" id="hintBox"></div>
+  </div>
+
+  <div class="ed-row">
+    <button class="ed-btn primary" id="submit">提交诊断</button>
+    <button class="ed-btn" id="hint">给点提示</button>
+    <button class="ed-btn" id="next">换一个病例 →</button>
+  </div>
+
+  <div class="ed-result" id="result"></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><div class="footer-base"><span>© 数益坊 · K12 数学</span><span>病例取自本站真实随堂练习与易错提醒</span></div></div>
+</footer>
+<script>
+const CASES = [
+  {
+    lesson:'coushifa', title:'凑十法', stage:'小学', label:'漏掉剩余部分',
+    prompt:'小明算 9 + 7，写成 9 + 1 = 10，就说答案是 10。他错在哪？',
+    options:['忘了加剩下的 6','拆错了 7','9 加 1 不等于 10'], answer:0,
+    steps:[
+      '想把 9 凑成 10，所以从 7 里拆出 1：9 + 1 = 10。',
+      '凑到 10 就写答案：9 + 7 = 10。',
+      '检查：7 只用了 1，还剩 6 没加。'
+    ],
+    wrongStep:1, hint:'凑十只是第一步，拆出来的另一半去哪儿了？',
+    explain:'7 拆成 1 和 6，凑十只用了 1，剩下的 6 必须加上：10 + 6 = 16。',
+    pitfall:'拆完忘记加剩下的部分：9 + 4 凑成 10 以后，还要再加剩下的 3，答案是 13，不是 10。'
+  },
+  {
+    lesson:'fenshu-jiajian', title:'分数加减法', stage:'小学', label:'概念混淆',
+    prompt:'二分之一加三分之一等于多少？',
+    options:['五分之二','六分之二','六分之五'], answer:2,
+    steps:[
+      '分子加分子：1 + 1 = 2。',
+      '分母加分母：2 + 3 = 5。',
+      '所以二分之一加三分之一 = 五分之二。'
+    ],
+    wrongStep:1, hint:'两份不同大小的饼，能直接把份数加起来吗？先想「通分」是什么。',
+    explain:'先通分：二分之一 = 六分之三，三分之一 = 六分之二，相加得六分之五。',
+    pitfall:'异分母直接分子加分子、分母加分母：二分之一加三分之一不是五分之二，必须先通分。'
+  },
+  {
+    lesson:'xiaoshu-cheng', title:'小数乘法', stage:'小学', label:'小数点与补零',
+    prompt:'计算 0.02 × 0.3，结果是多少？',
+    options:['0.006','0.06','0.6'], answer:0,
+    steps:[
+      '先不看小数点，算 2 × 3 = 6。',
+      '两个因数一共有 2 + 1 = 3 位小数，所以积要有 3 位小数。',
+      '6 只有一位，写成 0.06 就行。'
+    ],
+    wrongStep:2, hint:'数一数 0.06 小数点后面有几位？够 3 位吗？',
+    explain:'2×3=6，两个因数一共 2+1=3 位小数，6 只有一位，要在前面补两个 0，写成 0.006。',
+    pitfall:'位数不够不补零：0.02×0.3 写成 0.06，少补了一个 0，答案就大了十倍。'
+  },
+  {
+    lesson:'yuan-zhouchang', title:'圆的周长', stage:'小学', label:'漏掉一条边',
+    prompt:'半径 r 的半圆，它的周长是多少？',
+    options:['πr','πr + 2r','2πr'], answer:1,
+    steps:[
+      '整圆周长是 2πr，半圆就是它的一半。',
+      '所以半圆的周长 = πr。',
+      '选 πr。'
+    ],
+    wrongStep:1, hint:'沿着半圆的边走一圈，除了弧，还走过哪一条直直的边？',
+    explain:'半圆的周长 = 半个圆周 + 一条直径 = πr + 2r，别忘了加上那条直径。',
+    pitfall:'算半圆周长只算弧：半圆还要加上那条直径。'
+  },
+  {
+    lesson:'pingyi-xuanzhuan', title:'平移、旋转与轴对称', stage:'小学', label:'概念混淆',
+    prompt:'一个图形在方格纸上向右平移，怎么数它平移了几格？',
+    options:['数两个图形中间隔了几个空格','找一个对应点，数这个点走了几格','量两个图形最边缘的距离'], answer:1,
+    steps:[
+      '平移前后图形中间隔着 3 个空格。',
+      '所以图形向右平移了 3 格。'
+    ],
+    wrongStep:1, hint:'盯住同一个顶点：它从原来的格子走到新格子，跨过了几格？',
+    explain:'平移看对应点：顶点或旗杆底端走了几格，整个图形就平移了几格。数空格会少算。',
+    pitfall:'数平移格数数成空格：要数对应点走过的格数，不是两个图形中间的空格。'
+  },
+  {
+    lesson:'gougu-dingli', title:'勾股定理', stage:'初中', label:'漏掉开平方',
+    prompt:'直角三角形斜边是 13，一条直角边是 5，另一条直角边是多少？',
+    options:['8','18','12'], answer:2,
+    steps:[
+      '由 a² + b² = c²，移项得 b² = 13² − 5² = 169 − 25 = 144。',
+      '所以另一条直角边 b = 144。'
+    ],
+    wrongStep:1, hint:'144 是 b 的平方，不是 b 本身。下一步该做什么？',
+    explain:'b² = 13² − 5² = 169 − 25 = 144，所以 b = 12。',
+    pitfall:'c 必须是斜边。题目没有明说时，要先找最长边；求出平方后还要开方。'
+  },
+  {
+    lesson:'yiyuan-budengshi', title:'一元一次不等式（组）', stage:'初中', label:'变号遗漏',
+    prompt:'若 a > b，则 −2a 与 −2b 的大小关系是？',
+    options:['−2a > −2b','−2a < −2b','−2a = −2b'], answer:1,
+    steps:[
+      'a > b 两边同乘 −2。',
+      '不等号方向不变，所以 −2a > −2b。'
+    ],
+    wrongStep:1, hint:'在数轴上把 a、b 都乘以 −1，左右位置会怎样？',
+    explain:'两边同乘负数 −2，不等号要变向：a > b 变成 −2a < −2b。',
+    pitfall:'乘除负数忘记变号：这是最常见、也最致命的一处错误。'
+  },
+  {
+    lesson:'erci-genshi', title:'二次根式', stage:'初中', label:'条件遗漏',
+    prompt:'二次根式 √a 中，被开方数 a 必须满足什么条件？',
+    options:['a > 0','a ≥ 0','a ≤ 0'], answer:1,
+    steps:[
+      '负数在实数范围内没有平方根。',
+      '所以 a 必须严格大于 0，不能等于 0。'
+    ],
+    wrongStep:1, hint:'试一试 a = 0：√0 有没有意义？等于多少？',
+    explain:'负数在实数范围内没有平方根，所以 a 必须大于或等于 0；a = 0 时 √0 = 0 有意义。',
+    pitfall:'忽略被开方数非负：√a 中必须有 a ≥ 0，否则在实数范围内无意义。'
+  },
+  {
+    lesson:'fenshi-fangcheng', title:'分式方程', stage:'初中', label:'漏检验增根',
+    prompt:'解分式方程为什么必须检验？',
+    options:['因为计算容易出错','为了让答案好看','去分母时可能乘了 0，产生增根'], answer:2,
+    steps:[
+      '去分母就是两边同乘最简公分母，把分式变成整式。',
+      '整式方程解出来一定都是原方程的根，检验只是走个形式。'
+    ],
+    wrongStep:1, hint:'如果最简公分母恰好等于 0，这一步「同乘」还可逆吗？',
+    explain:'两边同乘的最简公分母可能为零，乘零会凭空造出「根」，这种根叫增根。只有代回检验才能把它剔除。',
+    pitfall:'解完不检验，把增根当成答案写上去。'
+  },
+  {
+    lesson:'quandeng', title:'全等三角形', stage:'初中', label:'判定条件误用',
+    prompt:'已知 AB = DE，BC = EF，再添一个条件就能用 SAS 判定 △ABC ≌ △DEF，这个条件是？',
+    options:['∠A = ∠D','∠B = ∠E','∠C = ∠F'], answer:1,
+    steps:[
+      '已经有两组边 AB = DE、BC = EF。',
+      'SAS 里有「角」，随便再添一组角就行，比如 ∠A = ∠D。'
+    ],
+    wrongStep:1, hint:'SAS 的 A，必须是这两条边「夹」在中间的那个角。',
+    explain:'SAS 里的角必须是两条边的夹角。AB 与 BC 的夹角是 ∠B，所以需要 ∠B = ∠E。',
+    pitfall:'把 SSA 当成 SAS：两边和其中一边的对角相等，可能画出两个不同的三角形。'
+  },
+  {
+    lesson:'xiangsi-sanjiaoxing', title:'相似三角形', stage:'初中', label:'面积比未平方',
+    prompt:'两个相似三角形的相似比是 1 : 2，它们的面积比是？',
+    options:['1 : 2','1 : 3','1 : 4'], answer:2,
+    steps:[
+      '相似比是 1 : 2，说明边长都扩大到 2 倍。',
+      '面积也跟着扩大到 2 倍，所以面积比是 1 : 2。'
+    ],
+    wrongStep:1, hint:'底扩大 2 倍、高也扩大 2 倍，面积 = 底 × 高 ÷ 2 会扩大几倍？',
+    explain:'面积比等于相似比的平方：1² : 2² = 1 : 4。',
+    pitfall:'面积比当成相似比：面积比要平方。'
+  },
+  {
+    lesson:'jiben-budengshi', title:'基本不等式', stage:'高中', label:'等号条件未检查',
+    prompt:'a > 0 时，a + 4/a 的最小值是多少？',
+    options:['2','4','5'], answer:1,
+    steps:[
+      '由 a + b ≥ 2√(ab)，把 b 换成 4/a 得 a + 4/a ≥ 2√(a × 4/a) = 4。',
+      '所以最小值是 4，直接写答案。'
+    ],
+    wrongStep:1, hint:'光有下界还不够——等号 a = 4/a 能不能真的取到？此时 a 是多少？',
+    explain:'a + 4/a ≥ 2√(a × 4/a) = 4，当 a = 2 时取到。',
+    pitfall:'等号取不到还写最值：等号条件不成立，结论就不成立。'
+  }
+];
+const TAGS = ['概念混淆','漏掉剩余部分','漏掉一条边','漏掉开平方','变号遗漏','条件遗漏','漏检验增根','判定条件误用','面积比未平方','等号条件未检查','小数点与补零'];
+let idx = 0, pickStep = null, pickTag = null, pickOpt = null, done = new Set(), cured = new Set();
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function render(){
+  const c = CASES[idx];
+  document.getElementById('caseNo').textContent = `病例 ${idx+1} / ${CASES.length}`;
+  document.getElementById('stageNo').textContent = c.stage + ' · ' + c.title;
+  document.getElementById('badge').textContent = `已治愈 ${cured.size} / ${CASES.length}`;
+  document.getElementById('bar').style.width = (done.size / CASES.length * 100) + '%';
+  document.getElementById('prompt').textContent = c.prompt;
+  document.getElementById('opts').innerHTML = c.options.map((o,i)=>
+    `<button type="button" class="ed-opt ${pickOpt===i?'sel':''}" data-opt="${i}"><span class="k">${'ABC'[i]}</span>${esc(o)}</button>`).join('');
+  document.getElementById('steps').innerHTML = c.steps.map((s,i)=>
+    `<div class="ed-step ${pickStep===i?'pick':''}" data-step="${i}"><span class="n">${i+1}</span><span>${esc(s)}</span></div>`).join('');
+  document.getElementById('tags').innerHTML = TAGS.map(t=>
+    `<button type="button" class="ed-tag ${pickTag===t?'sel':''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+  const res = document.getElementById('result');
+  res.className = 'ed-result'; res.innerHTML = '';
+  document.getElementById('hintBox').className = 'ed-tip';
+}
+document.getElementById('opts').addEventListener('click', e=>{
+  const b = e.target.closest('[data-opt]'); if(!b) return;
+  pickOpt = +b.dataset.opt; render();
+});
+document.getElementById('steps').addEventListener('click', e=>{
+  const b = e.target.closest('[data-step]'); if(!b) return;
+  pickStep = +b.dataset.step; render();
+});
+document.getElementById('tags').addEventListener('click', e=>{
+  const b = e.target.closest('[data-tag]'); if(!b) return;
+  pickTag = b.dataset.tag; render();
+});
+document.getElementById('hint').addEventListener('click', ()=>{
+  const h = document.getElementById('hintBox');
+  h.textContent = '💡 ' + CASES[idx].hint; h.className = 'ed-tip show';
+});
+document.getElementById('submit').addEventListener('click', ()=>{
+  const c = CASES[idx];
+  if(pickStep===null || !pickTag || pickOpt===null){
+    const r = document.getElementById('result');
+    r.className = 'ed-result show miss';
+    r.innerHTML = '<h3>还差一步</h3><p>要选出「第一处出错的步骤」、贴上「病因标签」，再点出「正确答案」才能提交哦。</p>';
+    return;
+  }
+  const okStep = pickStep === c.wrongStep, okTag = pickTag === c.label, okOpt = pickOpt === c.answer;
+  done.add(idx);
+  if(okStep && okTag && okOpt) cured.add(idx);
+  document.getElementById('bar').style.width = (done.size / CASES.length * 100) + '%';
+  document.getElementById('badge').textContent = `已治愈 ${cured.size} / ${CASES.length}`;
+  const r = document.getElementById('result');
+  r.className = 'ed-result show ' + (cured.has(idx) ? 'cured' : 'miss');
+  const verdict = (okStep&&okTag&&okOpt) ? '🩺 诊断准确，治愈成功！' : '🩺 还差一点点，一起看看病历';
+  const line = (ok, text) => `<p>${ok?'✅':'❌'} ${text}</p>`;
+  r.innerHTML = `<h3>${verdict}</h3>`
+    + line(okStep, `出错步骤：第 ${c.wrongStep+1} 步${okStep?'':`（你选了第 ${pickStep+1} 步）`}`)
+    + line(okTag, `病因标签：${esc(c.label)}${okTag?'':`（你贴了「${esc(pickTag)}」）`}`)
+    + line(okOpt, `正确答案：${esc(c.options[c.answer])}`)
+    + `<p style="margin-top:10px;"><strong>老师说：</strong>${esc(c.explain)}</p>`
+    + `<p style="color:var(--red-ink);"><strong>易错提醒：</strong>${esc(c.pitfall)}</p>`
+    + `<a class="src" href="../lesson-${c.lesson}.html#video">回到《${esc(c.title)}》看讲解 →</a>`;
+  document.querySelectorAll('.ed-step').forEach((el,i)=>{
+    el.classList.remove('pick');
+    if(i===c.wrongStep) el.classList.add('reveal-wrong');
+    else el.classList.add('reveal-ok');
+  });
+  document.querySelectorAll('.ed-opt').forEach((el,i)=>{
+    el.classList.remove('sel');
+    if(i===c.answer) el.classList.add('ok');
+    else if(i===pickOpt) el.classList.add('bad');
+  });
+});
+document.getElementById('next').addEventListener('click', ()=>{
+  idx = (idx + 1) % CASES.length; pickStep = null; pickTag = null; pickOpt = null; render();
+});
+render();
+</script>
+</body>
+</html>
