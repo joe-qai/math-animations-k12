@@ -81,7 +81,7 @@ CHAPTERS = {
     "yiyuan-yici-fangcheng": 7,
     "wanquan-pingfang": 7,
     "dengcha-shulie": 7,
-    "gougu-dingli": 9,
+    "gougu-dingli": 5,
     "quandeng": 7,
     "gougu-nidingli": 7,
     "duicheng-dengyao": 7,
