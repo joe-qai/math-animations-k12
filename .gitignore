@@ -193,3 +193,8 @@ edulab-handdrawn/tts.py
 edulab-handdrawn/*/build/
 edulab-handdrawn/*/node_modules/
 edulab-handdrawn/*.mp4
+edulab-rebuild/*/audio.wav
+edulab-rebuild/*/video.mp4
+edulab-rebuild/*/cover.png
+edulab-rebuild/*/build/
+edulab-rebuild/*/check/

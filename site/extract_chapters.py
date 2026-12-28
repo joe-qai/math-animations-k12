@@ -150,10 +150,10 @@ CHAPTERS = {
     "hanshu-lingdian": 7,
     "hanshu-moxing": 7,
     "zhishu-hanshu": 7,
-    "duishu-hanshu": 7,
+    "duishu-hanshu": 6,
     "sanjiao-dingyi": 7,
     "sanjiao-tuxiang": 7,
-    "sanjiao-hengbian": 7,
+    "sanjiao-hengbian": 6,
 }
 
 
