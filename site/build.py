@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import html
-import json
 import shutil
 import struct
 import subprocess
@@ -334,31 +333,6 @@ def video_seconds(lesson_id: str) -> int:
 def mmss(seconds: float) -> str:
     seconds = int(seconds)
     return f"{seconds // 60}:{seconds % 60:02d}"
-
-
-CHAPTER_TIMES: dict[str, list[float]] = {}
-_chapters_file = VIDEO_DIR / "chapters.json"
-if _chapters_file.exists():
-    CHAPTER_TIMES = json.loads(_chapters_file.read_text(encoding="utf-8"))
-
-
-def chapter_buttons(lesson: dict) -> str:
-    """渲染章节跳转按钮；时间点缺失时退化为带序号的章节列表。"""
-    names = lesson.get("chapters") or []
-    if not names:
-        return ""
-    times = CHAPTER_TIMES.get(lesson["id"]) or []
-    items = []
-    for i, name in enumerate(names):
-        t = times[i] if i < len(times) else None
-        if t is None:
-            items.append(f'<span class="chapter"><span class="t">{i + 1:02d}</span>{esc(name)}</span>')
-        else:
-            items.append(
-                f'<button type="button" class="chapter" data-t="{t:.2f}">'
-                f'<span class="t">{mmss(t)}</span>{esc(name)}</button>'
-            )
-    return '<div class="chapters" aria-label="视频章节">' + "".join(items) + "</div>"
 
 
 def head(title: str, description: str, prefix: str = "") -> str:
@@ -842,7 +816,6 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
                 你的浏览器不支持视频播放，<a href="{lesson['video']}">点此下载视频</a>。
               </video>
             </div>
-            {chapter_buttons(lesson)}
             {f'<div class="video-note">{esc(lesson["videoNote"])}</div>' if lesson.get('videoNote') else ''}
           </div>""",
         ))

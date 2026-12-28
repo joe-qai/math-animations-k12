@@ -843,29 +843,6 @@ p { margin: 0; }
 }
 .video-wrap video { width: 100%; height: 100%; object-fit: contain; background: #0b0e16; }
 
-.chapters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 14px;
-}
-.chapter {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  color: rgba(244, 239, 226, 0.72);
-  background: rgba(244, 239, 226, 0.05);
-  border: 1px solid rgba(244, 239, 226, 0.14);
-  border-radius: 3px;
-  padding: 5px 9px;
-  cursor: pointer;
-  transition: background 0.18s, color 0.18s, border-color 0.18s;
-}
-.chapter:hover { background: rgba(244, 239, 226, 0.12); color: var(--chalk-white); }
-.chapter.is-active { border-color: var(--chalk); color: var(--chalk); background: rgba(242, 193, 78, 0.08); }
-.chapter .t { font-family: var(--font-mono); font-size: 11px; opacity: 0.75; }
-
 .video-note {
   margin-top: 12px;
   display: flex;
@@ -1303,8 +1280,6 @@ p { margin: 0; }
   .catalog-head { padding-top: 30px; }
   .crumbs { margin-top: 20px; }
   .video-card { padding: 8px; }
-  .chapters { gap: 6px; }
-  .chapter { font-size: 12px; padding: 4px 8px; }
   .know { padding: 20px 18px; }
   .q { padding: 18px 16px; }
 }

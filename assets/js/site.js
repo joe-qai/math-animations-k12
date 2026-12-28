@@ -46,7 +46,6 @@
 
   /* ---------------- 视频章节 ---------------- */
   var video = document.querySelector('[data-lesson-video]');
-  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter[data-t]'));
 
   /* preload="none"：页面打开时不拉视频，用户有播放意图（悬停/触摸/聚焦）时再取元数据 */
   if (video && video.getAttribute('preload') === 'none') {
@@ -61,46 +60,6 @@
     ['pointerenter', 'touchstart', 'focusin'].forEach(function (evt) {
       videoCard.addEventListener(evt, warmVideo, { once: true, passive: true });
     });
-  }
-
-  if (video && chapters.length) {
-    var chapterTimes = chapters.map(function (el) { return parseFloat(el.dataset.t); });
-
-    var setActive = function (index) {
-      chapters.forEach(function (el, i) {
-        el.classList.toggle('is-active', i === index);
-      });
-    };
-
-    var syncChapter = function () {
-      var now = video.currentTime + 0.25;
-      var index = 0;
-      for (var i = 0; i < chapterTimes.length; i += 1) {
-        if (now >= chapterTimes[i]) index = i;
-      }
-      setActive(index);
-    };
-
-    chapters.forEach(function (el, i) {
-      el.addEventListener('click', function () {
-        var target = chapterTimes[i];
-        try {
-          video.currentTime = target;
-        } catch (err) {
-          video.addEventListener('loadedmetadata', function once() {
-            video.currentTime = target;
-            video.removeEventListener('loadedmetadata', once);
-          });
-        }
-        var played = video.play();
-        if (played && typeof played.catch === 'function') played.catch(function () {});
-        setActive(i);
-      });
-    });
-
-    video.addEventListener('timeupdate', syncChapter);
-    video.addEventListener('seeking', syncChapter);
-    video.addEventListener('loadedmetadata', syncChapter);
   }
 
   /* ---------------- 随堂练习 ---------------- */
