@@ -1,0 +1,54 @@
+1
+00:00:02,200 --> 00:00:05,991
+十格盒里已有 9 个鸡蛋，盒外还有 4 个。
+Nine eggs are in the ten-frame, four are outside.
+
+2
+00:00:06,191 --> 00:00:08,058
+一共有多少个鸡蛋呢？
+How many eggs are there in all?
+
+3
+00:00:08,258 --> 00:00:11,405
+用凑十法，先让盒子装满十格。
+Use make-ten: fill the ten-frame first.
+
+4
+00:00:13,055 --> 00:00:15,950
+十格盒里只差最后一格就满了。
+The ten-frame has just one empty cell left.
+
+5
+00:00:16,149 --> 00:00:19,493
+从外面的 4 个里，先拿 1 个放进空格。
+Take one of the four outside and put it in the empty cell.
+
+6
+00:00:19,693 --> 00:00:23,688
+把 4 拆成 1 和 3：一个去凑十，剩下三个。
+Split 4 into 1 and 3: one makes ten, three remain.
+
+7
+00:00:23,888 --> 00:00:27,291
+看，十个格子正好装满，一格不空！
+Now all ten cells are full!
+
+8
+00:00:28,941 --> 00:00:31,797
+盒里是 10 个，盒外还剩 3 个。
+Ten inside, three left outside.
+
+9
+00:00:31,997 --> 00:00:36,013
+10 + 3 = 13，所以 9 + 4 = 13。
+10 + 3 = 13, so 9 + 4 = 13.
+
+10
+00:00:37,663 --> 00:00:41,792
+凑十法：看谁差几，就从另一个数里拆出几。
+Make-ten: split the other number to fill the gap.
+
+11
+00:00:41,992 --> 00:00:46,297
+口诀：见九想一，先凑满十，再加剩下的。
+See 9, think 1: make ten, then add the rest.

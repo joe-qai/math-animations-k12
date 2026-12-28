@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>三角形的面积 · 为什么一定要除以 2 · 数益坊</title>
-<meta name="description" content="把三角形放进长方形，沿对角线剪开，正好得到两个完全一样的三角形——除以 2 的来由，一眼就能看见。">
+<meta name="description" content="把两个完全一样的三角形拼成平行四边形：平行四边形面积是底乘高，一个三角形正好是它的一半——除以 2 的来由，一眼就能看见。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -44,9 +46,9 @@
         </div>
         <h1>三角形的面积</h1>
         <p class="subtitle">为什么一定要除以 2</p>
-        <p class="brief">把三角形放进长方形，沿对角线剪开，正好得到两个完全一样的三角形——除以 2 的来由，一眼就能看见。</p>
+        <p class="brief">把两个完全一样的三角形拼成平行四边形：平行四边形面积是底乘高，一个三角形正好是它的一半——除以 2 的来由，一眼就能看见。</p>
         <div class="lesson-meta">
-          <span>视频 <b>0:54</b></span><span>建议学习 <b>8 分钟</b></span><span>练习 <b>4 题</b></span>
+          <span>视频 <b>1:04</b></span><span>建议学习 <b>8 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
       </div>
       <aside class="keyformula">
@@ -58,7 +60,7 @@
     <div class="lesson-layout">
       <div class="lesson-main">
         <section class="block" id="video">
-          <div class="block-head"><span class="num">01</span><h2>三角形的面积 视频讲解</h2><span class="hint">0:54</span></div>
+          <div class="block-head"><span class="num">01</span><h2>三角形的面积 视频讲解</h2><span class="hint">1:04</span></div>
           <div class="video-card">
             <div class="video-wrap">
               <video data-lesson-video controls preload="none" playsinline poster="assets/videos/covers/sanjiaoxing-mianji.jpg">
@@ -66,18 +68,20 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/sanjiaoxing-mianji.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>读题：底 6 米、高 4 米</button><button type="button" class="chapter" data-t="13.71"><span class="t">0:13</span>复制并旋转半圈，拼成平行四边形</button><button type="button" class="chapter" data-t="23.17"><span class="t">0:23</span>平行四边形面积 24，三角形占一半</button><button type="button" class="chapter" data-t="44.63"><span class="t">0:44</span>公式与小结：底 × 高 ÷ 2</button></div>
+            <div class="video-note">手绘动画把一个一般三角形复制一份、绕斜边中点旋转半圈，拼成平行四边形：底 6 米、高 4 米不变，面积 24 平分，所以一个三角形是 12 平方米。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
           <div class="block-head"><span class="num">02</span><h2>知识精讲</h2><span class="hint">概念 · 公式 · 例题</span></div>
           
 <article class="know">
-  <div class="know-head"><span class="kind concept">概念</span><h3>先把它放进长方形</h3></div>
-  <p>一块三角形的地，底 6 米、高 4 米，直接算不好算。我们给它套一个长方形：长 6 米、宽 4 米。</p><p>沿着长方形的对角线剪开，正好得到两个完全一样的三角形，其中一个就是我们要求的那块地。</p>
+  <div class="know-head"><span class="kind concept">概念</span><h3>两个完全一样的三角形拼成平行四边形</h3></div>
+  <p>一块三角形的地，底 6 米、高 4 米，直接算不好算。我们复制一个和它完全一样的三角形，把其中一个旋转 180 度，再沿一条相等的边拼上去。</p><p>两个完全一样的三角形，正好拼成一个平行四边形；它的底还是 6 米，高还是 4 米。这个拼法对任意三角形都成立。</p>
 </article>
 <article class="know formula-block">
   <div class="know-head"><span class="kind formula">公式</span><h3>三角形的面积公式</h3></div>
-  <p>长方形的面积是 6 × 4 = 24 平方米。一个三角形是它的一半，24 ÷ 2 = 12 平方米。</p><p>把具体的数换成字母，就得到三角形面积公式。</p><p class="formula-big">S = 底 × 高 ÷ 2</p>
+  <p>平行四边形的面积是 6 × 4 = 24 平方米。一个三角形是它的一半，24 ÷ 2 = 12 平方米。</p><p>把具体的数换成字母，就得到三角形面积公式。</p><p class="formula-big">S = 底 × 高 ÷ 2</p>
 </article>
 <article class="know">
   <div class="know-head"><span class="kind example">例题</span><h3>代入计算</h3></div>
@@ -93,7 +97,7 @@
 </article>
           <div class="summary-card">
             <div class="label">一句话记住</div>
-            <p>三角形面积 = 底 × 高 ÷ 2。除以 2 不是规定，而是因为两个完全一样的三角形，正好能拼成一个平行四边形（长方形）。</p>
+            <p>三角形面积 = 底 × 高 ÷ 2。除以 2 不是规定，而是因为两个完全一样的三角形，正好能拼成一个平行四边形。</p>
           </div>
         </section>
         <section class="block" id="variations">
@@ -107,7 +111,7 @@
           <div class="block-head"><span class="num">04</span><h2>易错提醒</h2><span class="hint">先避开，再提速</span></div>
           <div class="pitfall-card">
             <h3>这几个坑，考试里最常见</h3>
-            <ul><li>忘记除以 2，算出来的是整个长方形（或平行四边形）的面积。</li><li>底和高不对应：用 6 作底，就必须用这条底边上的高。</li><li>单位写错：面积单位是平方米、平方厘米，不能用米。</li></ul>
+            <ul><li>忘记除以 2，算出来的是整个平行四边形的面积。</li><li>底和高不对应：用 6 作底，就必须用这条底边上的高。</li><li>单位写错：面积单位是平方米、平方厘米，不能用米。</li></ul>
           </div>
         </section>
         <section class="block" id="practice">
@@ -192,11 +196,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -205,6 +215,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

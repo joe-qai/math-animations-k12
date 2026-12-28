@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
+import shutil
+import struct
 import subprocess
 from pathlib import Path
 
@@ -271,24 +274,91 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=False)
 
 
+def _mp4_duration(path: Path) -> float | None:
+    """不依赖 ffprobe，直接从 MP4 的 mvhd 读时长（秒）。"""
+    with path.open("rb") as f:
+        size = path.stat().st_size
+
+        def boxes(start: int, end: int):
+            p = start
+            while p + 8 <= end:
+                f.seek(p)
+                head = f.read(8)
+                box_size, typ = struct.unpack(">I4s", head)
+                hdr = 8
+                if box_size == 1:
+                    box_size = struct.unpack(">Q", f.read(8))[0]
+                    hdr = 16
+                elif box_size == 0:
+                    box_size = end - p
+                if box_size < hdr:
+                    break
+                yield typ.decode("latin1"), p + hdr, p + box_size
+                p += box_size
+
+        for typ, s, e in boxes(0, size):
+            if typ != "moov":
+                continue
+            for t2, s2, e2 in boxes(s, e):
+                if t2 != "mvhd":
+                    continue
+                f.seek(s2)
+                ver = f.read(1)[0]
+                f.seek(s2 + (20 if ver == 1 else 12))
+                ts = struct.unpack(">I", f.read(4))[0]
+                dur = struct.unpack(">Q" if ver == 1 else ">I", f.read(8 if ver == 1 else 4))[0]
+                return dur / ts if ts else None
+    return None
+
+
 def video_seconds(lesson_id: str) -> int:
     path = VIDEO_DIR / f"{lesson_id}.mp4"
     if not path.exists():
         return 0
-    out = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        capture_output=True, text=True,
-    )
-    try:
-        return int(round(float(out.stdout.strip())))
-    except ValueError:
-        return 0
+    seconds: float | None = None
+    if shutil.which("ffprobe"):
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+            capture_output=True, text=True,
+        )
+        try:
+            seconds = float(out.stdout.strip())
+        except ValueError:
+            pass
+    if seconds is None:
+        seconds = _mp4_duration(path)
+    return int(round(seconds)) if seconds is not None else 0
 
 
 def mmss(seconds: float) -> str:
     seconds = int(seconds)
     return f"{seconds // 60}:{seconds % 60:02d}"
+
+
+CHAPTER_TIMES: dict[str, list[float]] = {}
+_chapters_file = VIDEO_DIR / "chapters.json"
+if _chapters_file.exists():
+    CHAPTER_TIMES = json.loads(_chapters_file.read_text(encoding="utf-8"))
+
+
+def chapter_buttons(lesson: dict) -> str:
+    """渲染章节跳转按钮；时间点缺失时退化为带序号的章节列表。"""
+    names = lesson.get("chapters") or []
+    if not names:
+        return ""
+    times = CHAPTER_TIMES.get(lesson["id"]) or []
+    items = []
+    for i, name in enumerate(names):
+        t = times[i] if i < len(times) else None
+        if t is None:
+            items.append(f'<span class="chapter"><span class="t">{i + 1:02d}</span>{esc(name)}</span>')
+        else:
+            items.append(
+                f'<button type="button" class="chapter" data-t="{t:.2f}">'
+                f'<span class="t">{mmss(t)}</span>{esc(name)}</button>'
+            )
+    return '<div class="chapters" aria-label="视频章节">' + "".join(items) + "</div>"
 
 
 def head(title: str, description: str, prefix: str = "") -> str:
@@ -772,6 +842,8 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
                 你的浏览器不支持视频播放，<a href="{lesson['video']}">点此下载视频</a>。
               </video>
             </div>
+            {chapter_buttons(lesson)}
+            {f'<div class="video-note">{esc(lesson["videoNote"])}</div>' if lesson.get('videoNote') else ''}
           </div>""",
         ))
     sections.append((
@@ -889,15 +961,27 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
     )
 
 
+def write_if_changed(path: Path, text: str) -> bool:
+    """内容没变就不重写，避免无谓的磁盘 IO。"""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
 def main() -> None:
-    (ROOT / "index.html").write_text(build_home(), encoding="utf-8")
-    (ROOT / "lessons.html").write_text(build_catalog(), encoding="utf-8")
-    (ROOT / "labs.html").write_text(build_labs(), encoding="utf-8")
+    for name, content in (
+        ("index.html", build_home()),
+        ("lessons.html", build_catalog()),
+        ("labs.html", build_labs()),
+    ):
+        write_if_changed(ROOT / name, content)
+        print(f"[OK] {name}")
 
     for i, lesson in enumerate(LESSONS):
         prev = LESSONS[i - 1] if i > 0 else None
         nxt = LESSONS[i + 1] if i + 1 < len(LESSONS) else None
-        (ROOT / lesson["file"]).write_text(build_lesson(lesson, prev, nxt), encoding="utf-8")
+        write_if_changed(ROOT / lesson["file"], build_lesson(lesson, prev, nxt))
         print(f"[OK] {lesson['file']}")
 
     print(f"[DONE] {len(LESSONS) + 3} pages")

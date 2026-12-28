@@ -1,0 +1,6 @@
+{
+  "title": "凑十法：九加四",
+  "output_name": "coushifa-handdrawn",
+  "tts": "edge",
+  "pop_scenes": ["split", "sum", "outro"]
+}

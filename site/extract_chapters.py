@@ -17,7 +17,7 @@ VIDEO_DIR = ROOT / "assets" / "videos"
 OUT = VIDEO_DIR / "chapters.json"
 
 CHAPTERS = {
-    "coushifa": 7,
+    "coushifa": 4,
     "renshi-tuxing": 7,
     "jiao-renshi": 7,
     "tiaoxing-tongji": 7,
@@ -51,7 +51,7 @@ CHAPTERS = {
     "bi": 7,
     "zhengfan-bili": 7,
     "shanxing-tongjitu": 7,
-    "pingjun-shu": 7,
+    "pingjun-shu": 4,
     "fenshu-hunhe": 7,
     "bili-yingyong": 7,
     "baifenshu-yingyong": 7,
@@ -62,7 +62,7 @@ CHAPTERS = {
     "fenlei-zhengli": 7,
     "chengfa-yiyi": 7,
     "chufa-yiyi": 7,
-    "sanjiaoxing-mianji": 7,
+    "sanjiaoxing-mianji": 4,
     "youli-shu": 7,
     "youli-yunsuan": 7,
     "daishu-shi": 7,

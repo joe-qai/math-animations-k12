@@ -7,7 +7,7 @@
 <meta name="description" content="二分之一、四分之三，分子分母都是具体的数；把分母换成一个字母，比如 x 分之二，就成了分式。分式的麻烦全在分母上：分母不能等于零，所以要先算「什么时候有意义」；分子为零时整个分式未必为零，还要回头看分母。这节课从定义讲到四则运算——约分、通分、乘除、加减，最后落在一条铁律上：约分只能约因式，不能约项。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -66,6 +68,8 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/fenshi.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>从分数到分式</button><button type="button" class="chapter" data-t="33.38"><span class="t">0:33</span>什么时候有意义</button><button type="button" class="chapter" data-t="68.46"><span class="t">1:08</span>基本性质：同乘同除，值不变</button><button type="button" class="chapter" data-t="100.18"><span class="t">1:40</span>约分：约到最简</button><button type="button" class="chapter" data-t="134.72"><span class="t">2:14</span>乘除：倒数一转</button><button type="button" class="chapter" data-t="161.55"><span class="t">2:41</span>加减：先通分</button><button type="button" class="chapter" data-t="192.41"><span class="t">3:12</span>例题与三个易错点</button></div>
+            <div class="video-note">第 1 节用 1/2、3/4 两个分数过渡到 2/x 与 (x+1)/(x−1)，点明分母必须含字母，并说明 x/2 是整式；第 2 节让分母等于零解出不能取的值，再讲「值为零」要分子为零且分母不为零；第 3 节用 a/b 同乘 c 变成 ac/bc 演示基本性质，配一条反向的约分箭头；第 4 节把 6a²b/9ab² 约成 2a/3b，用叉号指出「不能约项」；第 5 节并排写出乘除两条法则；第 6 节对比同分母与异分母的加减，讲最简公分母怎么找；第 7 节化简 (x²−1)/(x²+2x+1) 并列出三个易错点。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
@@ -194,11 +198,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -207,6 +217,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

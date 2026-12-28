@@ -7,7 +7,7 @@
 <meta name="description" content="一张边长 a 的正方形纸，从角上剪掉边长 b 的小正方形，剩下一个 L 形，面积是 a² − b²。把 L 形剪成两块重新拼起来，正好是一个长 a + b、宽 a − b 的长方形。面积不变，所以 (a + b)(a − b) = a² − b²。这节课先用剪纸看懂这条公式，再用乘法展开验证，最后练三种常见的变化。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -66,6 +68,8 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/pingfang-cha.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>剪掉一个角，剩下 L 形</button><button type="button" class="chapter" data-t="19.27"><span class="t">0:19</span>剪一刀，拼成长方形</button><button type="button" class="chapter" data-t="37.75"><span class="t">0:37</span>用乘法算一遍</button><button type="button" class="chapter" data-t="59.73"><span class="t">0:59</span>平方差公式：看结构</button><button type="button" class="chapter" data-t="75.65"><span class="t">1:15</span>两个例子</button><button type="button" class="chapter" data-t="98.17"><span class="t">1:38</span>顺序乱了怎么办</button><button type="button" class="chapter" data-t="121.47"><span class="t">2:01</span>例题与三个易错点</button></div>
+            <div class="video-note">第 1 节从大正方形角上剪掉一个小正方形，剩下 L 形，面积写成 a² − b²；第 2 节把 L 形剪成两块转过来，拼成 a + b 乘 a − b 的长方形，用「面积没变」推出公式；第 3 节把 (a + b)(a − b) 展开成四项，中间的 −ab 与 +ab 抵消；第 4 节强调结构是「相同项的平方 − 相反项的平方」；第 5、6 节演示顺序打乱时先调成「和乘差」。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
@@ -186,11 +190,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -199,6 +209,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

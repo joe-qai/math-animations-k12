@@ -173,3 +173,23 @@ video_build/_frames/
 video_build/logs/
 audio_segments/
 *.tsbuildinfo
+# edulab 演示与手绘试点的中间产物
+.tools/
+edulab-gougu-demo/build/
+edulab-gougu-demo/check/
+edulab-gougu-demo/audio.wav
+edulab-gougu-demo/cover.png
+edulab-gougu-demo/video.mp4
+edulab-gougu-demo-interactive/audio.wav
+edulab-gougu-demo-interactive/cover.png
+edulab-gougu-demo-interactive/video.mp4
+edulab-gougu-demo-interactive/build/
+edulab-gougu-demo-interactive/check/
+edulab-handdrawn/node_modules
+edulab-handdrawn/_old_nm/
+edulab-handdrawn/_broken_nm/
+edulab-handdrawn/pron.py
+edulab-handdrawn/tts.py
+edulab-handdrawn/*/build/
+edulab-handdrawn/*/node_modules/
+edulab-handdrawn/*.mp4

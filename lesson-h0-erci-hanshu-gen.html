@@ -7,7 +7,7 @@
 <meta name="description" content="初中看二次函数，主要看开口、对称轴和顶点，会画图、会求最值就够了。到了高中，题目问的常常不是图长什么样，而是方程的两根落在哪里：都在某个数的右边，分布在某个数的两边，或者落在某个区间里——这就是根的分布。这一节把工具理清：图像三要素（开口由 a 的正负决定、对称轴 x = −b/(2a)、顶点把对称轴代回函数）；判别式 Δ = b² − 4ac 决定交点个数；三个模型——两根都大于 k 要同时满足 Δ &gt; 0、对称轴在 k 右边、f(k) &gt; 0；k 夹在两根之间只需 f(k) &lt; 0；根落在区间内要 Δ ≥ 0、对称轴在区间内、两端点函数值都为正，只有一根在区间内则用 f(m)·f(n) &lt; 0。最后三个提醒：条件靠画图验证、端点能否取到单独算、别忘判别式。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -66,6 +68,8 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/h0-erci-hanshu-gen.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>根的分布：从图像看根的位置</button><button type="button" class="chapter" data-t="27.92"><span class="t">0:27</span>图像三要素：开口、对称轴、顶点</button><button type="button" class="chapter" data-t="52.36"><span class="t">0:52</span>交点个数：判别式说了算</button><button type="button" class="chapter" data-t="74.98"><span class="t">1:14</span>模型一：两根都大于 k</button><button type="button" class="chapter" data-t="101.11"><span class="t">1:41</span>模型二：两根在 k 的两侧</button><button type="button" class="chapter" data-t="126.57"><span class="t">2:06</span>模型三：根落在区间里</button><button type="button" class="chapter" data-t="153.87"><span class="t">2:33</span>三个提醒</button></div>
+            <div class="video-note">第 1 节对比初中与高中的问法，点出「图像不动，条件在变」；第 2 节画 y = x² − 4x + 3，标出对称轴 x = 2、顶点 (2, −1) 和两个根 x₁ = 1、x₂ = 3；第 3 节在同一坐标系里画 Δ &gt; 0、Δ = 0、Δ &lt; 0 三条抛物线；第 4 节加一条 x = k 的虚线，标出 f(k) &gt; 0，说明两根都在 k 右边的三个条件；第 5 节把 k 移到两根之间，标出 f(k) &lt; 0；第 6 节画出区间 [m, n] 的阴影带，列出区间根的四个条件；第 7 节总结三个提醒。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
@@ -194,11 +198,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -207,6 +217,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="图书馆原有 3865 本，又买 1240 本，现在多少本？先认清个十百千万，再列竖式算——每一步都踩着数位走，就不会错位。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -66,6 +68,8 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/dashu-jianfa.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>图书馆有多少本书</button><button type="button" class="chapter" data-t="15.05"><span class="t">0:15</span>个十百千万：每级都是十进制</button><button type="button" class="chapter" data-t="31.90"><span class="t">0:31</span>读数写数：0 什么时候读</button><button type="button" class="chapter" data-t="47.74"><span class="t">0:47</span>比大小：先比位数，再比高位</button><button type="button" class="chapter" data-t="58.93"><span class="t">0:58</span>竖式：数位对齐，满十进一</button><button type="button" class="chapter" data-t="76.43"><span class="t">1:16</span>验算：用减法倒推</button><button type="button" class="chapter" data-t="92.19"><span class="t">1:32</span>大数计算三句话</button></div>
+            <div class="video-note">第 5 节把 3865 + 1240 的每一步都写在左边：十位满十写 0 进 1，百位又满十再进 1。进位的小红 1 就写在要进的数位上方。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
@@ -182,11 +186,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -195,6 +205,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

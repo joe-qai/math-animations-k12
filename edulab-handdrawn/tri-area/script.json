@@ -1,0 +1,22 @@
+[
+  {"scene": "intro", "lines": [
+    {"zh": "一块三角形的地，底 6 米、高 4 米。", "tts": "一块三角形的地，底是六米，高是四米。", "en": "A triangular plot has base 6 m and height 4 m."},
+    {"zh": "它的面积是多少平方米呢？", "tts": "它的面积是多少平方米呢？", "en": "What is its area in square meters?"},
+    {"zh": "直接列式算不出来，我们把它变成一个学过的图形。", "tts": "直接列式算不出来，我们把它变成一个学过的图形。", "en": "Instead, turn it into a shape we already know."}
+  ]},
+  {"scene": "copy", "lines": [
+    {"zh": "先复制一个和它完全一样的三角形。", "tts": "先复制一个和它完全一样的三角形。", "en": "First, make an exact copy of the triangle."},
+    {"zh": "把复制的三角形，绕这条边的中点旋转半圈。", "tts": "把复制的三角形，绕这条边的中点旋转半圈。", "en": "Rotate the copy half a turn around the midpoint of this side."}
+  ]},
+  {"scene": "para", "lines": [
+    {"zh": "看，两个完全一样的三角形，正好拼成一个平行四边形。", "tts": "看，两个完全一样的三角形，正好拼成一个平行四边形。", "en": "Two identical triangles make a parallelogram."},
+    {"zh": "它的底还是 6 米，高还是 4 米，没有变。", "tts": "它的底还是六米，高还是四米，没有变。", "en": "Its base is still 6 m and its height is still 4 m."},
+    {"zh": "平行四边形面积是底乘高：6 × 4 = 24 平方米。", "tts": "平行四边形面积是底乘高，六乘四，等于二十四平方米。", "en": "Parallelogram area is base times height: 6 × 4 = 24."},
+    {"zh": "一个三角形只占一半，所以再除以 2，等于 12 平方米。", "tts": "一个三角形只占一半，所以再除以二，等于十二平方米。", "en": "One triangle is half of it: 24 ÷ 2 = 12 square meters."}
+  ]},
+  {"scene": "outro", "lines": [
+    {"zh": "所以三角形面积 = 底 × 高 ÷ 2。", "tts": "所以三角形面积等于底乘高除以二。", "en": "So triangle area = base × height ÷ 2."},
+    {"zh": "除以 2 不是规定：两个一样的三角形，才能拼成平行四边形。", "tts": "除以二不是规定，是因为两个一样的三角形，才能拼成平行四边形。", "en": "The ÷ 2 comes from two identical triangles forming a parallelogram."},
+    {"zh": "记住：底和高要互相垂直，面积单位要写平方米。", "tts": "记住，底和高要互相垂直，面积单位要写平方米。", "en": "Remember: base and height must be perpendicular, and use square units."}
+  ]}
+]

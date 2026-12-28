@@ -7,7 +7,7 @@
 <meta name="description" content="老师报平均分、鞋店看哪个尺码最好卖、班长想知道中间的同学有多高——这三件事分别用到平均数、众数和中位数。它们都用来描述一组数据，但看问题的角度完全不同：平均数每个数都参与计算，信息最全，却最怕极端值；中位数排好队取中间，稳定不被拉偏；众数看谁出现得最多，适合找「最常见」。这节课把它们算清楚，也说清什么时候该用哪一个。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=ec61a5ce">
+<link rel="stylesheet" href="assets/css/site.css?v=f929cb30">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -20,7 +20,9 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="lessons.html" aria-current="page">全部课时</a></nav>
+      <a href="lessons.html" aria-current="page">全部课时</a>
+      <a href="labs.html">互动实验室</a>
+    </nav>
     <div class="nav-side">
       <span class="pill">163 节课时</span>
       <span>北师大版</span>
@@ -66,6 +68,8 @@
                 你的浏览器不支持视频播放，<a href="assets/videos/pingjunshu.mp4">点此下载视频</a>。
               </video>
             </div>
+            <div class="chapters" aria-label="视频章节"><button type="button" class="chapter" data-t="0.00"><span class="t">0:00</span>三个数，三种眼光</button><button type="button" class="chapter" data-t="27.48"><span class="t">0:27</span>平均数：加起来再除</button><button type="button" class="chapter" data-t="56.83"><span class="t">0:56</span>平均数怕极端值</button><button type="button" class="chapter" data-t="80.91"><span class="t">1:20</span>中位数：排好队，取中间</button><button type="button" class="chapter" data-t="112.83"><span class="t">1:52</span>众数：出现次数最多的</button><button type="button" class="chapter" data-t="140.61"><span class="t">2:20</span>三个数，怎么选</button><button type="button" class="chapter" data-t="167.98"><span class="t">2:47</span>例题与三个易错点</button></div>
+            <div class="video-note">第 1 节用考试分数、鞋码销量、身高排队三个场景对应三个统计量；第 2 节用四个身高演示平均数的算法，并给出加权平均数的写法；第 3 节用「四个人 10 元、一个人 100 元」的柱状图，画出平均数 28 与大多数人 10 两条线，说明平均数被极端值拉偏；第 4 节先排序再取正中间，偶数个数据取两个的平均；第 5 节给出现次数最多的数打标记，说明众数可以有多个、也可能没有；第 6 节用三张卡片对比适用场景；第 7 节用五次成绩算出三个量并列出三个易错点。</div>
           </div>
         </section>
         <section class="block" id="knowledge">
@@ -89,7 +93,7 @@
 </article>
 <article class="know">
   <div class="know-head"><span class="kind example">例题</span><h3>例 1：平均数</h3></div>
-  <p>平均数 = 总数 ÷ 个数；4 个数 120、130、140、150 的平均数是 540 ÷ 4 = 135。</p><p>平均数一定介于最小值和最大值之间，不一定是数据里出现过的数。</p><p>加权平均数要把每个数乘对应的权重再除以权重和，不能直接相加除以个数。</p><p class="formula-big">x̄ = 总数 ÷ 个数</p>
+  <p>平均数 = 总数 ÷ 个数；4 个数 120、130、140、150 的平均数是 540 ÷ 4 = 135。</p><p>平均数不大于最大值、不小于最小值（全相等时取等号），不一定是数据里出现过的数。</p><p>加权平均数要把每个数乘对应的权重再除以权重和，不能直接相加除以个数。</p><p class="formula-big">x̄ = 总数 ÷ 个数</p>
 </article>
 <article class="know">
   <div class="know-head"><span class="kind example">例题</span><h3>例 2：中位数与众数</h3></div>
@@ -190,11 +194,17 @@
           <li><a href="lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="lessons.html#chuzhong">初中数学</a></li>
           <li><a href="lessons.html#gaozhong">高中数学</a></li>
-          <li></li>
+          <li><a href="labs.html">互动实验室</a></li>
         </ul>
       </div>
       <div>
-        
+        <h4>关于</h4>
+        <ul>
+          <li><a href="index.html#how">学习方法</a></li>
+          <li><a href="lesson-gougu.html">示范课时 · 勾股定理</a></li>
+          <li>纯静态站点，无账号与追踪</li>
+          <li>动画 Manim · 配音 edge-tts</li>
+        </ul>
       </div>
     </div>
     <div class="footer-base">
@@ -203,6 +213,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=ec61a5ce"></script>
+<script src="assets/js/site.js?v=f929cb30"></script>
 </body>
 </html>

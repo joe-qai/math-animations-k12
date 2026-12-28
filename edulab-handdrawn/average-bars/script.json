@@ -1,0 +1,22 @@
+[
+  {"scene": "intro", "lines": [
+    {"zh": "四个同学跳绳，分别跳了 120、130、140、150 个。", "tts": "四个同学跳绳，分别跳了一百二十、一百三十、一百四十、一百五十个。", "en": "Four students jumped 120, 130, 140 and 150 times."},
+    {"zh": "这一组大概能跳多少个呢？", "tts": "这一组大概能跳多少个呢？", "en": "About how many does this group jump?"},
+    {"zh": "今天用移多补少，把四根柱子变得一样高。", "tts": "今天用移多补少，把四根柱子变得一样高。", "en": "Move the extra to the shorter bars to make them equal."}
+  ]},
+  {"scene": "move", "lines": [
+    {"zh": "先画四根柱子，标出每个人的个数。", "tts": "先画四根柱子，标出每个人的个数。", "en": "Draw four bars for the four students."},
+    {"zh": "最多的 150 多了 15，最少的 120 少了 15。", "tts": "最多的一百五十多了十五，最少的一百二十少了十五。", "en": "150 has 15 extra; 120 is short by 15."},
+    {"zh": "把多的 15 个，移给最矮的那根柱子。", "tts": "把多的十五个，移给最矮的那根柱子。", "en": "Move 15 from the tallest bar to the shortest."},
+    {"zh": "再看：140 多了 5，130 少了 5。", "tts": "再看，一百四十多了五，一百三十少了五。", "en": "140 has 5 extra; 130 is short by 5."},
+    {"zh": "把 5 个也移过去，四根柱子就一样高了。", "tts": "把五个也移过去，四根柱子就一样高了。", "en": "Move 5 more, and all four bars match."}
+  ]},
+  {"scene": "calc", "lines": [
+    {"zh": "一样高时是 135 个，这就是平均数。", "tts": "一样高的时候是一百三十五个，这就是平均数。", "en": "The common height 135 is the average."},
+    {"zh": "也能用总数除以份数：540 ÷ 4 = 135。", "tts": "也能用总数除以份数，五百四十除以四，等于一百三十五。", "en": "Or total divided by count: 540 ÷ 4 = 135."}
+  ]},
+  {"scene": "outro", "lines": [
+    {"zh": "平均数不大于最大值，也不小于最小值。", "tts": "平均数不大于最大值，也不小于最小值。", "en": "The average is between the minimum and maximum, inclusive."},
+    {"zh": "一组数全都相等时，平均数才恰好等于它们。", "tts": "一组数全都相等时，平均数才恰好等于它们。", "en": "Only when all values are equal does the average equal them."}
+  ]}
+]

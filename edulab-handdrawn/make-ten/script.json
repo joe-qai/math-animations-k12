@@ -1,0 +1,21 @@
+[
+  {"scene": "intro", "lines": [
+    {"zh": "十格盒里已有 9 个鸡蛋，盒外还有 4 个。", "tts": "十格盒里已有九个鸡蛋，盒外还有四个。", "en": "Nine eggs are in the ten-frame, four are outside."},
+    {"zh": "一共有多少个鸡蛋呢？", "tts": "一共有多少个鸡蛋呢？", "en": "How many eggs are there in all?"},
+    {"zh": "用凑十法，先让盒子装满十格。", "tts": "用凑十法，先让盒子装满十格。", "en": "Use make-ten: fill the ten-frame first."}
+  ]},
+  {"scene": "split", "lines": [
+    {"zh": "十格盒里只差最后一格就满了。", "tts": "十格盒里只差最后一格就满了。", "en": "The ten-frame has just one empty cell left."},
+    {"zh": "从外面的 4 个里，先拿 1 个放进空格。", "tts": "从外面的四个里，先拿一个放进空格。", "en": "Take one of the four outside and put it in the empty cell."},
+    {"zh": "把 4 拆成 1 和 3：一个去凑十，剩下三个。", "tts": "把四拆成一和三，一个去凑十，剩下三个。", "en": "Split 4 into 1 and 3: one makes ten, three remain."},
+    {"zh": "看，十个格子正好装满，一格不空！", "tts": "看，十个格子正好装满，一格不空！", "en": "Now all ten cells are full!"}
+  ]},
+  {"scene": "sum", "lines": [
+    {"zh": "盒里是 10 个，盒外还剩 3 个。", "tts": "盒里是十个，盒外还剩三个。", "en": "Ten inside, three left outside."},
+    {"zh": "10 + 3 = 13，所以 9 + 4 = 13。", "tts": "十加三等于十三，所以九加四等于十三。", "en": "10 + 3 = 13, so 9 + 4 = 13."}
+  ]},
+  {"scene": "outro", "lines": [
+    {"zh": "凑十法：看谁差几，就从另一个数里拆出几。", "tts": "凑十法，看谁差几，就从另一个数里拆出几。", "en": "Make-ten: split the other number to fill the gap."},
+    {"zh": "口诀：见九想一，先凑满十，再加剩下的。", "tts": "口诀，见九想一，先凑满十，再加剩下的。", "en": "See 9, think 1: make ten, then add the rest."}
+  ]}
+]
