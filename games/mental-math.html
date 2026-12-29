@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口算闯关 · 数益坊</title>
+<link rel="stylesheet" href="../assets/css/site.css?v=ec61a5ce">
+<style>
+.ks-wrap { max-width: 760px; margin: 0 auto; padding: 28px 0 48px; }
+.ks-head h1 { font-size: 28px; margin: 10px 0 4px; }
+.ks-head p { color: var(--muted); font-size: 14px; margin: 0; }
+.ks-levels { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 14px; }
+.ks-lv { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; transition: .15s; }
+.ks-lv:hover { border-color: var(--board-3); }
+.ks-lv.on { background: var(--board); color: var(--chalk-white); border-color: var(--board); }
+.ks-board { background: var(--board); border-radius: 14px; padding: 26px 24px; color: var(--chalk-white); box-shadow: var(--shadow-md); }
+.ks-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: rgba(244,239,226,.75); }
+.ks-bar b { color: var(--chalk); font-variant-numeric: tabular-nums; }
+.ks-q { text-align: center; font-size: clamp(36px, 8vw, 60px); font-weight: 800; letter-spacing: 2px; margin: 34px 0 22px; font-variant-numeric: tabular-nums; }
+.ks-q .blank { display: inline-block; min-width: 1.4em; border-bottom: 3px dashed var(--chalk); color: var(--chalk); }
+.ks-input-row { display: flex; justify-content: center; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ks-input { width: 170px; padding: 12px 14px; font-size: 26px; font-weight: 700; text-align: center; border-radius: 10px; border: 2px solid rgba(244,239,226,.35); background: rgba(255,253,247,.96); color: var(--ink); outline: none; }
+.ks-input:focus { border-color: var(--chalk); }
+.ks-btn { border: none; border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--chalk); color: #2c2412; transition: .15s; }
+.ks-btn:hover { filter: brightness(1.06); }
+.ks-btn.ghost { background: transparent; color: var(--chalk-white); border: 1px solid rgba(244,239,226,.35); }
+.ks-fb { min-height: 56px; margin-top: 18px; text-align: center; font-size: 15px; line-height: 1.7; }
+.ks-fb.ok { color: #a8e6c4; }
+.ks-fb.no { color: #ffb3a0; }
+.ks-fb small { display: block; opacity: .85; font-size: 13px; }
+.ks-done { text-align: center; padding: 20px 0 8px; }
+.ks-done h2 { font-size: 28px; color: var(--chalk); margin: 0 0 8px; }
+.ks-done p { color: rgba(244,239,226,.85); font-size: 15px; }
+.ks-wrong { margin-top: 18px; background: var(--paper); border-radius: 10px; padding: 14px 18px; color: var(--ink); font-size: 13px; }
+.ks-wrong h4 { margin: 0 0 8px; font-size: 14px; }
+.ks-wrong ul { margin: 0; padding-left: 18px; line-height: 1.8; }
+.ks-tip { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">数</span><span>数益坊<small>K12 数学 · 动画课</small></span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../lessons.html">全部课时</a>
+      <a href="index.html" aria-current="page">数学游戏</a>
+    </nav>
+    <div class="nav-side"><span class="pill">口算闯关</span></div>
+  </div>
+</header>
+<main id="main">
+  <div class="ks-wrap">
+    <div class="ks-head">
+      <div class="chip-row"><span class="chip xiaoxue">小学数学</span><span class="chip">动笔算一算</span></div>
+      <h1>口算闯关</h1>
+      <p>看懂不算会，自己算对才算会。选一个关卡，键盘输入答案、回车提交，错了会给提示并记进错题本。</p>
+    </div>
+
+    <div class="ks-levels" id="levels"></div>
+
+    <div class="ks-board">
+      <div class="ks-bar">
+        <span id="lvName">第 1 关</span>
+        <span>第 <b id="idx">1</b> / 10 题 · 连对 <b id="streak">0</b> · 答对 <b id="right">0</b></span>
+        <label style="cursor:pointer;"><input type="checkbox" id="timed"> 限时 60 秒</label>
+        <span id="clock"></span>
+      </div>
+      <div id="play" style="display:none;">
+        <div class="ks-q" id="question"></div>
+        <div class="ks-input-row">
+          <input class="ks-input" id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="填入答案" aria-label="填写答案">
+          <button class="ks-btn" id="submit">提交</button>
+          <button class="ks-btn ghost" id="skipBtn">跳过</button>
+        </div>
+        <div class="ks-fb" id="feedback"></div>
+      </div>
+      <div id="done" class="ks-done" style="display:none;">
+        <h2 id="doneTitle"></h2>
+        <p id="doneText"></p>
+        <div style="margin-top:18px;"><button class="ks-btn" id="again">再练一次</button></div>
+        <div class="ks-wrong" id="wrongBox" style="display:none;"></div>
+      </div>
+    </div>
+    <p class="ks-tip">每关 10 题，题目随机生成；限时模式只在提交时计时，可随时关闭。答错的题会在关底集中回看。</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div><h4>数学游戏</h4><ul style="margin-top:12px;padding-left:18px;">
+      <li><a href="error-doctor.html" style="color:var(--muted)">错因急诊室</a></li>
+      <li><a href="balance-detective.html" style="color:var(--muted)">天平侦探</a></li>
+      <li><a href="grid-mover.html" style="color:var(--muted)">格子搬运工</a></li>
+      <li><a href="arithmetic-match.html" style="color:var(--muted)">口算消消乐</a></li>
+      <li><a href="sudoku.html" style="color:var(--muted)">数独</a></li>
+      <li><a href="huarongdao.html" style="color:var(--muted)">数字华容道</a></li>
+    </ul></div>
+    <div><h4>课程</h4><ul style="margin-top:12px;padding-left:18px;">
+      <li><a href="../lessons.html#xiaoxue" style="color:var(--muted)">小学数学</a></li>
+      <li><a href="../lessons.html#chuzhong" style="color:var(--muted)">初中数学</a></li>
+      <li><a href="../lessons.html#gaozhong" style="color:var(--muted)">高中数学</a></li>
+    </ul></div>
+  </div>
+</footer>
+<script>
+const LEVELS = [
+  { name: '第 1 关 · 20 以内进退位', tip: '凑十法、破十法', gen: () => {
+    if (Math.random() < .5) { const a = 5 + Math.floor(Math.random()*5), b = 11 - a + Math.floor(Math.random()*a); return { q: `${a} + ${b}`, a: a + b, hint: `把 ${b} 拆开，先给 ${a} 凑成 10` }; }
+    const a = 11 + Math.floor(Math.random()*8), b = a - 10 + 1 + Math.floor(Math.random()*(10-(a-10+1))); return { q: `${a} − ${b}`, a: a - b, hint: `把 ${a} 拆成 10 和 ${a-10}，先用 10 减` };
+  }},
+  { name: '第 2 关 · 表内乘除', tip: '乘法口诀与平均分', gen: () => {
+    const x = 2 + Math.floor(Math.random()*8), y = 2 + Math.floor(Math.random()*8);
+    if (Math.random() < .5) return { q: `${x} × ${y}`, a: x*y, hint: `想口诀：${x} 乘 ${y}` };
+    return { q: `${x*y} ÷ ${x}`, a: y, hint: `想：${x} 乘几等于 ${x*y}？` };
+  }},
+  { name: '第 3 关 · 100 以内竖式', tip: '满十进一、借一当十', gen: () => {
+    if (Math.random() < .5) { const a = 25 + Math.floor(Math.random()*60), b = 15 + Math.floor(Math.random()*40); return { q: `${a} + ${b}`, a: a+b, hint: '个位满十向十位进 1' }; }
+    const a = 50 + Math.floor(Math.random()*45), b = 14 + Math.floor(Math.random()*(a-15)); return { q: `${a} − ${b}`, a: a-b, hint: '个位不够减，向十位借 1 当 10' };
+  }},
+  { name: '第 4 关 · 两三位数乘除', tip: '多位数乘一位、除数一位', gen: () => {
+    if (Math.random() < .5) { const a = 12 + Math.floor(Math.random()*90), b = 2 + Math.floor(Math.random()*8); return { q: `${a} × ${b}`, a: a*b, hint: `从个位乘起，${b} 乘 ${a%10} 满几十就进几` }; }
+    const b = 2 + Math.floor(Math.random()*8), q = 11 + Math.floor(Math.random()*40), r = Math.floor(Math.random()*b);
+    return { q: `${b*q+r} ÷ ${b}`, a: q, hint: r ? `余数 ${r} 比除数 ${b} 小，商是 ${q}` : `整除，商就是 ${q}` };
+  }},
+  { name: '第 5 关 · 小数加减与乘除', tip: '小数点对齐、商不变', gen: () => {
+    const t = Math.floor(Math.random()*3);
+    if (t === 0) { const a = (10 + Math.floor(Math.random()*80))/10, b = (10 + Math.floor(Math.random()*80))/10; return { q: `${a.toFixed(1)} + ${b.toFixed(1)}`, a: +(a+b).toFixed(1), hint: '小数点对齐，从右往左算' }; }
+    if (t === 1) { const a = (2 + Math.floor(Math.random()*9)), b = (2 + Math.floor(Math.random()*9)); return { q: `${(a/10).toFixed(1)} × ${b}`, a: +(a*b/10).toFixed(1), hint: `先算 ${a} × ${b}，再点一位小数` }; }
+    const b = 2 + Math.floor(Math.random()*6), q = 3 + Math.floor(Math.random()*12); return { q: `${(b*q/10).toFixed(1)} ÷ ${(b/10).toFixed(1)}`, a: q, hint: '被除数和除数同时乘 10，商不变' };
+  }},
+  { name: '第 6 关 · 同分母分数加减', tip: '分母不变，分子相加减', gen: () => {
+    const d = 5 + Math.floor(Math.random()*8), a = 1 + Math.floor(Math.random()*(d-2)), b = 1 + Math.floor(Math.random()*(d-1-a));
+    if (Math.random() < .5) return { q: `${a}/${d} + ${b}/${d}`, a: `${a+b}/${d}`, hint: '分母不变，分子相加', alt: [(a+b)+'/'+d] };
+    const s = a + b; return { q: `${s}/${d} − ${a}/${d}`, a: `${b}/${d}`, hint: '分母不变，分子相减' };
+  }}
+];
+const RIGHT = new Set(['ok','正确']), WRONG = new Set(['no','错误']);
+let cur = 0, item = null, idx = 0, right = 0, streak = 0, wrongs = [], timer = null, pending = null, left = 60;
+const $ = id => document.getElementById(id);
+function fmtAns(x) { return String(x).trim().replace(/\s+/g,'').replace(/^(0+)(?=\d)/,''); }
+function eq(a, b) {
+  const norm = s => String(s).trim().replace(/\s+/g,'').replace(/。$/,'');
+  if (norm(a) === norm(b)) return true;
+  const na = Number(a), nb = Number(b);
+  return a !== '' && b !== '' && !isNaN(na) && !isNaN(nb) && Math.abs(na - nb) < 1e-6;
+}
+function renderLevels() {
+  $('levels').innerHTML = LEVELS.map((l,i) => `<button class="ks-lv${i===cur?' on':''}" data-i="${i}">${l.name}</button>`).join('');
+}
+function startClock() {
+  clearInterval(timer); left = 60; $('clock').textContent = '';
+  if (!$('timed').checked) return;
+  timer = setInterval(() => {
+    left--; $('clock').textContent = `⏱ ${left} 秒`;
+    if (left <= 0) { clearInterval(timer); finish(true); }
+  }, 1000);
+}
+function start() {
+  clearTimeout(pending);
+  $('submit').disabled = false; $('skipBtn').disabled = false;
+  idx = 0; right = 0; streak = 0; wrongs = [];
+  $('play').style.display = ''; $('done').style.display = 'none';
+  renderLevels(); $('lvName').textContent = LEVELS[cur].name + ' · ' + LEVELS[cur].tip;
+  startClock(); next();
+}
+function next() {
+  if (idx >= 10) { finish(false); return; }
+  item = LEVELS[cur].gen();
+  $('idx').textContent = idx + 1; $('streak').textContent = streak; $('right').textContent = right;
+  $('question').innerHTML = `${item.q} = <span class="blank">?</span>`;
+  $('ans').value = ''; $('feedback').textContent = ''; $('feedback').className = 'ks-fb';
+  $('ans').focus();
+}
+function check(skipped) {
+  if (!item || $('play').style.display === 'none') return;
+  const val = $('ans').value.trim();
+  if (!skipped && val === '') { $('ans').focus(); return; }
+  let ok = !skipped && eq(val, item.a);
+  if (ok) { right++; streak++; $('feedback').className = 'ks-fb ok'; $('feedback').innerHTML = `✓ 答对啦！${item.q} = ${item.a}`; }
+  else {
+    streak = 0; wrongs.push(`${item.q} = ${item.a}（${item.hint}）`);
+    $('feedback').className = 'ks-fb no';
+    $('feedback').innerHTML = `${skipped ? '已跳过' : '再想想～'} 正确答案是 <b>${item.a}</b><small>${item.hint}</small>`;
+  }
+  $('right').textContent = right; $('streak').textContent = streak;
+  idx++;
+  $('submit').disabled = true; $('skipBtn').disabled = true;
+  pending = setTimeout(() => { $('submit').disabled = false; $('skipBtn').disabled = false; if (idx < 10) next(); else finish(false); }, ok ? 700 : 1400);
+}
+function finish(timeout) {
+  clearInterval(timer); $('play').style.display = 'none'; $('done').style.display = '';
+  $('doneTitle').textContent = timeout ? '时间到！' : (right >= 8 ? '太棒啦，通关！' : right >= 5 ? '不错，再练一练更稳' : '别急，先把错题看懂');
+  $('doneText').textContent = `本关答对 ${right} / 10 题${timeout ? '（限时 60 秒）' : ''}。`;
+  $('wrongBox').style.display = wrongs.length ? '' : 'none';
+  if (wrongs.length) $('wrongBox').innerHTML = `<h4>错题回看（${wrongs.length} 题）</h4><ul>${wrongs.map(w=>`<li>${w}</li>`).join('')}</ul>`;
+}
+$('levels').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; start(); });
+$('submit').addEventListener('click', () => check(false));
+$('skipBtn').addEventListener('click', () => check(true));
+$('again').addEventListener('click', start);
+$('ans').addEventListener('keydown', e => { if (e.key === 'Enter') check(false); });
+$('timed').addEventListener('change', startClock);
+renderLevels(); $('lvName').textContent = LEVELS[0].name + ' · ' + LEVELS[0].tip;
+$('play').style.display = ''; startClock(); next();
+</script>
+</body>
+</html>
