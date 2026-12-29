@@ -335,6 +335,34 @@ def mmss(seconds: float) -> str:
     return f"{seconds // 60}:{seconds % 60:02d}"
 
 
+GAME_BY_LESSON = {
+    "gougu-dingli": "grid-mover", "gougu-nidingli": "grid-mover",
+    "pingxing-mianji": "grid-mover", "tixing-mianji": "grid-mover",
+    "sanjiaoxing-mianji": "grid-mover", "changfangxing-mianji": "grid-mover",
+    "yuan-mianji": "grid-mover",
+    "jianyi-fangcheng": "balance-detective", "fangcheng-yingyong": "balance-detective",
+    "yiyuan-yici-fangcheng": "balance-detective", "daishushi-qiuzhi": "balance-detective",
+    "zimu-biaoshi": "balance-detective",
+}
+
+GAME_INFO = {
+    "grid-mover": ("🧱", "格子搬运工", "把这一课的面积图形亲手剪拼、搬一搬，公式就出来了"),
+    "balance-detective": ("⚖️", "天平侦探", "等式像天平，两边同时操作，把 x 单独称出来"),
+    "error-doctor": ("🩺", "错因急诊室", "这一课最容易错在哪？去给小粉笔的错题诊断一下"),
+}
+
+def game_link(lesson: dict) -> str:
+    """在视频下方放一个轻巧的「玩一玩」入口，把课时与对应小游戏连起来。"""
+    gid = GAME_BY_LESSON.get(lesson["id"], "error-doctor")
+    icon, name, desc = GAME_INFO[gid]
+    return (
+        f'<a class="game-entry" href="games/{gid}.html">'
+        f'<span class="ge-icon">{icon}</span>'
+        f'<span class="ge-txt"><b>玩一玩 · {esc(name)}</b><small>{esc(desc)}</small></span>'
+        '<span class="ge-arrow">→</span></a>'
+    )
+
+
 def head(title: str, description: str, prefix: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -367,6 +395,7 @@ def header(prefix: str = "", current: str = "") -> str:
       <a href="{prefix}index.html"{cur('home')}>首页</a>
       <a href="{prefix}lessons.html"{cur('lessons')}>全部课时</a>
       <a href="{prefix}labs.html"{cur('labs')}>互动实验室</a>
+<a href="{prefix}games/index.html"{cur('games')}>数学游戏</a>
     </nav>
     <div class="nav-side">
       <span class="pill">{len(LESSONS)} 节课时</span>
@@ -395,6 +424,7 @@ def footer(prefix: str = "") -> str:
           <li><a href="{prefix}lessons.html#chuzhong">初中数学</a></li>
           <li><a href="{prefix}lessons.html#gaozhong">高中数学</a></li>
           <li><a href="{prefix}labs.html">互动实验室</a></li>
+<li><a href="{prefix}games/index.html">数学游戏</a></li>
         </ul>
       </div>
       <div>
@@ -666,6 +696,14 @@ def build_home() -> str:
       </div>
       <a class="btn btn-primary" href="labs.html">进入实验室 →</a>
     </section>
+
+    <section class="lab-strip reveal">
+      <div>
+        <h2>错题也能玩，公式自己拼出来</h2>
+        <p>错因急诊室帮你找准每一步错在哪，天平侦探把方程变成平衡的游戏，格子搬运工让你亲手把 9 格与 16 格搬进斜边正方形。</p>
+      </div>
+      <a class="btn btn-primary" href="games/index.html">进入数学游戏 →</a>
+    </section>
   </div>
 </main>
 """
@@ -817,6 +855,7 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
               </video>
             </div>
             {f'<div class="video-note">{esc(lesson["videoNote"])}</div>' if lesson.get('videoNote') else ''}
+            {game_link(lesson)}
           </div>""",
         ))
     sections.append((

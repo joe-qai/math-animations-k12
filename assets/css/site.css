@@ -1639,3 +1639,14 @@ p { margin: 0; }
 .game-card-inner h3 { margin:0 0 6px; font-size:17px; font-weight:700; color:var(--ink); }
 .game-card-inner p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
 @media(max-width:640px){.game-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* 课时页的「玩一玩」入口 */
+.game-entry { display:flex; align-items:center; gap:12px; margin-top:12px; padding:10px 14px;
+  border:1px solid var(--line); border-radius:var(--radius); background:var(--paper);
+  text-decoration:none; color:inherit; transition:border-color .18s, background .18s; }
+.game-entry:hover { border-color:var(--board-3); background:var(--paper-2); }
+.game-entry .ge-icon { font-size:22px; line-height:1; flex:none; }
+.game-entry .ge-txt { display:flex; flex-direction:column; flex:1; min-width:0; }
+.game-entry .ge-txt b { font-size:13.5px; color:var(--ink); }
+.game-entry .ge-txt small { font-size:12px; color:var(--muted); }
+.game-entry .ge-arrow { color:var(--board-3); font-weight:700; }
