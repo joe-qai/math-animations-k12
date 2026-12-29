@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def check_links() -> None:
     bad = []
-    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "labs").glob("*.html")):
+    for page in sorted(ROOT.glob("*.html")):
         text = page.read_text(encoding="utf-8")
         for match in re.finditer(r'(?:href|src)="([^"]+)"', text):
             url = match.group(1)

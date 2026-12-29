@@ -2,7 +2,7 @@
 """把 site/lessons.py 的内容渲染成纯静态 HTML 页面。
 
 用法：python site/build.py
-产物：index.html、lessons.html、labs.html、lesson-*.html（全部是静态文件）
+产物：index.html、lessons.html、lesson-*.html（全部是静态文件）
 """
 
 from __future__ import annotations
@@ -226,44 +226,6 @@ THUMB = {
     "huigui-duli": "回归看相关，检验看 χ²",
 }
 
-LABS = [
-    {
-        "no": "LAB 01",
-        "title": "数轴上的加法",
-        "desc": "在数轴上跳格子：加几就向右跳几格，负数就向左跳。进位与退位，都变成脚步。",
-        "href": "labs/number-line.html",
-        "for": "小学 · 加法",
-    },
-    {
-        "no": "LAB 02",
-        "title": "竖式加法",
-        "desc": "一位一位对齐，满十进一。把竖式的每一步拆开看，进位不再靠死记。",
-        "href": "labs/vertical.html",
-        "for": "小学 · 加法",
-    },
-    {
-        "no": "LAB 03",
-        "title": "面积拼图",
-        "desc": "拖一拖、剪一剪：平行四边形、三角形、梯形的面积公式，都能拼出来。",
-        "href": "labs/area.html",
-        "for": "小学 · 面积",
-    },
-    {
-        "no": "LAB 04",
-        "title": "乘法点阵",
-        "desc": "点阵转个方向，行列互换、总数不变。交换律不是规定，是数出来的。",
-        "href": "labs/multiplication.html",
-        "for": "小学 · 乘法",
-    },
-    {
-        "no": "LAB 05",
-        "title": "勾股定理拼图",
-        "desc": "调节两条直角边，把两个小正方形里的小方格，一格一格搬进斜边的大正方形。",
-        "href": "labs/pythagoras.html",
-        "for": "初中 · 勾股定理",
-    },
-]
-
 DIFFICULTY = {1: "基础", 2: "进阶", 3: "挑战"}
 
 
@@ -394,8 +356,7 @@ def header(prefix: str = "", current: str = "") -> str:
     <nav class="nav-links" aria-label="主导航">
       <a href="{prefix}index.html"{cur('home')}>首页</a>
       <a href="{prefix}lessons.html"{cur('lessons')}>全部课时</a>
-      <a href="{prefix}labs.html"{cur('labs')}>互动实验室</a>
-<a href="{prefix}games/index.html"{cur('games')}>数学游戏</a>
+      <a href="{prefix}games/index.html"{cur('games')}>数学游戏</a>
     </nav>
     <div class="nav-side">
       <span class="pill">{len(LESSONS)} 节课时</span>
@@ -423,8 +384,7 @@ def footer(prefix: str = "") -> str:
           <li><a href="{prefix}lessons.html#xiaoxue">小学数学</a></li>
           <li><a href="{prefix}lessons.html#chuzhong">初中数学</a></li>
           <li><a href="{prefix}lessons.html#gaozhong">高中数学</a></li>
-          <li><a href="{prefix}labs.html">互动实验室</a></li>
-<li><a href="{prefix}games/index.html">数学游戏</a></li>
+          <li><a href="{prefix}games/index.html">数学游戏</a></li>
         </ul>
       </div>
       <div>
@@ -547,15 +507,6 @@ def knowledge_blocks(lesson: dict) -> str:
 </article>"""
         )
     return "".join(out)
-
-
-def lab_link(lesson: dict) -> str | None:
-    mapping = {
-        "chengfa-yiyi": ("labs/multiplication.html", "乘法点阵实验室", "把点阵转 90 度，亲眼确认 3 × 4 = 4 × 3。"),
-        "sanjiaoxing-mianji": ("labs/area.html", "面积拼图实验室", "拖动图形，把两个三角形拼成平行四边形。"),
-        "gougu-dingli": ("labs/pythagoras.html", "勾股定理拼图", "调节直角边长度，看小方格如何搬进斜边正方形。"),
-    }
-    return mapping.get(lesson["id"])
 
 
 def build_home() -> str:
@@ -691,14 +642,6 @@ def build_home() -> str:
 
     <section class="lab-strip reveal">
       <div>
-        <h2>动手拖一拖，比看十遍更清楚</h2>
-        <p>互动实验室里有数轴跳格、竖式进位、面积拼图、乘法点阵和勾股定理拼图。全部是浏览器里直接运行的静态页面，不需要安装任何东西。</p>
-      </div>
-      <a class="btn btn-primary" href="labs.html">进入实验室 →</a>
-    </section>
-
-    <section class="lab-strip reveal">
-      <div>
         <h2>错题也能玩，公式自己拼出来</h2>
         <p>错因急诊室帮你找准每一步错在哪，天平侦探把方程变成平衡的游戏，格子搬运工让你亲手把 9 格与 16 格搬进斜边正方形。</p>
       </div>
@@ -762,42 +705,6 @@ def build_catalog() -> str:
     )
 
 
-def build_labs() -> str:
-    cards = []
-    for lab in LABS:
-        cards.append(
-            f"""
-<article class="lab-card reveal">
-  <span class="lab-no">{lab['no']} · {esc(lab['for'])}</span>
-  <h3>{esc(lab['title'])}</h3>
-  <p>{esc(lab['desc'])}</p>
-  <a class="lab-open" href="{lab['href']}">打开实验</a>
-</article>"""
-        )
-
-    return (
-        head("互动实验室 · 数益坊", "数益坊互动实验室：数轴加法、竖式加法、面积拼图、乘法点阵、勾股定理拼图，全部为浏览器内运行的静态页面。")
-        + header("", "labs")
-        + f"""
-<main id="main">
-  <div class="wrap">
-    <header class="catalog-head">
-      <h1>互动实验室</h1>
-      <p>视频负责把道理讲清楚，实验室负责让你亲手验证一遍。拖动、旋转、剪拼——数学不是只能看的。</p>
-    </header>
-    <section class="section">
-      <div class="lab-grid">{''.join(cards)}</div>
-      <div class="note-panel">
-        这些实验是独立的静态页面，直接用浏览器打开即可，支持触摸操作。画布在窄屏上可横向滑动查看，操作体验以电脑或平板为佳。建议先看完对应课时的视频，再回来动手。
-      </div>
-    </section>
-  </div>
-</main>
-"""
-        + footer()
-    )
-
-
 def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
     stage = STAGE_BY_ID[lesson["stage"]]
     seconds = video_seconds(lesson["id"])
@@ -805,18 +712,6 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
     goals = "".join(f"<li>{esc(g)}</li>" for g in lesson["goals"])
     pitfalls = "".join(f"<li>{esc(p)}</li>" for p in lesson["pitfalls"])
     variations = lesson.get("variations") or []
-    lab = lab_link(lesson)
-
-    lab_aside = ""
-    if lab:
-        href, title, desc = lab
-        lab_aside = f"""
-      <div class="aside-lab">
-        <h3>动手验证</h3>
-        <div class="al-title">{esc(title)}</div>
-        <p>{esc(desc)}</p>
-        <a href="{href}">打开实验 →</a>
-      </div>"""
 
     pager = []
     if prev:
@@ -961,7 +856,6 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
             <h3>学完能做到</h3>
             <ul class="goal-list">{goals}</ul>
           </div>
-          {lab_aside}
           <p class="aside-note">{aside_note}</p>
         </div>
       </aside>
@@ -985,7 +879,6 @@ def main() -> None:
     for name, content in (
         ("index.html", build_home()),
         ("lessons.html", build_catalog()),
-        ("labs.html", build_labs()),
     ):
         write_if_changed(ROOT / name, content)
         print(f"[OK] {name}")
