@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "三角恒等变换：余弦相反，正弦相同",
+    "grade": "高一",
+    "topic": "三角恒等变换",
+    "style": "chalk",
+    "speechRate": -5,
+    "tts": "edge",
+    "problem": "15° 不是特殊角，怎样用 45° 与 30° 求出 cos15°？再由和差角公式推出二倍角与辅助角公式。",
+    "answer": "$\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta$；$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$。"
+  },
+  "intro": [
+    {
+      "show": "求 $\\cos 15^\\circ$ 的值。$15^\\circ$ 不是特殊角，但它等于 $45^\\circ-30^\\circ$。",
+      "say": "同学们先看这道题：求余弦 15 度。15 度不是特殊角，可它等于 45 度减 30 度。"
+    },
+    {
+      "show": "这节课从两角差的余弦出发，推出和角、二倍角与辅助角公式。",
+      "say": "今天我们就从两角差的余弦出发，一路推出和角、二倍角和辅助角公式。"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "两角差的余弦",
+      "short": "起点",
+      "goal": "用 $45^\\circ-30^\\circ$ 求 $\\cos 15^\\circ$",
+      "beats": [
+        {
+          "say": "两角相减的余弦公式是：余弦括号阿尔法减贝塔，等于余弦阿尔法乘余弦贝塔，加上正弦阿尔法乘正弦贝塔。注意中间是加号：余弦里相减时，符号与括号里相反。",
+          "do": [
+            { "write": "!!$\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta$!!", "at": "余弦公式" },
+            { "tip": "**余弦相反，正弦相同**：差角中间是加号", "hold": 6 }
+          ]
+        },
+        {
+          "say": "把 15 度写成 45 度减 30 度，代进去：余弦 45 度乘余弦 30 度，加正弦 45 度乘正弦 30 度。结果是四分之根号六加根号二。你看，非特殊角也能算出来。",
+          "do": [
+            { "write": "$\\cos15^\\circ=\\cos(45^\\circ-30^\\circ)$" },
+            { "write": "$=\\dfrac{\\sqrt2}{2}\\cdot\\dfrac{\\sqrt3}{2}+\\dfrac{\\sqrt2}{2}\\cdot\\dfrac12$", "at": "代进去" },
+            { "write": "∴ !!$\\cos15^\\circ=\\dfrac{\\sqrt6+\\sqrt2}{4}$!!", "at": "结果是" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "和角与差角的正弦",
+      "short": "正弦",
+      "goal": "正弦公式中间符号与括号一致",
+      "beats": [
+        {
+          "say": "再看正弦：正弦括号阿尔法加贝塔，等于正弦阿尔法乘余弦贝塔，加余弦阿尔法乘正弦贝塔。中间符号与括号里一致，所以相减的时候，中间就是减号。",
+          "do": [
+            { "write": "$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$" },
+            { "write": "$\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta$" },
+            { "tip": "把 $\\beta$ 换成 $-\\beta$，就能由和角得到差角", "hold": 5 }
+          ]
+        },
+        {
+          "say": "正切公式是：正切括号阿尔法加减贝塔，等于两角正切相加或相减，除以 1 减去或加上两角正切的乘积。分母符号与上方相反，而且要先确认各个正切都存在。",
+          "do": [
+            { "write": "$\\tan(\\alpha\\pm\\beta)=\\dfrac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}$" },
+            { "write": "条件：分母不为 0，两角正切存在", "role": "note" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "二倍角公式",
+      "short": "二倍角",
+      "goal": "令 $\\beta=\\alpha$，并会选 $\\cos2\\alpha$ 的形式",
+      "beats": [
+        {
+          "say": "把和角公式里的贝塔也换成阿尔法，就得到二倍角：正弦 2 阿尔法，等于 2 倍正弦阿尔法乘余弦阿尔法；余弦 2 阿尔法有三个等价形式。",
+          "do": [
+            { "write": "$\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$" },
+            { "write": "$\\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha$" },
+            { "write": "$=2\\cos^2\\alpha-1=1-2\\sin^2\\alpha$" },
+            { "write": "$\\tan2\\alpha=\\dfrac{2\\tan\\alpha}{1-\\tan^2\\alpha}$", "role": "note" }
+          ]
+        },
+        {
+          "say": "三个形式怎么选？看题目给了谁。已知正弦，就选 1 减 2 倍正弦平方，省得先求余弦；已知余弦，就选 2 倍余弦平方减 1。",
+          "do": [
+            { "tip": "**给 sin 选 $1-2\\sin^2\\alpha$**；给 cos 选 $2\\cos^2\\alpha-1$", "hold": 6 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "辅助角公式",
+      "short": "辅助角",
+      "goal": "把 $a\\sin x+b\\cos x$ 合成一个正弦",
+      "beats": [
+        {
+          "say": "接下来是辅助角公式：a 乘正弦 x，加 b 乘余弦 x，等于根号下 a 平方加 b 平方，乘正弦括号 x 加辅助角。其中辅助角的余弦，等于 a 除以这个根号；辅助角的正弦，等于 b 除以这个根号。",
+          "do": [
+            { "write": "!!$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\varphi)$!!", "at": "辅助角公式" },
+            { "write": "$\\cos\\varphi=\\dfrac{a}{\\sqrt{a^2+b^2}},\\ \\sin\\varphi=\\dfrac{b}{\\sqrt{a^2+b^2}}$", "at": "其中" }
+          ]
+        },
+        {
+          "say": "用这两个式子共同确定辅助角，就不会漏条件；只有 a 大于 0 时，才可以简记辅助角的正切等于 b 除以 a。合成后周期不变，最值变成正负根号下 a 平方加 b 平方。",
+          "do": [
+            { "write": "$a>0$ 时也可记 $\\tan\\varphi=\\dfrac{b}{a}$", "role": "note" },
+            { "write": "例：$\\sin x+\\cos x=\\sqrt2\\sin\\left(x+\\dfrac{\\pi}{4}\\right)$" },
+            { "tip": "易错：前面的系数是 **$\\sqrt{a^2+b^2}$**，不是 1", "hold": 6 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "化简求值套路",
+      "short": "会用",
+      "goal": "看角、看名、看结构",
+      "beats": [
+        {
+          "say": "化简记住三步：一看角，把角化成相同或成倍数；二看名，切化弦统一成正弦余弦；三看结构，能用平方差、完全平方、辅助角的优先套。目标就是项数少、次数低、函数名少。",
+          "do": [
+            { "write": "一看角 → 二看名 → 三看结构" },
+            { "tip": "目标：**项数最少、次数最低、函数名最少**", "hold": 5 }
+          ]
+        },
+        {
+          "say": "最后来道例题：已知正弦阿尔法等于五分之三，阿尔法在第二象限，求正弦 2 阿尔法与余弦 2 阿尔法。第二象限的余弦是负的，先算出余弦阿尔法等于负五分之四。",
+          "do": [
+            { "write": "$\\sin\\alpha=\\dfrac35,\\ \\alpha\\in\\left(\\dfrac{\\pi}{2},\\pi\\right)$" },
+            { "write": "$\\cos\\alpha=-\\sqrt{1-\\dfrac{9}{25}}=-\\dfrac45$", "at": "先算出" }
+          ]
+        },
+        {
+          "say": "于是正弦 2 阿尔法等于 2 乘五分之三乘负五分之四，得负二十五分之二十四。余弦 2 阿尔法选 1 减 2 倍正弦平方，得二十五分之七。两问都稳稳拿下！",
+          "do": [
+            { "write": "$\\sin2\\alpha=2\\cdot\\dfrac35\\cdot\\left(-\\dfrac45\\right)=-\\dfrac{24}{25}$" },
+            { "write": "∴ !!$\\cos2\\alpha=1-2\\cdot\\dfrac{9}{25}=\\dfrac{7}{25}$!!" },
+            { "emph": "last", "text": "给 sin 选 1−2sin²" }
+          ]
+        }
+      ]
+    }
+  ]
+}
