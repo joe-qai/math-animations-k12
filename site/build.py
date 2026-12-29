@@ -455,6 +455,28 @@ def lesson_card(lesson: dict, prefix: str = "", eager: bool = False) -> str:
 </article>"""
 
 
+def drill(lesson: dict) -> str:
+    """每课一道动笔填空题：不看讲解写出核心公式/方法，即时判分。"""
+    ans = lesson.get("keyformula", "")
+    if not ans:
+        return ""
+    explain = (lesson.get("summary") or "")[:140]
+    prompt = (
+        f"不看讲解，自己写出《{esc(lesson['title'])}》最关键的公式或方法："
+        if "=" in ans or "²" in ans or "+" in ans
+        else f"合上书，说一说《{esc(lesson['title'])}》这一课最核心的一句话："
+    )
+    return f"""
+<section class="drill" data-drill data-answer="{html.escape(ans, quote=True)}" data-explain="{html.escape(explain, quote=True)}">
+  <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">{esc(prompt)}</p></div>
+  <div class="drill-row">
+    <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
+    <button class="btn" type="button" data-drill-check>提交</button>
+    <button class="btn-ghost" type="button" data-drill-hint>看提示</button>
+  </div>
+  <div class="drill-feedback" role="status" data-drill-feedback></div>
+</section>"""
+
 def quiz(lesson: dict) -> str:
     items = []
     for i, q in enumerate(lesson["questions"]):
@@ -777,6 +799,11 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
             <ul>{pitfalls}</ul>
           </div>""",
     ))
+    if lesson.get("keyformula"):
+        sections.append((
+            "drill", "动笔写一写", "自己写出来",
+            drill(lesson),
+        ))
     sections.append((
         "practice", "练习巩固", "选完立刻判分",
         quiz(lesson),

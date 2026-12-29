@@ -63,6 +63,38 @@
   }
 
   /* ---------------- 随堂练习 ---------------- */
+  function initDrill(root) {
+    var ans = root.getAttribute('data-answer') || '';
+    var explain = root.getAttribute('data-explain') || '';
+    var input = root.querySelector('.drill-input');
+    var fb = root.querySelector('[data-drill-feedback]');
+    var checkBtn = root.querySelector('[data-drill-check]');
+    var hintBtn = root.querySelector('[data-drill-hint]');
+    function norm(s) {
+      return String(s || '').toLowerCase()
+        .replace(/[²²]/g, '^2').replace(/³/g, '^3')
+        .replace(/×/g, '*').replace(/÷/g, '/')
+        .replace(/[\s，。、；：！？,.!?;:'"“”‘’（）()\[\]{}≈=]/g, '')
+        .replace(/\\(text|frac|dfrac|pi|times|div|approx)/g, '')
+        .replace(/\$\$/g, '');
+    }
+    function check() {
+      var v = norm(input.value), a = norm(ans);
+      if (!v) { input.focus(); return; }
+      var ok = v === a || (v.length >= 3 && a.indexOf(v) >= 0) || (a.length >= 3 && v.indexOf(a) >= 0);
+      fb.className = 'drill-feedback ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok
+        ? '✓ 写出来啦！参考答案：<b></b>'
+        : '再想想～ 参考答案：<b></b>' + (explain ? '<small>' + explain + '</small>' : '');
+      fb.querySelector('b').textContent = ans;
+    }
+    checkBtn.addEventListener('click', check);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+    hintBtn.addEventListener('click', function () {
+      fb.className = 'drill-feedback hint';
+      fb.textContent = explain ? '提示：' + explain.slice(0, 70) + '…' : '提示：回想本课的「一句话记住」。';
+    });
+  }
   function initQuiz(root) {
     var cards = Array.prototype.slice.call(root.querySelectorAll('.q'));
     var total = cards.length;
@@ -160,6 +192,7 @@
   }
 
   Array.prototype.slice.call(document.querySelectorAll('[data-quiz]')).forEach(initQuiz);
+  Array.prototype.slice.call(document.querySelectorAll('[data-drill]')).forEach(initDrill);
 
   /* 兜底：页面未滚动（如打印、截图工具）时也保证内容全部可见 */
   if (reveals.length) {
