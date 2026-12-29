@@ -1,0 +1,156 @@
+{
+ "duration": 82.148,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "end": 13.861,
+   "lines": [
+    {
+     "zh": "礼堂每排二十三个座位，一共十四排。",
+     "en": "23 seats per row, 14 rows.",
+     "start": 2.2,
+     "end": 5.512
+    },
+    {
+     "zh": "能坐多少人？列式是二十三乘十四。",
+     "en": "How many seats? 23 times 14.",
+     "start": 5.962,
+     "end": 9.637
+    },
+    {
+     "zh": "两位数乘两位数，拆开来算就不难。",
+     "en": "Split the two-digit multiplier.",
+     "start": 10.087,
+     "end": 12.961
+    }
+   ]
+  },
+  {
+   "id": "estimate",
+   "start": 13.861,
+   "end": 23.063,
+   "lines": [
+    {
+     "zh": "把二十三看成二十，十四看成十。",
+     "en": "23 is about 20, 14 is about 10.",
+     "start": 14.861,
+     "end": 17.802
+    },
+    {
+     "zh": "二十乘十等于二百，答案应该比二百大。",
+     "en": "20 × 10 = 200, so the answer is over 200.",
+     "start": 18.252,
+     "end": 22.163
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "start": 23.063,
+   "end": 38.757,
+   "lines": [
+    {
+     "zh": "把十四排拆成十排和四排。",
+     "en": "Split 14 rows into 10 rows and 4 rows.",
+     "start": 24.063,
+     "end": 26.701
+    },
+    {
+     "zh": "十排是二十三乘十，等于二百三十。",
+     "en": "10 rows: 23 × 10 = 230.",
+     "start": 27.151,
+     "end": 30.29
+    },
+    {
+     "zh": "四排是二十三乘四，等于九十二。",
+     "en": "4 rows: 23 × 4 = 92.",
+     "start": 30.74,
+     "end": 33.601
+    },
+    {
+     "zh": "合起来，二百三十加九十二等于三百二十二。",
+     "en": "230 + 92 = 322.",
+     "start": 34.051,
+     "end": 37.857
+    }
+   ]
+  },
+  {
+   "id": "layer1",
+   "start": 38.757,
+   "end": 51.089,
+   "lines": [
+    {
+     "zh": "写成竖式，先用个位的四乘二十三。",
+     "en": "First multiply by the ones digit 4.",
+     "start": 39.757,
+     "end": 42.948
+    },
+    {
+     "zh": "三乘四得十二，写二进一；二乘四得八，加一是九。",
+     "en": "3 × 4 = 12, carry 1; 2 × 4 + 1 = 9.",
+     "start": 43.398,
+     "end": 48.213
+    },
+    {
+     "zh": "第一层得到九十二。",
+     "en": "The first partial product is 92.",
+     "start": 48.663,
+     "end": 50.189
+    }
+   ]
+  },
+  {
+   "id": "layer2",
+   "start": 51.089,
+   "end": 69.889,
+   "lines": [
+    {
+     "zh": "再用十位的一乘二十三，得二十三个十。",
+     "en": "Then multiply by the tens digit 1: 23 tens.",
+     "start": 52.089,
+     "end": 55.361
+    },
+    {
+     "zh": "二十三个十就是二百三十，末位要写在十位上。",
+     "en": "230 ends in the tens column — shift it left!",
+     "start": 55.811,
+     "end": 59.969
+    },
+    {
+     "zh": "两层相加，九十二加二百三十等于三百二十二。",
+     "en": "92 + 230 = 322.",
+     "start": 60.419,
+     "end": 64.654
+    },
+    {
+     "zh": "第二层不错位，算成一百一十五，就小了十倍。",
+     "en": "Without shifting: 92 + 23 = 115 — ten times too small!",
+     "start": 65.104,
+     "end": 68.989
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 69.889,
+   "end": 82.148,
+   "lines": [
+    {
+     "zh": "三步口诀：拆开算、分层乘、错位加。",
+     "en": "Split, multiply in layers, shift and add.",
+     "start": 70.889,
+     "end": 74.72
+    },
+    {
+     "zh": "算完用估算把关，答案不会离谱。",
+     "en": "Estimate to check your answer.",
+     "start": 75.17,
+     "end": 78.048
+    }
+   ]
+  }
+ ]
+}

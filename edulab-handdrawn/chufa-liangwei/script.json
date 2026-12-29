@@ -1,0 +1,102 @@
+[
+  {
+    "scene": "intro",
+    "lines": [
+      {
+        "zh": "八十四本课外书，每班分二十一本。",
+        "tts": "八十四本课外书，每班分二十一本。",
+        "en": "84 books, 21 for each class."
+      },
+      {
+        "zh": "能分给几个班？列式是八十四除以二十一。",
+        "tts": "能分给几个班？列式是八十四除以二十一。",
+        "en": "How many classes? 84 ÷ 21."
+      },
+      {
+        "zh": "把书按每班二十一本摆成行，一眼就看清。",
+        "tts": "把书按每班二十一本一排一排摆开，一眼就看清。",
+        "en": "Arrange them in rows of 21."
+      }
+    ]
+  },
+  {
+    "scene": "try",
+    "lines": [
+      {
+        "zh": "把二十一看成二十，八十四里大约有四个二十。",
+        "tts": "把二十一看成二十，八十四里大约有四个二十。",
+        "en": "21 is near 20; 84 holds about four 20s."
+      },
+      {
+        "zh": "先试商四：二十一乘四等于八十四。",
+        "tts": "先试商四：二十一乘四等于八十四。",
+        "en": "Try quotient 4: 21 × 4 = 84."
+      },
+      {
+        "zh": "正好分完，余数是零，商四合适！",
+        "tts": "正好分完，余下零本，商四合适！",
+        "en": "Exactly 84, remainder 0 — quotient 4 works!"
+      }
+    ]
+  },
+  {
+    "scene": "adjust",
+    "lines": [
+      {
+        "zh": "再看九十六除以二十二，还是先试商四。",
+        "tts": "再看九十六除以二十二，还是先试商四。",
+        "en": "Now 96 ÷ 22: try quotient 4 again."
+      },
+      {
+        "zh": "二十二乘四等于八十八，九十六减八十八余八。",
+        "tts": "二十二乘四等于八十八，九十六减八十八余八。",
+        "en": "22 × 4 = 88, and 96 − 88 = 8."
+      },
+      {
+        "zh": "余数八比除数二十二小，商四正好。",
+        "tts": "余下八本，比二十二小，商四正好。",
+        "en": "8 is less than 22, so 4 is right."
+      },
+      {
+        "zh": "试商三，余三十比二十二大，商小了要调大。",
+        "tts": "试商三，余下三十比二十二大，商小了要往上改。",
+        "en": "Try 3: remainder 30 > 22, so raise the quotient."
+      },
+      {
+        "zh": "试商五，二十二乘五得一百一十，超过九十六，要调小。",
+        "tts": "试商五，二十二乘五得一百一十，超过九十六，要往下改。",
+        "en": "Try 5: 22 × 5 = 110 > 96, so lower it."
+      }
+    ]
+  },
+  {
+    "scene": "steps",
+    "lines": [
+      {
+        "zh": "试商四步：看整十、乘一乘、减一减、比一比。",
+        "tts": "试商四步：看整十、乘一乘、减一减、比一比。",
+        "en": "Four steps: round, multiply, subtract, compare."
+      },
+      {
+        "zh": "乘的时候用原来的除数，不是整十数。",
+        "tts": "乘的时候用原来的二十一或二十二，不是整十的二十。",
+        "en": "Multiply by the real divisor, not the rounded one."
+      }
+    ]
+  },
+  {
+    "scene": "outro",
+    "lines": [
+      {
+        "zh": "余数必须比除数小，这是试商的尺子。",
+        "tts": "余下的部分必须比二十二小，这是试商的尺子。",
+        "en": "The remainder must be smaller than the divisor."
+      },
+      {
+        "zh": "商大了往下调，商小了往上调，调一次验一次。",
+        "tts": "商大了就往下改，商小了就往上改，改一次验一次。",
+        "en": "Adjust up or down and check each time."
+      }
+    ]
+  }
+]

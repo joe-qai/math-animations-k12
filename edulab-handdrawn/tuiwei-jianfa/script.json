@@ -1,0 +1,26 @@
+[
+  {"scene": "intro", "lines": [
+    {"zh": "盒子里有十三根小棒，要拿走九根。", "tts": "盒子里有十三根小棒，要拿走九根。", "en": "There are 13 sticks. Take away 9."},
+    {"zh": "个位只有三根，不够拿呀！", "tts": "个位只有三根，不够拿呀！", "en": "Only 3 loose sticks — not enough!"},
+    {"zh": "把那一捆拆开，用破十法来算。", "tts": "把那一捆拆开，用破十法来算。", "en": "Untie the bundle of ten."}
+  ]},
+  {"scene": "split", "lines": [
+    {"zh": "十三，就是一捆十根，加上三根。", "tts": "十三，就是一捆十根，加上三根。", "en": "13 is one bundle of ten plus three."},
+    {"zh": "把十根拆开，写成一个十和三个一。", "tts": "把十根拆开，写成一个十和三个一。", "en": "Split 13 into 10 and 3."},
+    {"zh": "十三减九，就从这十根里拿。", "tts": "十三减九，就从这十根里拿。", "en": "Take the 9 from the ten."}
+  ]},
+  {"scene": "subtract", "lines": [
+    {"zh": "从十根里划掉九根，还剩一根。", "tts": "从十根里划掉九根，还剩一根。", "en": "Cross out 9 of the 10 — one is left."},
+    {"zh": "十减九等于一。", "tts": "十减九等于一。", "en": "10 minus 9 equals 1."},
+    {"zh": "这一步，就是从十位退下一个十。", "tts": "这一步，就是从十位退下一个十。", "en": "That is borrowing one ten."}
+  ]},
+  {"scene": "add", "lines": [
+    {"zh": "把剩下的一根，和零头的三根合起来。", "tts": "把剩下的一根，和零头的三根合起来。", "en": "Join the 1 left with the 3 loose sticks."},
+    {"zh": "一加三等于四，所以十三减九等于四！", "tts": "一加三等于四，所以十三减九等于四！", "en": "1 + 3 = 4, so 13 − 9 = 4!"},
+    {"zh": "用加法验一验：九加四，正好十三。", "tts": "用加法验一验：九加四，正好十三。", "en": "Check: 9 + 4 = 13."}
+  ]},
+  {"scene": "outro", "lines": [
+    {"zh": "破十法三步：拆、减、加。", "tts": "破十法三步：拆、减、加。", "en": "Three steps: split, subtract, add."},
+    {"zh": "口诀：见九想一，先凑十再相加。", "tts": "口诀：见九想一，先凑十再相加。", "en": "See 9, think 1: make ten, then add."}
+  ]}
+]

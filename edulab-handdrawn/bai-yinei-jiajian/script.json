@@ -1,0 +1,112 @@
+[
+  {
+    "scene": "intro",
+    "lines": [
+      {
+        "zh": "两个班收集矿泉水瓶，一共多少个？",
+        "tts": "两个班收集矿泉水瓶，一共多少个？",
+        "en": "How many bottles do both classes collect?"
+      },
+      {
+        "zh": "一班三十六个，二班二十七个。",
+        "tts": "一班三十六个，二班二十七个。",
+        "en": "Class one has 36, class two has 27."
+      },
+      {
+        "zh": "先用小棒摆一摆，再写成竖式。",
+        "tts": "先用小棒摆一摆，再写成竖式。",
+        "en": "Show it with sticks, then write column addition."
+      }
+    ]
+  },
+  {
+    "scene": "estimate",
+    "lines": [
+      {
+        "zh": "三十六接近四十，二十七接近三十。",
+        "tts": "三十六接近四十，二十七接近三十。",
+        "en": "36 is near 40, 27 is near 30."
+      },
+      {
+        "zh": "四十加三十等于七十，答案该是六十多。",
+        "tts": "四十加三十等于七十，答案该是六十多。",
+        "en": "40 + 30 = 70, so the answer is in the sixties."
+      }
+    ]
+  },
+  {
+    "scene": "sticks",
+    "lines": [
+      {
+        "zh": "三捆十根加六根，两捆十根加七根。",
+        "tts": "三捆十根加六根，两捆十根加七根。",
+        "en": "3 tens and 6 ones; 2 tens and 7 ones."
+      },
+      {
+        "zh": "个位六加七等于十三，满十了！",
+        "tts": "个位六加七等于十三，满十了！",
+        "en": "6 + 7 = 13 ones — that makes a new ten!"
+      },
+      {
+        "zh": "把十根捆成一捆，送到十位去。",
+        "tts": "把十根捆成一捆，送到十位去。",
+        "en": "Bundle ten ones and carry them to the tens."
+      }
+    ]
+  },
+  {
+    "scene": "add",
+    "lines": [
+      {
+        "zh": "写竖式，数位对齐，从个位算起。",
+        "tts": "写竖式，个位对个位，十位对十位，从个位算起。",
+        "en": "Line up the places and start at the ones."
+      },
+      {
+        "zh": "个位写三，向十位进一。",
+        "tts": "个位写三，向十位进一。",
+        "en": "Write 3 in the ones, carry 1 to the tens."
+      },
+      {
+        "zh": "十位三加二再加一等于六，答案是六十三。",
+        "tts": "十位三加二再加一等于六，答案是六十三。",
+        "en": "3 + 2 + 1 = 6 tens, so 36 + 27 = 63."
+      }
+    ]
+  },
+  {
+    "scene": "sub",
+    "lines": [
+      {
+        "zh": "再看六十三减二十七，个位三不够减七。",
+        "tts": "再看六十三减二十七，个位三不够减七。",
+        "en": "Now 63 − 27: 3 is less than 7."
+      },
+      {
+        "zh": "向十位借一当十，十三减七等于六。",
+        "tts": "向十位借一个十，十三减七等于六。",
+        "en": "Borrow one ten: 13 − 7 = 6."
+      },
+      {
+        "zh": "十位剩五，五减二等于三，答案是三十六。",
+        "tts": "十位剩五，五减二等于三，答案是三十六。",
+        "en": "5 − 2 = 3 tens, so 63 − 27 = 36."
+      }
+    ]
+  },
+  {
+    "scene": "outro",
+    "lines": [
+      {
+        "zh": "数位对齐，从个位算起。",
+        "tts": "个位对个位，十位对十位，从个位算起。",
+        "en": "Align places, start from the ones."
+      },
+      {
+        "zh": "满十进一，不够减就借一当十！",
+        "tts": "满十进一，不够减就向十位借一个十！",
+        "en": "Carry at ten, borrow a ten when short!"
+      }
+    ]
+  }
+]

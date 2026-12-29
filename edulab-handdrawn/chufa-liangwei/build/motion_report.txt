@@ -1,0 +1,18 @@
+  [intro 0] MOVE   figure   1.16%  steps 0.0/0.6/0.2/0.3/0.0  board 0.13%  (exempt scene)
+  [intro 1] STATIC figure   0.00%  steps 0.0/0.0/0.0/0.0/0.0  board 0.75%  (exempt scene)
+  [intro 2] POP    figure  11.36%  steps 0.0/10.3/5.6/0.0/0.0  board 0.58%  (exempt scene)
+  [try 0] MOVE   figure   3.69%  steps 0.0/0.4/0.7/0.5/0.6  board 0.44%
+  [try 1] MOVE   figure   5.32%  steps 0.5/0.5/3.5/0.2/0.1  board 2.59%
+  [try 2] POP    figure   0.60%  steps 0.1/0.6/0.0/0.0/0.0  board 0.82%
+  [adjust 0] MOVE   figure   4.06%  steps 0.2/0.1/0.0/0.2/0.1  board 3.37%
+  [adjust 1] MOVE   figure   4.72%  steps 0.3/3.6/3.8/0.6/0.1  board 2.76%
+  [adjust 2] POP    figure   1.52%  steps 0.0/0.1/1.4/0.1/0.0  board 1.38%
+  [adjust 3] MOVE   figure   1.44%  steps 0.1/0.3/0.9/0.4/0.0  board 0.50%
+  [adjust 4] MOVE   figure   5.23%  steps 0.1/1.1/3.3/1.4/0.3  board 0.76%
+  [steps 0] MOVE   figure   3.51%  steps 0.0/0.1/2.5/4.6/4.2  board 2.42%
+  [steps 1] MOVE   figure   4.71%  steps 3.8/3.5/0.8/0.0/0.0  board 3.73%
+  [outro 0] MOVE   figure   3.02%  steps 0.0/1.8/0.7/0.8/0.0  board 0.53%  (exempt scene)
+  [outro 1] POP    figure   0.51%  steps 0.0/0.5/0.0/0.0/0.0  board 0.46%  (exempt scene)
+
+STATIC = figure unchanged, POP = things appear, MOVE = continuous motion through the line
+motion check passed
