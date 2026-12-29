@@ -1,5 +1,0 @@
-
-
-未固定读音的生僻字/多音字: 0  (用 字[pīn] 标注，或加到 pron.json)
-
-script errors: 0   warnings: 0
