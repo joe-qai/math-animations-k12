@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算盘与珠算入门：上珠当五，下珠当一</title>
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/lxgw-wenkai-webfont/style.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/@fontsource/noto-serif-sc/400.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/@fontsource/noto-serif-sc/600.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/@fontsource/noto-sans-sc/400.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/@fontsource/zcool-kuaile/400.css">
+<link rel="stylesheet" href="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/@fontsource/jetbrains-mono/400.css">
+<style>
+/* ================= shared stage ================= */
+html,body{margin:0;padding:0}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden;transform-origin:0 0}
+.stage .surface,.stage .fig,.stage .col,.stage .tipband,.stage .back,.stage .front{position:absolute}
+.stage .back,.stage .front{inset:0;pointer-events:none}
+.stage .fig svg{position:absolute;inset:0;overflow:visible}
+.stage .page{position:absolute;left:0;top:0;right:0}
+.stage .ln{width:fit-content;white-space:nowrap;position:relative;z-index:0}
+.stage .lw{position:relative;width:fit-content}
+.m{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic;letter-spacing:.02em}
+.m sub{font-family:KaTeX_Main,serif;font-style:normal;font-size:.62em;vertical-align:-.28em}
+.stage .katex{font-size:1.02em;display:inline-block;margin:.22em 0}  /* margin keeps tall formulas (\dfrac, \sqrt) clear of neighbouring lines */
+[data-fx=write]{clip-path:inset(-40% calc((1 - var(--p,0)) * 100%) -40% -3%)}
+[data-fx=fade]{opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0)) * 12px))}
+[data-fx=pop]{opacity:min(1,calc(var(--p,0) * 2.5));transform:rotate(var(--rot,0deg)) scale(calc(.4 + .6 * var(--b,0)))}
+[data-fx=stamp]{opacity:min(1,calc(var(--p,0) * 3));transform:rotate(var(--rot,-12deg)) scale(calc(2.4 - 1.4 * var(--e,0)))}
+.stage .hl{position:relative}
+.stage .hl::before{content:"";position:absolute;left:-5px;right:-5px;top:40%;bottom:4%;border-radius:4px 12px 5px 14px;transform:skewX(-8deg) scaleX(var(--e,0));transform-origin:left;z-index:-1}
+.stage .emph-ellipse{position:absolute;left:-34px;top:calc(-14px - 12%);width:calc(100% + 68px);height:calc(100% + 28px + 24%);overflow:visible}  /* % part: room for tall formulas */
+.stage .lw.q{width:100%;margin-bottom:.3em}
+.stage .ln.problem{white-space:normal;width:auto;font-size:.9em;line-height:1.75}
+.stage .lw.q{--r:var(--e,0)}  /* --e of the lw's "read" animation, renamed so the line's own write --e does not shadow it */
+.stage .ln.problem{color:color-mix(in srgb,var(--rc) calc(var(--r) * 100%),currentColor)}
+.th-chalk{--rc:#ffe36e}.th-lab{--rc:#ffd166}.th-whiteboard{--rc:#e03131}.th-notebook{--rc:#e8590c}
+.stage .nb{white-space:nowrap}
+.stage .emph-box{position:absolute;inset:-4px -18px;border-radius:8px}
+.stage .emph-stamp{position:absolute;left:calc(100% + 18px);top:50%;margin-top:-52px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.1}
+.stage .viewtag{position:absolute;right:0;top:-30px;white-space:nowrap;font-size:19px;padding:4px 14px;border-radius:999px;border:1.5px solid currentColor;z-index:5}
+.stage .cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:25;max-width:1180px}
+.stage .cap .ct{position:relative;display:inline-block}
+.stage .cap .ov{position:absolute;left:0;top:0;clip-path:inset(-20% calc((1 - var(--kp,0)) * 100%) -20% 0)}
+.stage .nib{position:absolute;left:0;top:0;width:0;height:0;z-index:30;opacity:0;pointer-events:none}
+.stage .nib::before{content:"";position:absolute;transform-origin:0 50%}
+.stage .tip{position:absolute;left:0;top:0;white-space:nowrap}
+.stage.nofig .fig{display:none}
+
+/* ================= chalk · 粉笔黑板 ================= */
+.th-chalk{background:repeating-linear-gradient(92deg,#0000 0 3px,#00000014 3px 5px,#0000 5px 11px),linear-gradient(180deg,#8a5b37,#5d3b22 60%,#4a2e1a)}
+.th-chalk .surface{left:26px;top:26px;width:1228px;height:614px;border-radius:3px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 32% 28%,#36654f,#264b3c 55%,#1b372b);box-shadow:inset 0 0 0 2px #0006,inset 0 0 90px #000a}
+.th-chalk .surface::before{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:screen;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.th-chalk .surface::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 260px 70px at 78% 82%,#ffffff10,#0000 70%),radial-gradient(ellipse 340px 90px at 20% 12%,#ffffff0b,#0000 70%),radial-gradient(ellipse 200px 60px at 62% 40%,#ffffff07,#0000 70%)}
+.th-chalk .fig{left:28px;top:84px;width:480px;height:450px;filter:url(#svChalk)}
+.th-chalk .col{left:548px;top:72px;width:650px;height:452px;font-family:"LXGW WenKai",serif;font-size:29px;line-height:2.0;color:#f4f3ea;filter:url(#svChalk)}
+.th-chalk .ln.title{font-size:32px}
+.th-chalk .ln.note{font-size:24px;color:#cfd8cf}
+.th-chalk .k{color:#ffe36e}.th-chalk .concl{color:#ffa3b8}.th-chalk .aux{color:#94d6ff}
+.th-chalk .hl::before{background:#ffe36e33}
+.th-chalk .emph-ellipse path{stroke:#ffa3b8;stroke-width:2.6}
+.th-chalk .tipband{left:40px;top:20px;filter:url(#svChalk);z-index:4}
+.th-chalk .tip{font-family:"LXGW WenKai";font-size:23px;color:#ffe36e;padding:3px 14px;border:2px solid #ffe36ecc;border-radius:3px}
+.th-chalk .viewtag{color:#94d6ff;font-family:"LXGW WenKai"}
+.th-chalk .corner{position:absolute;right:56px;top:46px;font-family:"LXGW WenKai";font-size:19px;color:#e8e6dc;opacity:.62;text-align:right;line-height:1.5}
+.th-chalk .tray{position:absolute;left:14px;right:14px;bottom:34px;height:20px;background:linear-gradient(#94653f,#6b4428 70%,#4b2f1b);border-radius:2px;box-shadow:0 8px 14px #0008}
+.th-chalk .stick{position:absolute;bottom:52px;height:11px;border-radius:5px;box-shadow:0 2px 3px #0006}
+.th-chalk .eraser{position:absolute;bottom:52px;right:120px;width:132px;height:34px;border-radius:4px;background:linear-gradient(#d3b384 0 46%,#a07f53 46% 54%,#3c3c48 54%);box-shadow:0 4px 8px #0008}
+.th-chalk .cap{bottom:96px;font-family:"LXGW WenKai";font-size:23px;background:#0000005c;padding:8px 26px;border-radius:999px}
+.th-chalk .cap .bs{color:#ffffff70}.th-chalk .cap .ov{color:#fff}
+.th-chalk .nib::before{width:52px;height:11px;top:-5px;border-radius:3px 6px 6px 3px;transform:rotate(-38deg);background:linear-gradient(90deg,#fffef4,#f1efe2 30%,#e2dfcf);box-shadow:2px 3px 6px #0007}
+.th-chalk.nofig .col{left:80px;width:1100px}
+
+/* ================= lab · 几何实验室 ================= */
+.th-lab{background:radial-gradient(ellipse 70% 80% at 28% 45%,#1a2029,#0c0e12 72%)}
+.th-lab .back::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,#0000 1px),linear-gradient(90deg,#ffffff09 1px,#0000 1px);background-size:40px 40px;-webkit-mask:radial-gradient(ellipse 60% 70% at 25% 50%,#000 20%,#0000 80%);mask:radial-gradient(ellipse 60% 70% at 25% 50%,#000 20%,#0000 80%)}
+.th-lab .surface{inset:0}
+.th-lab .fig{left:28px;top:100px;width:560px;height:500px}
+.th-lab .col{left:640px;top:96px;width:600px;height:500px;font-family:"Noto Serif SC",serif;font-size:27px;line-height:2.05;color:#e7e9ee}
+.th-lab .page{border-left:2px solid #58c4dd55;padding-left:22px}
+.th-lab .ln.title{font-size:30px;font-weight:600}
+.th-lab .ln.note{font-size:20px;color:#7d8696;font-family:"Noto Sans SC"}
+.th-lab .k{color:#ffd166}.th-lab .concl{color:#ffd166}.th-lab .aux{color:#58c4dd}
+.th-lab .hl::before{background:#ffd16626}
+.th-lab .emph-box{border:1.5px solid rgba(255,209,102,var(--e,0));box-shadow:0 0 calc(34px * var(--e,0)) rgba(255,209,102,.25),inset 0 0 calc(24px * var(--e,0)) rgba(255,209,102,.08)}
+.th-lab .tipband{left:56px;top:74px;z-index:4}
+.th-lab .tip{font-family:"Noto Sans SC";font-size:18px;color:#cfe9f1;padding:6px 14px;border-radius:8px;background:#58c4dd1a;border:1px solid #58c4dd66}
+.th-lab .viewtag{color:#58c4dd;font-family:"Noto Sans SC";background:#58c4dd14}
+.th-lab .rail{position:absolute;left:56px;top:34px;display:flex;align-items:center;font-family:"Noto Sans SC";font-size:16px;color:#e6e8ec}
+.th-lab .node{display:flex;align-items:center;gap:10px;opacity:calc(.32 + .68 * var(--e,0))}
+.th-lab .node i{width:22px;height:22px;border-radius:50%;border:1.5px solid #58c4dd;display:grid;place-items:center;font-style:normal;font-family:"JetBrains Mono";font-size:11px;color:#0c0e12;background:rgba(88,196,221,var(--e,0));box-shadow:0 0 calc(18px * var(--e,0)) #58c4dd88}
+.th-lab .link{width:44px;height:1.5px;margin:0 14px;background:#ffffff1c}
+.th-lab .hud{position:absolute;right:56px;top:32px;font-family:"JetBrains Mono";font-size:13px;color:#7d8696;text-align:right;line-height:1.7;letter-spacing:.06em}
+.th-lab .hud b{color:#58c4dd;font-weight:600}
+.th-lab .cap{bottom:30px;font-family:"Noto Sans SC";font-size:22px}
+.th-lab .cap::before{content:"";position:absolute;left:50%;top:-14px;width:44px;height:2px;margin-left:-22px;background:#58c4dd}
+.th-lab .cap .bs{color:#ffffff52}.th-lab .cap .ov{color:#fff;text-shadow:0 0 18px #58c4dd66}
+.th-lab .nib::before{width:12px;height:12px;left:-6px;top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #58c4dd,0 0 30px 8px #58c4dd66}
+.th-lab.nofig .col{left:120px;width:1040px}
+
+/* ================= whiteboard · 白板马克笔 ================= */
+.th-whiteboard{background:radial-gradient(ellipse 75% 60% at 50% 30%,#f1ede6,#dcd6cb 60%,#cbc4b6)}
+.th-whiteboard .back::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.th-whiteboard .wbf{position:absolute;left:34px;top:22px;right:34px;bottom:110px;border-radius:12px;background:linear-gradient(180deg,#fbfcfd 0%,#dfe3e7 7%,#c3c8ce 45%,#aeb4bb 88%,#8d939b 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #0003,0 1px 1px #0002,0 22px 44px -12px #3a2f2066,0 50px 70px -40px #3a2f2055}
+.th-whiteboard .wbf::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px 3px,#00000008 3px 4px)}
+.th-whiteboard .cc{position:absolute;width:30px;height:30px;z-index:3;background:linear-gradient(140deg,#6a7079,#3a3e45 60%,#2c2f35);clip-path:polygon(0 0,100% 0,100% 15px,15px 15px,15px 100%,0 100%);border-radius:12px 0 0 0;box-shadow:inset 1px 1px 0 #ffffff40}
+.th-whiteboard .cc.tl{left:0;top:0}.th-whiteboard .cc.tr{right:0;top:0;transform:scaleX(-1)}.th-whiteboard .cc.bl{left:0;bottom:0;transform:scaleY(-1)}.th-whiteboard .cc.br{right:0;bottom:0;transform:scale(-1,-1)}
+.th-whiteboard .surface{left:47px;top:35px;width:1186px;height:562px;border-radius:3px;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 30% 0%,#fff,#0000 70%),linear-gradient(180deg,#fdfdfc,#f4f5f3);box-shadow:inset 0 2px 3px #0000002e,inset 0 0 0 1px #00000014}
+.th-whiteboard .surface::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background:linear-gradient(104deg,#0000 14%,#e9ecef 21%,#0000 30%,#0000 58%,#eceef0 63%,#0000 69%),linear-gradient(180deg,#0000 70%,#00000008)}
+.th-whiteboard .fig{left:30px;top:66px;width:450px;height:450px;filter:url(#svMarker)}
+.th-whiteboard .col{left:530px;top:40px;width:630px;height:490px;font-family:"LXGW WenKai";font-weight:700;font-size:28px;line-height:2.05;color:#1f3a93;filter:url(#svMarker)}
+.th-whiteboard .ln.title{font-size:30px}
+.th-whiteboard .ln.title .tg{display:inline-block;font-family:"ZCOOL KuaiLe";font-weight:400;color:#fff;background:#e03131;padding:0 12px;border-radius:6px;transform:rotate(-3deg);margin-right:12px;font-size:25px;line-height:1.5;box-shadow:2px 3px 0 #0002}
+.th-whiteboard .ln.note{font-size:22px;color:#5c6a95}
+.th-whiteboard .k{color:#e03131}.th-whiteboard .concl{color:#e03131}.th-whiteboard .aux{color:#1b8a3a}
+.th-whiteboard .hl::before{background:#ffe066;opacity:.9}
+.th-whiteboard .emph-ellipse path{stroke:#e03131;stroke-width:3}
+.th-whiteboard .tipband{left:28px;top:14px;z-index:6}
+.th-whiteboard .tip{white-space:normal;width:max-content;max-width:430px;font-family:"LXGW WenKai";font-size:20px;color:#5a4500;padding:8px 18px 8px 34px;background:linear-gradient(170deg,#fff59d,#ffeb6b);box-shadow:3px 6px 12px #0003;--rot:-1.5deg}
+.th-whiteboard .tip::before{content:"";position:absolute;left:10px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8787,#c92a2a 70%);box-shadow:0 2px 3px #0005}
+.th-whiteboard .viewtag{color:#1b8a3a;font-family:"LXGW WenKai";font-weight:700;background:#fff}
+.th-whiteboard .tray{position:absolute;left:130px;right:130px;bottom:82px;height:30px;z-index:4}
+.th-whiteboard .tray .lip{position:absolute;inset:0;border-radius:2px 2px 10px 10px;background:linear-gradient(180deg,#5f656c 0,#8f959c 22%,#f2f4f6 30%,#d1d5da 48%,#a7adb4 80%,#858b93 100%);box-shadow:0 14px 20px -8px #3a2f2077,inset 0 -1px 0 #0003}
+.th-whiteboard .tray .end{position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(180deg,#4a4f56,#2c2f35);border-radius:3px 3px 10px 3px}
+.th-whiteboard .tray .end.l{left:-10px;border-radius:3px 3px 3px 10px}.th-whiteboard .tray .end.r{right:-10px}
+.th-whiteboard .pen{position:absolute;bottom:20px;height:20px;width:150px;border-radius:10px 6px 6px 10px;transform:rotate(var(--r,0deg));background:linear-gradient(180deg,#ffffff70,#0000 45%,#00000024),linear-gradient(90deg,var(--c) 0 34px,#1a1a1a 34px 36px,#f5f5f3 36px 112px,#e2e2de 112px 118px,var(--c) 118px);box-shadow:0 4px 5px -1px #0005}
+.th-whiteboard .pen::before{content:"";position:absolute;left:8px;top:-4px;width:22px;height:5px;border-radius:3px 3px 0 0;background:var(--c);filter:brightness(.85)}
+.th-whiteboard .pen::after{content:"";position:absolute;left:46px;top:5px;width:52px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--c),var(--c) 30%,#0000 30% 38%,var(--c) 38%);opacity:.55}
+.th-whiteboard .eraser{position:absolute;right:56px;bottom:20px;width:128px;height:34px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#ffffff26,#0000 40%),linear-gradient(180deg,#30343a 0 66%,#1f2226 66% 70%,#d9d6cf 70%,#bdb9b0);box-shadow:0 6px 7px -2px #0006}
+.th-whiteboard .cap{bottom:20px;font-family:"LXGW WenKai";font-size:23px;background:#1f3a93;padding:9px 28px;border-radius:12px;box-shadow:0 6px 16px #1f3a9344}
+.th-whiteboard .cap .bs{color:#ffffff6b}.th-whiteboard .cap .ov{color:#fff}
+.th-whiteboard .nib::before{width:86px;height:17px;top:-8px;border-radius:2px 8px 8px 2px;transform:rotate(-34deg);background:linear-gradient(90deg,#1f3a93 0 7px,#e9ecef 7px 18px,#1f3a93 18px 26px,#2f4fb5 26px);box-shadow:3px 4px 8px #0004}
+.th-whiteboard.nofig .col{left:80px;width:1040px}
+
+/* ================= notebook · 方格本 ================= */
+.th-notebook{background-color:#fffdf6;background-image:linear-gradient(#d3e5f6 1px,#0000 1px),linear-gradient(90deg,#d3e5f6 1px,#0000 1px);background-size:32px 32px;background-position:0 12px}
+.th-notebook .back::before{content:"";position:absolute;left:0;top:0;bottom:0;width:78px;background:linear-gradient(90deg,#efe7d6,#f8f3e8);border-right:1px solid #e3d8c3}
+.th-notebook .holes{position:absolute;left:26px;top:20px;bottom:20px;width:28px;background:radial-gradient(circle at 14px 14px,#c7bba3 0 9px,#a8987a 10px,#0000 11px) 0 0/28px 56px repeat-y}
+.th-notebook .margin{position:absolute;left:112px;top:0;bottom:0;border-left:2px solid #ff8787aa;box-shadow:5px 0 0 -3px #ff878755}
+.th-notebook .tape{position:absolute;right:46px;top:16px;width:170px;height:36px;transform:rotate(7deg);opacity:.92;background:repeating-linear-gradient(45deg,#ffc9de 0 11px,#ffe0ec 11px 22px)}
+.th-notebook .surface{inset:0}
+.th-notebook .fig{left:120px;top:110px;width:430px;height:460px}
+.th-notebook .col{left:610px;top:40px;width:600px;height:470px;font-family:"LXGW WenKai";font-size:28px;line-height:2.1;color:#343a40}
+.th-notebook .ln.title{font-family:"ZCOOL KuaiLe";font-size:34px;color:#1971c2}
+.th-notebook .ln.note{font-size:22px;color:#868e96}
+.th-notebook .k{color:#e8590c}.th-notebook .concl{color:#e03131}.th-notebook .aux{color:#1971c2}
+.th-notebook .hl::before{background:#ffd43b88}
+.th-notebook .emph-stamp{border:5px double #e03131;color:#e03131;font-family:"ZCOOL KuaiLe";font-size:28px;--rot:-14deg;mix-blend-mode:multiply;filter:url(#svStamp)}
+.th-notebook .tipband{right:238px;bottom:96px;z-index:6}
+.th-notebook .tip{position:absolute;right:0;bottom:0;left:auto;top:auto;width:max-content;max-width:300px;white-space:normal;padding:14px 18px;background:#fff;border:3px solid #343a40;border-radius:22px;font-family:"ZCOOL KuaiLe";font-size:22px;line-height:1.5;color:#343a40;box-shadow:5px 5px 0 #ffd43b;transform-origin:90% 100%}
+.th-notebook .tip::after{content:"";position:absolute;right:-20px;bottom:22px;border:12px solid #0000;border-left:20px solid #343a40}
+.th-notebook .tip .k{color:#e8590c}
+.th-notebook .viewtag{color:#1971c2;font-family:"ZCOOL KuaiLe";background:#fff}
+.th-notebook .owl{position:absolute;right:52px;bottom:76px;width:170px;animation:svBob 2.6s ease-in-out infinite alternate}
+@keyframes svBob{to{transform:translateY(-7px) rotate(1.5deg)}}
+.th-notebook .lid{transform-box:fill-box;transform-origin:50% 0;animation:svBlink 4.2s infinite}
+@keyframes svBlink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.th-notebook .cap{bottom:20px;font-family:"LXGW WenKai";font-size:23px;background:#fff;padding:9px 30px;border-radius:4px;border:2px solid #1971c2;box-shadow:4px 4px 0 #1971c233}
+.th-notebook .cap .bs{color:#1971c266}.th-notebook .cap .ov{color:#1971c2}
+.th-notebook .nib::before{width:80px;height:13px;top:-6px;transform:rotate(-40deg);border-radius:1px 3px 3px 1px;background:linear-gradient(90deg,#343a40 0 4px,#f1c995 4px 15px,#ffd43b 15px 62px,#ced4da 62px 67px,#ff8fab 67px);box-shadow:2px 3px 5px #0003}
+.th-notebook.nofig .col{left:150px;width:1000px}
+
+body.pv{background:#111214;color:#ddd;font-family:-apple-system,"PingFang SC",sans-serif;padding:20px 16px}
+body.pv .shell{max-width:1280px;margin:0 auto}
+body.pv #vp{position:relative;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 20px 60px #000a}
+body.pv #stage{position:absolute;left:0;top:0}
+.ctrl{display:none}
+body.pv .ctrl{display:flex;align-items:center;gap:14px;margin-top:12px;font:12px ui-monospace,Menlo,monospace;color:#9b998f}
+.ctrl button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid #33343a;color:#eee}
+.ctrl select{background:#1b1c1f;color:#eee;border:1px solid #33343a;border-radius:6px;padding:6px 8px;font:13px -apple-system,"PingFang SC",sans-serif}
+#bar{position:relative;flex:1;height:26px;cursor:pointer}
+#bar::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:#2a2b2f}
+#bar .fill{position:absolute;left:0;top:12px;height:2px;background:#ffe36e}
+#bar .mk{position:absolute;top:7px;width:2px;height:12px;background:#66676d}
+#bar .knob{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ffe36e}
+body.pv h1{font-size:18px;font-weight:600;margin:0 0 12px}
+body.pv #vp{cursor:pointer}
+#bigplay{all:unset;position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#000a;color:#fff;font-size:40px;display:grid;place-items:center;cursor:pointer;z-index:99;box-shadow:0 8px 30px #0008}
+#bigplay[hidden]{display:none}
+body:not(.pv) #bigplay{display:none}
+</style></head>
+<body>
+<div class="shell"><h1 class="ctrl" style="display:block">算盘与珠算入门：上珠当五，下珠当一</h1>
+<div id="vp"><div id="stage" class="stage"></div><button id="bigplay" aria-label="播放">▶</button></div>
+<div class="ctrl"><button id="play" aria-label="播放/暂停">▶</button><div id="bar"><div class="fill"></div><div class="knob"></div></div><span id="tm"></span><select id="style" aria-label="风格"></select></div>
+<audio id="audio" src="audio.wav" preload="auto"></audio>
+</div>
+<script src="file:///C:/Users/EDY/.loomy/skills/edulab/skills/edu-math-video/lesson/node_modules/katex/dist/katex.min.js"></script>
+<script>
+// Shared helpers for the browser engine. Classic script: attaches to globalThis.SV so it works
+// from file:// pages and from node tests (import for side effects).
+(function (G) {
+  const SV = (G.SV = G.SV || {});
+
+  const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+  const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+  const back = (p) => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+  const lerp = (a, b, p) => a + (b - a) * p;
+  // progress of an op at time t (0 before start, 1 after end); optional fade-out at `out`
+  const prog = (t, at, dur, out) => {
+    let p = dur > 0 ? clamp((t - at) / dur) : t >= at ? 1 : 0;
+    if (out != null) p = Math.min(p, 1 - clamp((t - out) / (dur || 0.4)));
+    return p;
+  };
+
+  const v3 = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    scale: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    len: (a) => Math.hypot(a[0], a[1], a[2]),
+  };
+  v3.norm = (a) => { const l = v3.len(a) || 1; return v3.scale(a, 1 / l); };
+  v3.mean = (ps) => ps.reduce((s, p) => v3.add(s, v3.scale(p, 1 / ps.length)), [0, 0, 0]);
+
+  function segDist(p, a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const u = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L);
+    return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy);
+  }
+
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // "{BC1}" → italic math with subscript digits; "$...$" → KaTeX; everything else escaped text.
+  function tex(str) {
+    const katex = G.katex || SV._katex;
+    // a formula keeps the punctuation right after it ("$x$，") so a wrapped line never starts with "，"
+    const parts = String(str).split(/(\$[^$]+\$[，。、；：！？,.;:?）)」』]*|\{[^{}]+\})/g);
+    return parts.map((part) => {
+      const m = /^(\$[^$]+\$)([，。、；：！？,.;:?）)」』]+)$/.exec(part);
+      if (m) return `<span class="nb">${tex(m[1])}${esc(m[2])}</span>`;
+      if (/^\$[^$]+\$$/.test(part)) {
+        const src = part.slice(1, -1);
+        return katex ? katex.renderToString(src, { throwOnError: false }) : `<span class="m">${esc(src)}</span>`;
+      }
+      if (/^\{[^{}]+\}$/.test(part)) {
+        const body = esc(part.slice(1, -1)).replace(/(\d+)/g, '<sub>$1</sub>').replace(/'/g, '′');
+        return `<span class="m">${body}</span>`;
+      }
+      return esc(part);
+    }).join('');
+  }
+
+  // label text for SVG: "C1" → C with subscript 1
+  function svgLabel(name) {
+    const m = /^([A-Za-z]+′*)(\d*)$/.exec(name);
+    if (!m) return esc(name);
+    return esc(m[1]) + (m[2] ? `<tspan font-family="KaTeX_Main" font-style="normal" font-size="0.62em" dy="0.32em">${m[2]}</tspan>` : '');
+  }
+
+  SV.u = { clamp, ease, back, lerp, prog, v3, segDist, esc };
+  SV.tex = tex;
+  SV.svgLabel = svgLabel;
+})(globalThis);
+
+</script>
+<script>
+// Figure engine: solid3d (rotatable, auto hidden lines), plane2d, graph.
+// All three share one model: named points in 3D (2D figures use z=0), a projection that may
+// depend on t (camera keyframes), and a list of timed drawing ops. render(t) is pure.
+(function (G) {
+  const SV = G.SV;
+  const { clamp, ease, back, prog, v3, segDist, esc } = SV.u;
+  const RAD = Math.PI / 180;
+  const Z = { face: 0, poly: 0, grid: 0, axes: 1, seg: 2, curve: 2, rt: 3, angle: 3, par: 3, dot: 4, label: 5, text: 5 };
+
+  function camBasis(az, el) {
+    const a = az * RAD, e = el * RAD;
+    return {
+      r: [Math.sin(a), -Math.cos(a), 0],
+      up: [Math.sin(e) * Math.cos(a), Math.sin(e) * Math.sin(a), Math.cos(e)],
+      view: [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), -Math.sin(e)],
+    };
+  }
+  const wrap180 = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
+
+  function create(spec, opsIn, opts = {}) {
+    const type = spec.type || 'solid3d';
+    const ops = opsIn.map((o) => ({ ...o }));
+    const P = {};
+    const to3 = (v) => (v.length === 2 ? [v[0], v[1], 0] : v.slice());
+    for (const [k, v] of Object.entries(spec.points || {})) P[k] = to3(v);
+    const on = { ...(spec.on || {}) };
+    const addPoint = (o) => {
+      if (o.mid) { P[o.name] = v3.scale(v3.add(P[o.mid[0]], P[o.mid[1]]), 0.5); on[o.name] = on[o.name] || o.mid; }
+      else P[o.name] = to3(o.pos);
+      if (o.on) on[o.name] = o.on;
+    };
+    (spec.extra || []).forEach(addPoint);
+    ops.filter((o) => o.op === 'point').forEach(addPoint);
+    const baseNames = Object.keys(spec.points || {});
+    const CEN = spec.center ? to3(spec.center) : v3.mean(baseNames.map((n) => P[n]));
+
+    // ---- faces / edges (solid3d) ----
+    const faces = (spec.faces || []).map((names) => {
+      const q = names.map((n) => P[n]);
+      let n = v3.cross(v3.sub(q[1], q[0]), v3.sub(q[2], q[0]));
+      if (v3.dot(n, v3.sub(v3.mean(q), CEN)) < 0) n = v3.scale(n, -1);
+      return { names, n: v3.norm(n), o: q[0] };
+    });
+    const edgeKey = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
+    const edges = [];
+    const seen = new Set();
+    const pushEdge = (a, b) => { const k = edgeKey(a, b); if (!seen.has(k)) { seen.add(k); edges.push([a, b]); } };
+    faces.forEach((f) => f.names.forEach((n, i) => pushEdge(n, f.names[(i + 1) % f.names.length])));
+    (spec.edges || []).forEach(([a, b]) => pushEdge(a, b));
+
+    const EPS = 1e-6;
+    const onPlane = (f, p) => Math.abs(v3.dot(f.n, v3.sub(p, f.o))) < 1e-6;
+    const inside = (p) => faces.every((f) => v3.dot(f.n, v3.sub(p, f.o)) <= EPS);
+    function isHidden(pa, pb, view) {
+      if (type !== 'solid3d' || !faces.length) return false;
+      if (!inside(pa) || !inside(pb)) return false;
+      return !faces.some((f) => onPlane(f, pa) && onPlane(f, pb) && v3.dot(f.n, view) < 0);
+    }
+
+    // ---- camera ----
+    const home = { az: 225, el: 24, ...(spec.camera && spec.camera.home) };
+    const sway = opts.sway || 0;
+    function bestView(names, from) {
+      const f = faces.find((x) => x.names.length === names.length && names.every((n) => x.names.includes(n)));
+      const n = f ? f.n : v3.norm(v3.cross(v3.sub(P[names[1]], P[names[0]]), v3.sub(P[names[2]], P[names[0]])));
+      const pts = Object.values(P);
+      let best = null;
+      for (let az = 0; az < 360; az += 10) for (const el of [12, 20, 28, 36]) {
+        const B = camBasis(az, el);
+        const facing = -v3.dot(n, B.view);
+        if (facing < 0.35) continue;
+        const scr = pts.map((p) => [v3.dot(p, B.r), -v3.dot(p, B.up)]);
+        let md = Infinity;
+        for (let i = 0; i < scr.length; i++) for (let j = i + 1; j < scr.length; j++) md = Math.min(md, Math.hypot(scr[i][0] - scr[j][0], scr[i][1] - scr[j][1]));
+        // points off the target face should not project inside it (they would crowd its labels)
+        const poly = names.map((nm) => { const p = P[nm]; return [v3.dot(p, B.r), -v3.dot(p, B.up)]; });
+        let inside = 0;
+        Object.entries(P).forEach(([nm, p], i) => { if (!names.includes(nm) && pointInPoly(scr[i], poly)) inside++; });
+        const score = 2 * Math.min(facing, 0.82) + 4 * md - 0.6 * inside - 0.25 * Math.abs(wrap180(az - from.az)) / 180 - 0.01 * Math.abs(el - from.el);
+        if (!best || score > best.score) best = { az, el, score };
+      }
+      return best ? { az: best.az, el: best.el } : { ...from };
+    }
+    // resolve camera ops into absolute keyframes once
+    const camOps = ops.filter((o) => o.kind === 'cam').sort((a, b) => a.at - b.at);
+    { let cur = { ...home };
+      for (const o of camOps) {
+        let tgt;
+        if (o.face) tgt = bestView(o.face, cur);
+        else if (o.home) tgt = { ...home };
+        else tgt = { az: o.az != null ? o.az : cur.az + (o.daz || 0), el: o.el != null ? o.el : cur.el + (o.del || 0) };
+        tgt.az = cur.az + wrap180(tgt.az - cur.az);
+        o.from = { ...cur }; o.to = tgt; cur = tgt;
+      } }
+    function camera(t) {
+      let c = { ...home };
+      for (const o of camOps) {
+        if (t < o.at) break;
+        const p = ease(clamp((t - o.at) / (o.dur || 1.6)));
+        c = { az: o.from.az + (o.to.az - o.from.az) * p, el: o.from.el + (o.to.el - o.from.el) * p };
+        if (p < 1) break;
+      }
+      if (sway) c.az += sway * Math.sin((2 * Math.PI * t) / 14);
+      return c;
+    }
+
+    // ---- projection ----
+    function rawProj(t) {
+      if (type === 'solid3d') {
+        const c = camera(t), B = camBasis(c.az, c.el);
+        const f = (p) => { const q = v3.sub(p, CEN); return [v3.dot(q, B.r), -v3.dot(q, B.up)]; };
+        f.view = B.view; return f;
+      }
+      const f = (p) => [p[0], -p[1]]; f.view = [0, 0, -1]; return f;
+    }
+    let fitCache = null;
+    function fit(w, h, duration, pad = 0) {
+      if (type === 'graph') {
+        const v = spec.view || { xmin: -5, xmax: 5, ymin: -5, ymax: 5 };
+        let sx = w / (v.xmax - v.xmin), sy = h / (v.ymax - v.ymin);
+        if (spec.equalAspect !== false) sx = sy = Math.min(sx, sy);
+        const cx = (v.xmin + v.xmax) / 2, cy = (v.ymin + v.ymax) / 2;
+        fitCache = { s: 1, sx, sy, cx, cy, w, h };
+        return;
+      }
+      const ts = [0];
+      for (let i = 1; i <= 120; i++) ts.push((duration * i) / 120);
+      camOps.forEach((o) => ts.push(o.at + (o.dur || 1.6)));
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const t of ts) {
+        const pr = rawProj(t);
+        for (const p of Object.values(P)) { const [x, y] = pr(p); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      }
+      const s = Math.min((w - 2 * pad) / (x1 - x0 || 1), (h - 2 * pad) / (y1 - y0 || 1)) * (spec.zoom || 0.9);
+      fitCache = { s, sx: s, sy: s, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w, h };
+    }
+    function proj(t) {
+      const F = fitCache, pr = rawProj(t);
+      const g = (p) => { const [x, y] = pr(p); return [(x - F.cx * (type === 'graph' ? 1 : 1)) * F.sx + F.w / 2, (y + (type === 'graph' ? F.cy : -F.cy)) * F.sy + F.h / 2]; };
+      g.view = pr.view; return g;
+    }
+
+    // ---- intro ops: draw the given figure at the start ----
+    function intro(t0 = 0.2) {
+      const out = [];
+      let t = t0;
+      if (type === 'graph') {
+        out.push({ op: 'axes', at: t, dur: 0.8 }); t += 0.5;
+      }
+      edges.forEach(([a, b]) => { out.push({ op: 'seg', a, b, role: 'edge', at: t, dur: 0.35 }); t += 0.07; });
+      faces.forEach((f, i) => out.push({ op: 'face', pts: f.names, at: t0 + 0.1 * i, dur: 0.6 }));
+      (spec.given || []).forEach(([a, b]) => { out.push({ op: 'seg', a, b, role: 'given', at: t, dur: 0.3 }); t += 0.08; });
+      (spec.marks || []).forEach((m) => out.push({ ...m, at: t, dur: 0.3 }));
+      (spec.curves || []).forEach((c) => { out.push({ op: 'curve', ...c, at: t, dur: 1.2 }); t += 0.4; });
+      const labels = spec.labels === false ? [] : Object.keys(spec.points || {}).concat((spec.extra || []).map((e) => e.name));
+      labels.forEach((n, i) => out.push({ op: 'label', p: n, at: t0 + 0.3 + i * 0.05, dur: 0.3 }));
+      Object.keys(on).filter((n) => labels.includes(n)).forEach((n) => out.push({ op: 'dot', p: n, at: t, dur: 0.25 }));
+      out.introEnd = t + 0.4;
+      return out;
+    }
+
+    // ---- drawing ----
+    const pt = (n) => { if (!P[n]) throw new Error('unknown point ' + n); return P[n]; };
+    const attr = (o) => Object.entries(o).filter(([, v]) => v != null && v !== false).map(([k, v]) => `${k}="${v}"`).join(' ');
+    function line(a, b, R, extra = {}) {
+      return `<line ${attr({ x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: R.c, 'stroke-width': R.w, 'stroke-linecap': 'round', 'stroke-dasharray': R.dash, opacity: (R.o ?? 1).toFixed(3), filter: R.glow ? 'url(#svGlow)' : null, ...extra })}/>`;
+    }
+    function arrowHead(a, b, R, size = 12) {
+      let dx = b[0] - a[0], dy = b[1] - a[1]; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      const p1 = [b[0] - dx * size - dy * size * 0.45, b[1] - dy * size + dx * size * 0.45], p2 = [b[0] - dx * size + dy * size * 0.45, b[1] - dy * size - dx * size * 0.45];
+      return `<polygon points="${b.join(',')} ${p1.join(',')} ${p2.join(',')}" fill="${R.c}" opacity="${R.o ?? 1}"/>`;
+    }
+
+    function render(t, allOps, theme) {
+      const pr = proj(t), S = (n) => pr(pt(n));
+      const roles = theme.roles;
+      const active = allOps.map((o) => ({ o, p: prog(t, o.at, o.dur, o.out) })).filter((x) => x.p > 0 && x.o.op);
+      active.sort((x, y) => (Z[x.o.op] ?? 2) - (Z[y.o.op] ?? 2));
+      let svg = '', tip = null;
+      const segs = [];
+      const c0 = pr(CEN);
+      const labelBoxes = [];
+      const F = fitCache;
+      const dataToScr = (x, y) => pr([x, y, 0]);
+
+      for (const { o, p } of active) {
+        const e = ease(p);
+        switch (o.op) {
+          case 'seg': {
+            const a3 = pt(o.a), b3 = pt(o.b);
+            const a = pr(a3), b = pr(b3);
+            const x = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+            if (p < 1) tip = x;
+            const R0 = roles[o.role || 'edge'] || roles.edge;
+            const hidden = o.role !== 'axis' && isHidden(a3, b3, pr.view);
+            const hm = hidden ? (o.role === 'edge' || !o.role ? theme.hid : theme.hidAcc) : {};
+            const R = { ...R0, dash: o.dash ? theme.hid.dash || '8 8' : hm.dash, o: (R0.o ?? 1) * (hm.o ?? 1) * (o.fade != null ? o.fade : 1), w: R0.w * (hm.w ?? 1) };
+            svg += line(a, x, R);
+            if (o.arrow && p >= 1) svg += arrowHead(a, b, R);
+            segs.push([a, b]);
+            break;
+          }
+          case 'face': case 'poly': {
+            const R = roles[o.op === 'face' ? 'face' : o.role || 'tri'];
+            if (!R && !o.fill) break;
+            svg += `<polygon points="${o.pts.map((n) => S(n).map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="${o.fill || R.f}" opacity="${((o.opacity ?? R.o) * e).toFixed(3)}"/>`;
+            break;
+          }
+          case 'rt': {
+            const v = pt(o.v), u1 = v3.norm(v3.sub(pt(o.a), v)), u2 = v3.norm(v3.sub(pt(o.b), v)), k = o.size || 0.28 * diam() / 3;
+            const q = [v3.add(v, v3.scale(u1, k)), v3.add(v3.add(v, v3.scale(u1, k)), v3.scale(u2, k)), v3.add(v, v3.scale(u2, k))].map((x) => pr(x).map((n) => n.toFixed(1)).join(','));
+            svg += `<polyline points="${q.join(' ')}" fill="none" stroke="${(roles[o.role] || roles.edge).c}" stroke-width="1.6" opacity="${0.75 * e}"/>`;
+            break;
+          }
+          case 'angle': {
+            const v = pt(o.v), u1 = v3.norm(v3.sub(pt(o.a), v)), u2 = v3.norm(v3.sub(pt(o.b), v));
+            const ang = Math.acos(clamp(v3.dot(u1, u2), -1, 1)), r = o.r || diam() / 9, n = 20;
+            const perp = v3.norm(v3.sub(u2, v3.scale(u1, v3.dot(u1, u2))));
+            const arc = [];
+            for (let i = 0; i <= n * e; i++) { const g = (ang * i) / n; arc.push(pr(v3.add(v, v3.add(v3.scale(u1, r * Math.cos(g)), v3.scale(perp, r * Math.sin(g)))))); }
+            const R = roles[o.role || 'key'] || roles.key;
+            svg += `<polyline points="${arc.map((q) => q.map((x) => x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${R.c}" stroke-width="2.4" stroke-linecap="round"/>`;
+            if (o.text && p >= 1) {
+              const mid = v3.norm(v3.add(u1, u2)), q = pr(v3.add(v, v3.scale(mid, r * 1.75)));
+              svg += `<text x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="middle" font-family="KaTeX_Main" font-size="${theme.labelSize * 0.8}" fill="${R.c}">${esc(o.text)}</text>`;
+            }
+            break;
+          }
+          case 'par': {
+            const a = S(o.a), b = S(o.b), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+            let dx = b[0] - a[0], dy = b[1] - a[1]; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+            const k = 8 * back(p), c = (roles[o.role || 'key'] || roles.key).c;
+            const ticks = o.n || 1; let s = '';
+            for (let i = 0; i < ticks; i++) {
+              const off = (i - (ticks - 1) / 2) * 9, mm = [m[0] + dx * off, m[1] + dy * off];
+              s += `<polyline points="${mm[0] - dx * k - dy * k * 0.8},${mm[1] - dy * k + dx * k * 0.8} ${mm[0] + dx * k * 0.4},${mm[1] + dy * k * 0.4} ${mm[0] - dx * k + dy * k * 0.8},${mm[1] - dy * k - dx * k * 0.8}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.min(1, p * 3)}"/>`;
+            }
+            svg += s;
+            break;
+          }
+          case 'dot': {
+            const q = S(o.p);
+            svg += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(5 * back(p)).toFixed(2)}" fill="${o.role && roles[o.role] ? roles[o.role].c : theme.dot}"/>`;
+            break;
+          }
+          case 'axes': {
+            const R = roles.axis || roles.edge;
+            if (type === 'graph') {
+              const v = spec.view || { xmin: -5, xmax: 5, ymin: -5, ymax: 5 };
+              const ax0 = dataToScr(v.xmin, 0), ax1 = dataToScr(v.xmax, 0), ay0 = dataToScr(0, v.ymin), ay1 = dataToScr(0, v.ymax);
+              const ex = [ax0[0] + (ax1[0] - ax0[0]) * e, ax0[1]], ey = [ay0[0], ay0[1] + (ay1[1] - ay0[1]) * e];
+              svg += line(ax0, ex, R) + line(ay0, ey, R);
+              if (p >= 1) {
+                svg += arrowHead(ax0, ax1, R) + arrowHead(ay0, ay1, R);
+                const step = spec.tick || 1;
+                for (let x = Math.ceil(v.xmin / step) * step; x <= v.xmax - step * 0.5; x += step) if (Math.abs(x) > 1e-9) {
+                  const q = dataToScr(x, 0); svg += line([q[0], q[1] - 4], [q[0], q[1] + 4], { ...R, w: 1.5 });
+                  svg += `<text x="${q[0]}" y="${q[1] + 20}" text-anchor="middle" font-family="KaTeX_Main" font-size="${theme.labelSize * 0.62}" fill="${theme.labelColor}" opacity=".8">${+x.toFixed(2)}</text>`;
+                }
+                for (let y = Math.ceil(v.ymin / step) * step; y <= v.ymax - step * 0.5; y += step) if (Math.abs(y) > 1e-9) {
+                  const q = dataToScr(0, y); svg += line([q[0] - 4, q[1]], [q[0] + 4, q[1]], { ...R, w: 1.5 });
+                  svg += `<text x="${q[0] - 10}" y="${q[1]}" text-anchor="end" dominant-baseline="middle" font-family="KaTeX_Main" font-size="${theme.labelSize * 0.62}" fill="${theme.labelColor}" opacity=".8">${+y.toFixed(2)}</text>`;
+                }
+                const o0 = dataToScr(0, 0);
+                svg += `<text x="${o0[0] - 12}" y="${o0[1] + 18}" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize * 0.7}" fill="${theme.labelColor}">O</text>`;
+                svg += `<text x="${ax1[0] - 4}" y="${ax1[1] + 24}" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize * 0.8}" fill="${theme.labelColor}">x</text>`;
+                svg += `<text x="${ay1[0] + 12}" y="${ay1[1] + 8}" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize * 0.8}" fill="${theme.labelColor}">y</text>`;
+              }
+            } else {
+              // 3D coordinate axes from an origin point
+              const O = pt(o.origin), len = o.len || diam() * 0.75, names = o.names || ['x', 'y', 'z'];
+              const dirs = o.dirs || [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+              dirs.forEach((d, i) => {
+                const a = pr(O), b3 = v3.add(O, v3.scale(v3.norm(d), len)), b = pr(b3);
+                const x = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+                svg += line(a, x, R);
+                segs.push([a, b]);
+                if (p >= 1) {
+                  svg += arrowHead(a, b, R);
+                  let dx = b[0] - a[0], dy = b[1] - a[1]; const L = Math.hypot(dx, dy) || 1;
+                  svg += `<text x="${b[0] + (dx / L) * 18}" y="${b[1] + (dy / L) * 18}" text-anchor="middle" dominant-baseline="middle" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize * 0.85}" fill="${R.c}">${esc(names[i])}</text>`;
+                }
+              });
+            }
+            break;
+          }
+          case 'curve': {
+            const f = compileFn(o.f), R = roles[o.role || 'key'] || roles.key;
+            const v = spec.view || { xmin: -5, xmax: 5, ymin: -5, ymax: 5 };
+            const x0 = o.from ?? v.xmin, x1 = o.to ?? v.xmax, N = 160, pts = [];
+            for (let i = 0; i <= N * e; i++) {
+              const x = x0 + ((x1 - x0) * i) / N, y = f(x);
+              if (!isFinite(y) || y < v.ymin || y > v.ymax) { pts.push(null); continue; }
+              pts.push(dataToScr(x, y));
+            }
+            let d = '', pen = false;
+            for (const q of pts) { if (!q) { pen = false; continue; } d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; }
+            const last = pts.filter(Boolean).pop(); if (p < 1 && last) tip = last;
+            svg += `<path d="${d}" fill="none" stroke="${R.c}" stroke-width="${R.w}" stroke-linecap="round" stroke-linejoin="round" ${R.glow ? 'filter="url(#svGlow)"' : ''}/>`;
+            for (let i = 1; i < pts.length; i++) if (pts[i] && pts[i - 1]) segs.push([pts[i - 1], pts[i]]);
+            if (o.label && p >= 1 && last) svg += `<text x="${last[0] + 8}" y="${last[1] - 10}" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize * 0.8}" fill="${R.c}">${esc(o.label)}</text>`;
+            break;
+          }
+          case 'label': {
+            const q = S(o.p);
+            const w = [q[0] - c0[0], q[1] - c0[1]], wl = Math.hypot(...w) || 1;
+            const d = placeLabel(q, [w[0] / wl, w[1] / wl], segs, labelBoxes, theme.labelSize);
+            labelBoxes.push([q[0] + d[0], q[1] + d[1]]);
+            svg += `<text x="${(q[0] + d[0]).toFixed(1)}" y="${(q[1] + d[1]).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="KaTeX_Math" font-style="italic" font-size="${theme.labelSize}" fill="${theme.labelColor}" opacity="${e.toFixed(3)}">${SV.svgLabel(o.text || o.p)}</text>`;
+            break;
+          }
+          case 'text': {
+            const q = o.p ? S(o.p) : pr(to3(o.pos));
+            const R = roles[o.role || 'key'] || roles.key;
+            svg += `<text x="${q[0] + (o.dx || 0)}" y="${q[1] + (o.dy || 0)}" text-anchor="middle" dominant-baseline="middle" font-family="KaTeX_Main" font-size="${theme.labelSize * 0.8}" fill="${R.c}" opacity="${e}">${esc(o.text)}</text>`;
+            break;
+          }
+        }
+      }
+      return { svg, tip };
+    }
+
+    function diam() {
+      const ps = Object.values(P); let m = 0;
+      for (const a of ps) for (const b of ps) m = Math.max(m, v3.len(v3.sub(a, b)));
+      return m || 1;
+    }
+
+    return { type, P, faces, edges, home, camera, bestView, isHidden: (a, b, view) => isHidden(pt(a), pt(b), view), fit, proj, intro, render, camOps };
+  }
+
+  // label placement: candidate positions around the point, scored by distance to drawn lines
+  // and other labels, with a slight bias outward from the figure centre.
+  function placeLabel(q, out, segs, boxes, size) {
+    let best = -1e9, bd = [size, 0];
+    for (const r of [size * 1.0, size * 1.45]) for (let i = 0; i < 24; i++) {
+      const g = (i * Math.PI) / 12, d = [Math.cos(g) * r, Math.sin(g) * r], c = [q[0] + d[0], q[1] + d[1]];
+      let m = size * 1.3;
+      for (const [a, b] of segs) m = Math.min(m, segDist(c, a, b));
+      for (const bx of boxes) m = Math.min(m, Math.hypot(c[0] - bx[0], c[1] - bx[1]) * 0.6);
+      const sc = m + 3 * ((d[0] / r) * out[0] + (d[1] / r) * out[1]) - (r - size) * 0.35;
+      if (sc > best) { best = sc; bd = d; }
+    }
+    return bd;
+  }
+
+  function pointInPoly(q, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > q[1]) !== (yj > q[1]) && q[0] < ((xj - xi) * (q[1] - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+
+  function compileFn(src) {
+    const body = String(src).replace(/\^/g, '**').replace(/\b(sin|cos|tan|asin|acos|atan|sqrt|abs|log|exp|PI|E|floor|ceil|min|max|pow)\b/g, 'Math.$1').replace(/\bln\(/g, 'Math.log(');
+    // eslint-disable-next-line no-new-func
+    return new Function('x', `return (${body});`);
+  }
+
+  SV.figure = { create, camBasis, compileFn, placeLabel };
+})(globalThis);
+
+</script>
+<script>
+// Theme definitions: map semantic roles → visuals. Lessons never mention colors or fonts.
+(function (G) {
+  const SV = (G.SV = G.SV || {});
+
+  const OWL = `<svg class="owl" viewBox="0 0 160 190"><ellipse cx="80" cy="182" rx="50" ry="6" fill="#0001"/><path d="M30 70 L22 30 L52 52 Z M130 70 L138 30 L108 52 Z" fill="#e67700"/><ellipse cx="80" cy="112" rx="62" ry="66" fill="#f59f00"/><ellipse cx="80" cy="130" rx="38" ry="42" fill="#ffe8cc"/><path d="M62 128 q6 5 12 0 M86 128 q6 5 12 0 M74 146 q6 5 12 0" stroke="#f0b37a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="56" cy="90" r="21" fill="#fff" stroke="#e67700" stroke-width="3"/><circle cx="104" cy="90" r="21" fill="#fff" stroke="#e67700" stroke-width="3"/><circle cx="59" cy="92" r="10" fill="#212529"/><circle cx="101" cy="92" r="10" fill="#212529"/><circle cx="62" cy="88" r="3.5" fill="#fff"/><circle cx="104" cy="88" r="3.5" fill="#fff"/><rect class="lid" x="34" y="68" width="44" height="44" rx="22" fill="#f59f00"/><rect class="lid" x="82" y="68" width="44" height="44" rx="22" fill="#f59f00"/><path d="M72 106 L88 106 L80 120 Z" fill="#e8590c"/><path d="M48 176 l6 -10 l6 10 M100 176 l6 -10 l6 10" stroke="#e8590c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 40 L80 22 L122 40 L80 58 Z" fill="#343a40"/><rect x="62" y="44" width="36" height="14" rx="3" fill="#343a40"/><path d="M122 40 L124 66" stroke="#fab005" stroke-width="3"/><circle cx="124" cy="68" r="5" fill="#fab005"/></svg>`;
+
+  SV.themes = {
+    chalk: {
+      name: '粉笔黑板',
+      emph: 'ellipse',
+      back: '',
+      front: `<div class="tray"></div><div class="stick" style="left:120px;width:62px;background:linear-gradient(#fff,#e6e3d6)"></div><div class="stick" style="left:196px;width:44px;background:linear-gradient(#fff3a6,#f0d75a)"></div><div class="stick" style="left:252px;width:30px;background:linear-gradient(#ffc6d3,#f08aa4)"></div><div class="eraser"></div>`,
+      surface: (L) => (L.meta.topic ? `<div class="corner">${SV.u.esc(L.meta.topic)}</div>` : ''),
+      fig: { labelSize: 24, labelColor: '#f2f1e8', dot: '#ffe36e', hid: { dash: '9 9', o: 0.8, w: 0.85 }, hidAcc: { dash: '12 9' },
+        roles: { edge: { c: '#efeee6', w: 2.6 }, given: { c: '#efeee6', w: 2, o: 0.8 }, aux: { c: '#94d6ff', w: 3 }, key: { c: '#ffe36e', w: 5 }, axis: { c: '#cfd8cf', w: 2 }, tri: { f: '#ffe36e', o: 0.13 }, plane: { f: '#94d6ff', o: 0.15 }, plane2: { f: '#ffa3b8', o: 0.14 } } },
+    },
+    lab: {
+      name: '几何实验室',
+      emph: 'box',
+      back: '',
+      front: (L) => `<div class="rail">${L.scenes.map((s, i) => `${i ? '<div class="link"></div>' : ''}<div class="node" data-scene="${i}"><i>${i + 1}</i>${SV.u.esc(s.short || s.title)}</div>`).join('')}</div><div class="hud"><b>PART <span data-part>1</span> / ${L.scenes.length}</b><br><span data-clock>00:00.0</span></div>`,
+      surface: () => '',
+      fig: { labelSize: 22, labelColor: '#e6e8ec', dot: '#ffd166', sway: 10, hid: { o: 0.4, w: 0.8 }, hidAcc: { o: 0.75 },
+        roles: { edge: { c: '#a9b3c2', w: 2 }, given: { c: '#a9b3c2', w: 1.5, o: 0.7 }, aux: { c: '#58c4dd', w: 3, glow: 1 }, key: { c: '#ffd166', w: 4.5, glow: 1 }, axis: { c: '#7d8696', w: 1.8 }, tri: { f: '#ffd166', o: 0.12 }, plane: { f: '#58c4dd', o: 0.2 }, plane2: { f: '#ff7b72', o: 0.16 }, face: { f: '#a9b3c2', o: 0.05 } } },
+    },
+    whiteboard: {
+      name: '白板马克笔',
+      emph: 'ellipse',
+      back: `<div class="wbf"><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i></div>`,
+      front: `<div class="tray"><div class="lip"></div><i class="end l"></i><i class="end r"></i><div class="pen" style="left:70px;--c:#1f3a93;--r:-1deg"></div><div class="pen" style="left:250px;--c:#e03131;--r:1.5deg"></div><div class="pen" style="left:420px;--c:#1b8a3a;--r:-.5deg"></div><div class="eraser"></div></div>`,
+      surface: () => '',
+      titleTag: true,
+      fig: { labelSize: 25, labelColor: '#1f3a93', dot: '#e03131', hid: { dash: '10 9', o: 0.8, w: 0.85 }, hidAcc: { dash: '13 9' },
+        roles: { edge: { c: '#1f3a93', w: 3 }, given: { c: '#1f3a93', w: 2.2, o: 0.7 }, aux: { c: '#1b8a3a', w: 3.4 }, key: { c: '#e03131', w: 5.5 }, axis: { c: '#5c6a95', w: 2 }, tri: { f: '#ffd43b', o: 0.28 }, plane: { f: '#1b8a3a', o: 0.12 }, plane2: { f: '#e03131', o: 0.1 } } },
+    },
+    notebook: {
+      name: '方格本',
+      emph: 'stamp',
+      back: `<div class="holes"></div><div class="margin"></div><div class="tape"></div>`,
+      front: OWL,
+      surface: () => '',
+      fig: { labelSize: 24, labelColor: '#343a40', dot: '#e8590c', hid: { dash: '8 8', o: 0.8, w: 0.85 }, hidAcc: { dash: '12 8' },
+        roles: { edge: { c: '#343a40', w: 2.6 }, given: { c: '#343a40', w: 2, o: 0.65 }, aux: { c: '#1971c2', w: 3.2 }, key: { c: '#e8590c', w: 5.5 }, axis: { c: '#868e96', w: 2 }, tri: { f: '#ffd43b', o: 0.32 }, plane: { f: '#4dabf7', o: 0.16 }, plane2: { f: '#ff8787', o: 0.14 } } },
+    },
+  };
+
+  SV.svgDefs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="svChalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.85" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="s" in2="w" scale="2.2"/></filter>
+ <filter id="svMarker"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.8"/></filter>
+ <filter id="svStamp"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="svGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</svg>`;
+})(globalThis);
+
+</script>
+<script>
+// Player: builds the stage for a compiled timeline and renders any time t via SV.seek(t).
+// mode "render": bare 1280×720 stage for frame capture. mode "preview": scaled stage + controls + audio.
+(function (G) {
+  const SV = G.SV;
+  const { clamp, ease, back, prog, esc } = SV.u;
+  const ERASE = 0.5;
+  const CAP_HOLD = 1.5; // seconds a caption may stay up after its audio ends
+
+  const call = (x, L) => (typeof x === 'function' ? x(L) : x || '');
+  // [\s\S]: KaTeX markup contains newlines
+  const mark = (html) => html
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<span class="k">$1</span>')
+    .replace(/==([\s\S]+?)==/g, '<span class="hl">$1</span>')
+    .replace(/!!([\s\S]+?)!!/g, '<span class="concl">$1</span>');
+  const ELLIPSE = '<svg class="emph-ellipse" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 22 C 6 4, 92 0, 97 18 C 102 38, 20 42, 6 26 C 3 20, 14 10, 26 7" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+
+  let S = null; // current player state
+
+  function boot(L, opts = {}) {
+    const th = SV.themes[L.style];
+    if (!th) throw new Error('unknown style ' + L.style);
+    const root = opts.root || document.getElementById('stage');
+    root.className = `stage th-${L.style}${L.figure ? '' : ' nofig'}`;
+    root.innerHTML = SV.svgDefs +
+      `<div class="back">${call(th.back, L)}</div>` +
+      `<div class="surface">${call(th.surface, L)}<div class="fig"><svg></svg></div><div class="col"></div><div class="tipband"></div></div>` +
+      `<div class="front">${call(th.front, L)}</div>` +
+      `<div class="cap"><span class="ct"><span class="bs"></span><span class="ov"></span></span></div><div class="nib"></div>`;
+    const $ = (s) => root.querySelector(s);
+    const col = $('.col'), figEl = $('.fig'), svg = $('.fig svg'), tipband = $('.tipband');
+    const anim = []; // {el, at, dur, fx, out, len}
+    const lines = {}; // id → {lw, ln, op}
+    const writes = L.ops.filter((o) => o.kind === 'write').sort((a, b) => a.at - b.at);
+
+    // ---- text lines ----
+    for (const o of writes) {
+      const lw = document.createElement('div');
+      lw.className = 'lw' + (o.role === 'problem' ? ' q' : '');
+      const ln = document.createElement('div');
+      ln.className = 'ln' + (o.role ? ' ' + o.role : '');
+      let html = mark(SV.tex(o.text));
+      if (o.role === 'title') html = th.titleTag && o.tag ? `<span class="tg">${esc(o.tag)}</span>${html}` : `${o.tag ? esc(o.tag) + '　' : ''}${html}`;
+      ln.innerHTML = html;
+      ln.dataset.fx = 'write';
+      lw.appendChild(ln);
+      lines[o.id] = { lw, ln, op: o };
+      anim.push({ el: ln, at: o.at, dur: o.dur, fx: 'write' });
+      ln.querySelectorAll('.hl').forEach((h) => anim.push({ el: h, at: o.at + o.dur, dur: 0.5, fx: 'hl' }));
+    }
+    // ---- emphasis on lines ----
+    for (const o of L.ops.filter((x) => x.kind === 'emph')) {
+      const ln = lines[o.target];
+      if (!ln) continue;
+      if (th.emph === 'ellipse') {
+        ln.lw.insertAdjacentHTML('beforeend', ELLIPSE);
+        anim.push({ el: ln.lw.lastElementChild.querySelector('path'), at: o.at, dur: o.dur, fx: 'draw', host: ln.lw.lastElementChild });
+      } else if (th.emph === 'box') {
+        const b = document.createElement('div'); b.className = 'emph-box'; ln.lw.prepend(b);
+        anim.push({ el: b, at: o.at, dur: o.dur, fx: 'box' });
+      } else {
+        const s = document.createElement('div'); s.className = 'emph-stamp'; s.dataset.fx = 'stamp'; s.innerHTML = esc(o.text || '证毕').replace(/\n/g, '<br>');
+        ln.lw.appendChild(s);
+        anim.push({ el: s, at: o.at, dur: 0.35, fx: 'stamp' });
+      }
+    }
+    // ---- reading the problem: the segment being read turns the theme's highlight colour ----
+    for (const o of L.ops.filter((x) => x.kind === 'read')) {
+      const ln = lines[o.target];
+      if (ln) anim.push({ el: ln.lw, at: o.at, dur: o.dur, out: o.out, fx: 'read' });
+    }
+    // ---- tips ----
+    for (const o of L.ops.filter((x) => x.kind === 'tip')) {
+      const d = document.createElement('div');
+      d.className = 'tip'; d.dataset.fx = L.style === 'notebook' ? 'pop' : 'fade';
+      d.innerHTML = mark(SV.tex(o.text));
+      tipband.appendChild(d);
+      anim.push({ el: d, at: o.at, dur: o.dur || 0.5, fx: d.dataset.fx, out: o.out });
+    }
+    // ---- camera tags ----
+    const cams = L.ops.filter((x) => x.kind === 'cam').sort((a, b) => a.at - b.at);
+    cams.forEach((o, i) => {
+      if (!o.tag) return;
+      const d = document.createElement('div');
+      d.className = 'viewtag'; d.dataset.fx = 'fade'; d.innerHTML = '↻ ' + mark(SV.tex(o.tag));
+      figEl.appendChild(d);
+      const next = cams[i + 1];
+      anim.push({ el: d, at: o.at, dur: 0.5, fx: 'fade', out: o.tagOut ?? (next ? next.at : o.at + (o.dur || 1.6) + 3) });
+    });
+    // ---- scenes (rail) ----
+    root.querySelectorAll('[data-scene]').forEach((el) => { const s = L.scenes[+el.dataset.scene]; anim.push({ el, at: s.at, dur: 0.5, fx: 'on' }); });
+
+    // ---- figure ----
+    let fig = null, figOps = [];
+    if (L.figure) {
+      const ops = L.ops.filter((o) => o.kind === 'fig' || o.kind === 'cam');
+      fig = SV.figure.create(L.figure, ops, { sway: th.fig.sway || 0 });
+      figOps = [...fig.intro(0.2), ...ops.filter((o) => o.kind === 'fig')];
+    }
+
+    S = { L, th, root, col, svg, figEl, anim, lines, writes, fig, figOps, pages: [], report: [], nib: $('.nib'), cap: $('.cap'), capIdx: -1, k: opts.scale || 1,
+      part: root.querySelector('[data-part]'), clock: root.querySelector('[data-clock]') };
+
+    const layout = () => {
+      // pagination: new page per scene / clear op, or when the column overflows
+      const breaks = L.ops.filter((o) => o.kind === 'scene' || o.kind === 'clear').map((o) => o.at).sort((a, b) => a - b);
+      const colH = col.clientHeight, colW = col.clientWidth;
+      let page = null, bi = 0;
+      const newPage = (at) => { const el = document.createElement('div'); el.className = 'page'; col.appendChild(el); page = { el, start: at, n: 0 }; S.pages.push(page); };
+      for (const o of writes) {
+        let forced = false;
+        while (bi < breaks.length && breaks[bi] <= o.at + 1e-6) { forced = true; bi++; }
+        if (!page || (forced && page.n)) newPage(forced ? Math.min(o.at, breaks[bi - 1] + ERASE) : o.at);
+        const { lw } = lines[o.id];
+        page.el.appendChild(lw); page.n++;
+        if (o.role === 'problem') {
+          // the problem must stay on one page: shrink all its segments together instead of flipping
+          const qs = [...page.el.querySelectorAll('.ln.problem')];
+          for (let f = 0.86; page.el.scrollHeight > colH + 2 && f >= 0.66; f -= 0.04) qs.forEach((q) => (q.style.fontSize = f.toFixed(2) + 'em'));
+          if (page.el.scrollHeight > colH + 2 && !S.report.some((r) => r.id && r.id[0] === 'Q')) S.report.push({ type: 'overflow-y', id: o.id, text: '题目太长，一页放不下：精简 intro 的 show（去掉套话，条件用公式写）' });
+          continue;
+        }
+        if (page.el.scrollHeight > colH + 2 && page.n > 1) { lw.remove(); page.n--; newPage(o.at); page.el.appendChild(lw); page.n++; }
+        const { ln } = lines[o.id];
+        if (ln.scrollWidth > colW) {
+          // shrink slightly-too-long lines; anything needing more than 20% is reported for rewriting
+          const f = colW / ln.scrollWidth;
+          ln.style.fontSize = Math.max(0.8, f * 0.98) + 'em';
+          if (f < 0.8) S.report.push({ type: 'overflow-x', id: o.id, text: o.text, width: Math.round(ln.scrollWidth), max: colW });
+        }
+        const stamp = lw.querySelector('.emph-stamp');
+        if (stamp && ln.offsetWidth + 130 > colW) { stamp.style.left = colW - 112 + 'px'; stamp.style.marginTop = '-118px'; }
+        if (page.el.scrollHeight > colH + 2) S.report.push({ type: 'overflow-y', id: o.id, text: o.text });
+      }
+      if (fig) fig.fit(S.figEl.clientWidth, S.figEl.clientHeight, L.duration, th.fig.labelSize * 1.4);
+      // stroke lengths for drawn ellipses (screen space, since they use non-scaling strokes)
+      for (const a of anim) if (a.fx === 'draw') {
+        const r = a.host.getBoundingClientRect(), k = S.k;
+        const A = r.width / k / 2, B = r.height / k / 2;
+        a.len = 1.2 * Math.PI * (3 * (A + B) - Math.sqrt((3 * A + B) * (A + 3 * B)));
+      }
+    };
+    S.ready = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); S.laid = true; seek(0); });
+    return S;
+  }
+
+  function seek(t) {
+    if (!S || !S.laid) return; // fonts not loaded yet: the figure has not been fitted
+    const { L, anim, pages } = S;
+    S.t = t;
+    // pages: visible from start, wiped away before the next page starts
+    pages.forEach((pg, i) => {
+      const next = pages[i + 1];
+      if (t < pg.start - ERASE) { pg.el.style.visibility = 'hidden'; return; }
+      pg.el.style.visibility = 'visible';
+      if (next && t >= next.start - ERASE) {
+        const q = clamp((t - (next.start - ERASE)) / ERASE);
+        if (q >= 1) { pg.el.style.visibility = 'hidden'; return; }
+        pg.el.style.clipPath = `inset(-20px -40px -20px ${(q * 105).toFixed(1)}%)`;
+      } else pg.el.style.clipPath = '';
+    });
+    let writing = null;
+    for (const a of anim) {
+      const p = prog(t, a.at, a.dur, a.out);
+      const s = a.el.style;
+      s.setProperty('--p', p); s.setProperty('--e', ease(p)); s.setProperty('--b', back(p));
+      if (a.fx === 'draw') { const Lh = a.len || 300; s.strokeDasharray = `${Lh} ${Lh * 3}`; s.strokeDashoffset = Lh * (1 - ease(p)); s.opacity = p > 0 ? 1 : 0; }
+      if (a.fx === 'write' && p > 0 && p < 1) writing = [a.el, p];
+    }
+    // figure
+    let tip = null;
+    if (S.fig) { const r = S.fig.render(t, S.figOps, S.th.fig); S.svg.innerHTML = r.svg; tip = r.tip; }
+    // nib follows the writing edge, else the figure pen tip
+    const sr = S.root.getBoundingClientRect(), k = S.k;
+    let pos = null;
+    if (writing) { const r = writing[0].getBoundingClientRect(); pos = [(r.left - sr.left + r.width * writing[1]) / k, (r.top - sr.top + r.height * 0.62) / k]; }
+    else if (tip) { const r = S.figEl.getBoundingClientRect(); pos = [(r.left - sr.left) / k + tip[0], (r.top - sr.top) / k + tip[1]]; }
+    if (pos) { S.nib.style.opacity = 1; S.nib.style.transform = `translate(${pos[0]}px,${pos[1]}px)`; } else S.nib.style.opacity = 0;
+    // captions with karaoke progress driven by TTS word timings
+    // a caption stays up through short pauses until the next one replaces it (no blinking);
+    // it only fades after a long silence. Opacity is a pure function of t.
+    const caps = L.captions;
+    let ci = -1, op = 0;
+    for (let i = 0; i < caps.length && t >= caps[i].at; i++) ci = i;
+    if (ci >= 0) {
+      const c = caps[ci], nx = caps[ci + 1], pv = caps[ci - 1];
+      const hold = nx ? Math.min(CAP_HOLD, nx.at - c.end) : CAP_HOLD;
+      const fadeOut = 1 - clamp((t - (c.end + hold)) / 0.25);
+      const fadeIn = pv && c.at - pv.end <= CAP_HOLD ? 1 : clamp((t - c.at) / 0.2);
+      op = Math.min(fadeIn, fadeOut);
+      if (op <= 0) ci = -1;
+    }
+    S.cap.style.opacity = op;
+    if (ci !== S.capIdx) {
+      S.capIdx = ci;
+      const tx = ci < 0 ? '' : caps[ci].text;
+      S.cap.querySelector('.bs').textContent = tx; S.cap.querySelector('.ov').textContent = tx;
+    }
+    if (ci >= 0) {
+      const c = L.captions[ci], w = c.words || [];
+      let kp;
+      if (w.length) { let n = 0; for (const x of w) { if (t >= x.e) n += 1; else if (t > x.s) n += (t - x.s) / (x.e - x.s); } kp = n / w.length; }
+      else kp = clamp((t - c.at) / (c.end - c.at));
+      S.cap.style.setProperty('--kp', kp);
+    }
+    if (S.part) { let pi = 0; L.scenes.forEach((s, i) => { if (t >= s.at) pi = i; }); S.part.textContent = pi + 1; }
+    if (S.clock) { const m = Math.floor(t / 60), sec = t - m * 60; S.clock.textContent = `${String(m).padStart(2, '0')}:${sec < 10 ? '0' : ''}${sec.toFixed(1)}`; }
+  }
+
+  SV.boot = boot;
+  SV.seek = seek;
+  SV.state = () => S;
+  SV.report = () => (S ? S.report.slice() : []);
+
+  // ---------- preview UI ----------
+  SV.preview = function (L) {
+    document.body.classList.add('pv');
+    const wrap = document.getElementById('vp'), stage = document.getElementById('stage');
+    const audio = document.getElementById('audio');
+    const bar = document.getElementById('bar');
+    // scene markers first: `innerHTML +=` would rebuild the bar and leave fill/knob pointing at detached nodes
+    bar.insertAdjacentHTML('beforeend', L.scenes.map((s) => `<i class="mk" style="left:${(s.at / L.duration) * 100}%" title="${esc(s.title)}"></i>`).join(''));
+    const fill = bar.querySelector('.fill'), knob = bar.querySelector('.knob');
+    const tm = document.getElementById('tm'), btn = document.getElementById('play'), sel = document.getElementById('style');
+    const big = document.getElementById('bigplay');
+    let playing = false, dragging = false, t = 0, last = performance.now();
+    const fitScale = () => { const k = wrap.clientWidth / 1280; stage.style.transform = `scale(${k})`; wrap.style.height = 720 * k + 'px'; if (S) S.k = k; return k; };
+    const start = (style) => { L.style = style; const st = boot(L, { scale: fitScale() }); st.ready.then(() => seek(t)); };
+    sel.innerHTML = Object.entries(SV.themes).map(([id, th]) => `<option value="${id}" ${id === L.style ? 'selected' : ''}>${th.name}</option>`).join('');
+    sel.onchange = () => start(sel.value);
+    const syncAudio = () => { if (!audio) return; audio.currentTime = t; if (playing && !dragging) audio.play().catch(() => {}); else audio.pause(); };
+    const setPlaying = (p) => {
+      if (p && t >= L.duration - 0.05) t = 0; // replay from the start
+      playing = p; btn.textContent = p ? '❚❚' : '▶'; if (big) big.hidden = true; syncAudio();
+    };
+    btn.onclick = () => setPlaying(!playing);
+    wrap.addEventListener('click', () => setPlaying(!playing)); // click the picture to play / pause
+    if (big) big.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(true); });
+    const at = (e) => { const r = bar.getBoundingClientRect(); t = clamp((e.clientX - r.left) / r.width) * L.duration; };
+    bar.addEventListener('pointerdown', (e) => { dragging = true; at(e); syncAudio(); bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', (e) => { if (dragging) at(e); });
+    const endDrag = () => { if (dragging) { dragging = false; syncAudio(); } };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+    addEventListener('resize', fitScale);
+    document.addEventListener('keydown', (e) => {
+      if (e.target === sel) return;
+      if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+      else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { e.preventDefault(); t = clamp(t + (e.code === 'ArrowLeft' ? -5 : 5), 0, L.duration); syncAudio(); }
+    });
+    start(L.style);
+    const loop = (now) => {
+      requestAnimationFrame(loop); // first, so one bad frame can never freeze the player
+      const dt = (now - last) / 1000; last = now;
+      if (playing && !dragging) {
+        t = audio && !audio.paused ? audio.currentTime : t + dt;
+        if (t >= L.duration) { t = L.duration; playing = false; btn.textContent = '▶'; audio && audio.pause(); }
+      }
+      seek(t);
+      fill.style.width = knob.style.left = (t / L.duration) * 100 + '%';
+      tm.textContent = `${t.toFixed(1)} / ${L.duration.toFixed(1)}s`;
+    };
+    requestAnimationFrame(loop);
+  };
+})(globalThis);
+
+</script>
+<script>
+const LESSON = {"meta":{"title":"算盘与珠算入门：上珠当五，下珠当一","grade":"二年级","topic":"数与代数 · 珠算","style":"whiteboard","speechRate":-5,"tts":"edge","problem":"算盘怎么表示数？上珠、下珠各代表几？用算盘拨出 23 与 6，再算 23 + 14。","answer":"上珠每颗 5，下珠每颗 1，靠梁才计数；23 = 十位 2 下珠 + 个位 3 下珠；23 + 14 = 37。"},"style":"whiteboard","figure":{"type":"plane2d","labels":false,"zoom":0.9,"points":{"L":[-2.6,1.2],"R":[2.6,1.2],"U1":[-1.2,2],"U2":[-1.2,1.6],"D1":[-1.2,0.8],"D2":[-1.2,0.4],"D3":[-1.2,0],"D4":[-1.2,-0.4],"U3":[1.2,2],"D5":[1.2,0.8],"D6":[1.2,0.4],"D7":[1.2,0]},"edges":[["L","R"]]},"scenes":[{"title":"题目","short":"读题","at":0.3},{"title":"认识算盘","short":"认结构","at":21.214},{"title":"拨珠表示数","short":"拨数","at":37.442},{"title":"珠算加法","short":"进位","at":63.187999999999995}],"ops":[{"kind":"scene","at":0.3,"index":0},{"kind":"write","id":"L0","role":"title","tag":"题目","text":"","at":0.8999999999999999,"dur":0.5},{"kind":"write","id":"Q0","role":"problem","text":"算盘是我国传统的计算工具。上珠每颗代表 $5$，下珠每颗代表 $1$。","at":1.4,"dur":0.6},{"kind":"write","id":"Q1","role":"problem","text":"拨出 $23$ 和 $6$，再用算盘算 $23+14$。","at":1.5499999999999998,"dur":0.6},{"kind":"read","target":"Q0","at":2.4499999999999997,"dur":0.25,"out":11.738},{"kind":"read","target":"Q1","at":12.088,"dur":0.25,"out":20.464},{"kind":"scene","at":21.214,"index":1},{"kind":"write","id":"L1","role":"title","tag":"认识算盘","text":"上珠 5、下珠 1，靠梁才计数","at":21.714,"dur":1.2750000000000001},{"kind":"write","id":"L2","text":"靠梁计数 · 贴框不算","at":23.038999999999998,"dur":0.935},{"kind":"tip","text":"上珠每颗 $=5$，下珠每颗 $=1$","at":25.113599999999998,"dur":0.5,"out":28.113599999999998},{"kind":"write","id":"L3","text":"个位 → 十位 → 百位（从右往左）","at":29.252000000000002,"dur":1.53},{"kind":"fig","op":"seg","a":"L","b":"R","role":"key","at":32.6,"dur":0.7},{"kind":"scene","at":37.442,"index":2},{"kind":"write","id":"L4","role":"title","tag":"拨珠表示数","text":"$23$ 与 $6$ 的拨法","at":37.942,"dur":0.8500000000000001},{"kind":"write","id":"L5","text":"!!$23=20+3$!!","at":38.842,"dur":0.5950000000000001},{"kind":"tip","text":"十位 2 下珠 · 个位 3 下珠","at":42.507999999999996,"dur":0.5,"out":46.507999999999996},{"kind":"write","id":"L6","text":"!!$6=5+1$!!","at":48.071999999999996,"dur":0.5},{"kind":"tip","text":"1 颗上珠 + 1 颗下珠","at":51.10679999999999,"dur":0.5,"out":55.10679999999999},{"kind":"write","id":"L7","text":"$7=5+2$，$8=5+3$，$9=5+4$","at":55.166,"dur":1.445},{"kind":"scene","at":63.187999999999995,"index":3},{"kind":"write","id":"L8","role":"title","tag":"珠算加法","text":"逐位拨珠，满十进一","at":63.687999999999995,"dur":0.765},{"kind":"write","id":"L9","text":"!!$23+14=37$!!","at":64.50299999999999,"dur":0.68},{"kind":"tip","text":"个位 $3+4=7$，不满十","at":67.7464,"dur":0.5,"out":71.7464},{"kind":"write","id":"L10","text":"!!$8+5=13$!!","at":72.68999999999998,"dur":0.51},{"kind":"emph","target":"L10","text":"满十进一","at":76.68599999999998,"dur":0.8},{"kind":"tip","text":"珠算与竖式：同一个「满十进一」","at":81.91999999999997,"dur":0.5,"out":84.91999999999997}],"captions":[{"at":2.4499999999999997,"end":8.0228,"text":"同学们看，这是一把算盘。它是我国传统的计算工具，","words":[]},{"at":8.0228,"end":11.738,"text":"中间这道横的叫梁，竖着的杆叫档。","words":[]},{"at":12.088,"end":15.953846153846154,"text":"上珠每颗代表 5，下珠每颗代表 1。","words":[]},{"at":15.953846153846154,"end":20.464,"text":"今天我们拨出 23 和 6，再算一道加法。","words":[]},{"at":22.014,"end":27.124451612903226,"text":"记住最关键的一句话：只有靠向横梁的珠子才算数，","words":[]},{"at":27.124451612903226,"end":28.902,"text":"贴在框上的不算。","words":[]},{"at":29.252000000000002,"end":34.532000000000004,"text":"拨数前先选一档作个位，往左依次是十位、百位，","words":[]},{"at":34.532000000000004,"end":36.692,"text":"和数位顺序表一样。","words":[]},{"at":38.242,"end":42.76654545454545,"text":"拨 23：十位拨 2 颗下珠，表示 20；","words":[]},{"at":42.76654545454545,"end":47.721999999999994,"text":"个位拨 3 颗下珠，表示 3。合起来是 23。","words":[]},{"at":48.071999999999996,"end":52.81102702702702,"text":"拨 6 呢？一颗上珠是 5，再拨 1 颗下珠是 1，","words":[]},{"at":52.81102702702702,"end":54.815999999999995,"text":"5 加 1 等于 6。","words":[]},{"at":55.166,"end":59.93825,"text":"下珠最多 4 颗，所以要表示 7、8、9，","words":[]},{"at":59.93825,"end":62.437999999999995,"text":"都用一颗上珠再加下珠。","words":[]},{"at":63.98799999999999,"end":69.08068292682925,"text":"算 23 加 14：先拨 23，十位再拨 1 颗，","words":[]},{"at":69.08068292682925,"end":72.33999999999999,"text":"个位再拨 4 颗，结果是 37。","words":[]},{"at":72.68999999999998,"end":75.901914893617,"text":"如果个位已有 8，再拨入 5 呢？","words":[]},{"at":75.901914893617,"end":80.05851063829786,"text":"8 加 5 得 13，个位满十，本档留 3，","words":[]},{"at":80.05851063829786,"end":81.56999999999998,"text":"向左一档进 1。","words":[]},{"at":81.91999999999997,"end":86.7541333333333,"text":"这和竖式里的「满十向十位进 1」是同一件事，","words":[]},{"at":86.7541333333333,"end":91.80799999999998,"text":"只是换成了手指拨珠。算盘用好了，心算也会更快！","words":[]}],"audio":[{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\97a98ae89c.wav","at":2.4499999999999997},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\756888e31b.wav","at":12.088},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\6bb1fdbdc6.wav","at":22.014},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\5f7833b3f4.wav","at":29.252000000000002},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\306d2c405c.wav","at":38.242},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\fc68efab3f.wav","at":48.071999999999996},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\f843e28451.wav","at":55.166},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\e1cc77c252.wav","at":63.98799999999999},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\0dc390d379.wav","at":72.68999999999998},{"file":"E:\\8_github\\math-animations-k12\\edulab-rebuild\\suanpan-zhusuan\\build\\tts\\8839bc2ca3.wav","at":81.91999999999997}],"duration":93.758,"warnings":["读音未固定：「传」(多音) 猜测读 chuan2，可能 chuan2/zhuan4  …它是我国传统的计算…  （同学们看，这是一把算盘。它是我国传统的计）→ 在 say 里写 传[拼音]（字幕会自动去掉标注），或加进 pron.json","读音未固定：「数」(多音) 猜测读 shu4，可能 shu4/shu3/shuo4  …珠子才算数，贴在框…  （记住最关键的一句话：只有靠向横梁的珠子才）→ 在 say 里写 数[拼音]（字幕会自动去掉标注），或加进 pron.json","读音未固定：「数」(多音) 猜测读 shu4，可能 shu4/shu3/shuo4  …拨数前先选一…  （拨数前先选一档作个位，往左依次是十位、百）→ 在 say 里写 数[拼音]（字幕会自动去掉标注），或加进 pron.json","读音未固定：「数」(多音) 猜测读 shu4，可能 shu4/shu3/shuo4  …百位，和数位顺序表…  （拨数前先选一档作个位，往左依次是十位、百）→ 在 say 里写 数[拼音]（字幕会自动去掉标注），或加进 pron.json","读音未固定：「好」(多音) 猜测读 hao3，可能 hao3/hao4  …。算盘用好了，心算…  （这和竖式里的「满十向十位进 1」是同一件）→ 在 say 里写 好[拼音]（字幕会自动去掉标注），或加进 pron.json"],"tts":{"engine":"edge","voice":"edge:zh-CN-XiaoxiaoNeural"}};
+const mode = new URLSearchParams(location.search).get('mode') || 'preview';
+if (mode === 'render') { document.querySelectorAll('.ctrl,h1').forEach(e => e.remove()); SV.boot(LESSON); }
+else SV.preview(LESSON);
+</script>
+</body></html>
