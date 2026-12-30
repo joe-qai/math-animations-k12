@@ -8,6 +8,11 @@ LESSONS = []
 
 LESSONS.append({
     "id": "coushifa",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(4)「探索加法和减法的算理与算法」；学业要求「熟练口算20以内数的加减法」",
+        "textbook": "北师大版小学数学一年级上册·七 加与减（二）；一年级下册·一 加与减（一）",
+        "kind": "核心"
+    },
     "file": "lesson-coushifa.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -105,6 +110,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "renshi-tuxing",
+    "source": {
+        "standard": "2022课标·第一学段·图形的认识与测量(1)「辨认简单的立体图形和平面图形，能对图形分类」",
+        "textbook": "北师大版小学数学一年级上册·六 认识图形；一年级下册·四 有趣的图形",
+        "kind": "核心"
+    },
     "file": "lesson-renshi-tuxing.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -203,6 +213,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "renshi-zhongbiao",
+    "source": {
+        "standard": "2022课标·第一学段·综合与实践「在主题活动中认识货币单位、时间单位和基本方向」",
+        "textbook": "北师大版小学数学一年级上册·八 认识钟表",
+        "kind": "核心"
+    },
     "file": "lesson-renshi-zhongbiao.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -303,6 +318,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenlei-zhengli",
+    "source": {
+        "standard": "2022课标·第一学段·数据分类「会对物体、图形或数据进行分类，初步了解分类与分类标准的关系」",
+        "textbook": "北师大版小学数学一年级上册·四 分类；一年级下册·数学好玩「分扣子」",
+        "kind": "核心"
+    },
     "file": "lesson-fenlei-zhengli.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -402,6 +422,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "lianjia-lianjian",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(3)「能进行整数四则混合运算」",
+        "textbook": "北师大版小学数学三年级上册·一 混合运算",
+        "kind": "核心"
+    },
     "file": "lesson-lianjia-lianjian.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -501,6 +526,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chengfa-yiyi",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(5)「探索乘法和除法的算理与算法，会简单的整数乘除法」",
+        "textbook": "北师大版小学数学二年级上册·三 数一数与乘法；五 2～5的乘法口诀；八 6～9的乘法口诀",
+        "kind": "核心"
+    },
     "file": "lesson-chengfa.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -600,6 +630,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chufa-yiyi",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(5)；学业要求「知道除法是乘法的逆运算」",
+        "textbook": "北师大版小学数学二年级上册·七 分一分与除法、九 除法；二年级下册·一 除法",
+        "kind": "核心"
+    },
     "file": "lesson-chufa.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -700,6 +735,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jiao-renshi",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(2)「结合生活情境认识角，知道角的大小关系；会用量角器量角」",
+        "textbook": "北师大版小学数学二年级下册·六 认识图形；四年级上册·二 线与角",
+        "kind": "核心"
+    },
     "file": "lesson-jiao-renshi.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -798,6 +838,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tiaoxing-tongji",
+    "source": {
+        "standard": "2022课标·第二学段·数据的收集、整理与表达(3)「认识条形统计图，会用条形统计图合理表示和分析数据」",
+        "textbook": "北师大版小学数学二年级下册·八 调查与记录；三年级下册·七 数据的整理和表示",
+        "kind": "核心"
+    },
     "file": "lesson-tiaoxing-tongji.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -897,6 +942,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "celiang-shifenmiao",
+    "source": {
+        "standard": "2022课标·第一学段·图形的认识与测量(2)「认识长度单位米、厘米」；第二学段·综合与实践「主题活动1：年、月、日的秘密」",
+        "textbook": "北师大版小学数学二年级上册·六 测量；二年级下册·四 测量、七 时、分、秒",
+        "kind": "核心"
+    },
     "file": "lesson-celiang-shifenmiao.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -998,6 +1048,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "duowei-cheng-yiwei",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(1)「探索并掌握多位数的乘除法」",
+        "textbook": "北师大版小学数学三年级上册·六 乘法",
+        "kind": "核心"
+    },
     "file": "lesson-duowei-cheng-yiwei.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1097,6 +1152,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chufa-yiwei",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(1)「探索并掌握多位数的乘除法」",
+        "textbook": "北师大版小学数学三年级下册·一 除法",
+        "kind": "核心"
+    },
     "file": "lesson-chufa-yiwei.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1198,6 +1258,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "changfangxing-mianji",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(5)「结合实例认识周长和面积；探索并掌握长方形、正方形的周长和面积的计算公式」",
+        "textbook": "北师大版小学数学三年级上册·五 周长；三年级下册·五 面积",
+        "kind": "核心"
+    },
     "file": "lesson-changfangxing-mianji.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1300,6 +1365,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshu-chubu",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(2)「初步认识小数和分数，感悟分数单位」",
+        "textbook": "北师大版小学数学三年级下册·六 认识分数",
+        "kind": "核心"
+    },
     "file": "lesson-fenshu-chubu.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1400,6 +1470,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiaoshu-chubu",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(2)「初步认识小数和分数」；学业要求「会同分母分数的加减法和一位小数的加减法」",
+        "textbook": "北师大版小学数学三年级上册·八 认识小数；四年级下册·一 小数的意义和加减法",
+        "kind": "核心"
+    },
     "file": "lesson-xiaoshu-chubu.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1499,6 +1574,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingyi-xuanzhuan",
+    "source": {
+        "standard": "2022课标·第二学段·图形的位置与运动(1)「结合实例，感受平移、旋转、轴对称现象」",
+        "textbook": "北师大版小学数学二年级上册·四 图形的变化；三年级下册·二 图形的运动",
+        "kind": "核心"
+    },
     "file": "lesson-pingyi-xuanzhuan.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -1605,6 +1685,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "dashu-jianfa",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(1)「认识万以上的数，了解十进制计数法」；第一学段·数与运算(1)「感悟并理解万以内数的意义」",
+        "textbook": "北师大版小学数学二年级下册·三 生活中的大数；四年级上册·一 认识更大的数",
+        "kind": "核心"
+    },
     "file": "lesson-dashu-jianfa.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -1711,6 +1796,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xian-yujiao",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(1)(2)「认识线段、射线和直线……了解同一平面内两条直线的位置关系；会用量角器量角」",
+        "textbook": "北师大版小学数学四年级上册·二 线与角",
+        "kind": "核心"
+    },
     "file": "lesson-xian-yujiao.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -1813,6 +1903,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yun-suanlv",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(4)「探索并理解运算律……能用字母表示运算律」",
+        "textbook": "北师大版小学数学四年级上册·四 运算律",
+        "kind": "核心"
+    },
     "file": "lesson-yun-suanlv.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -1915,6 +2010,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiaoshu-cheng",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(3)「能进行整数四则混合运算」；第三学段·数与运算(4)「能进行简单的小数、分数四则运算」",
+        "textbook": "北师大版小学数学四年级下册·三 小数乘法",
+        "kind": "核心"
+    },
     "file": "lesson-xiaoshu-cheng.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -2017,6 +2117,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingxing-sibianxing",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(4)「认识三角形和四边形，会根据图形特征对三角形和四边形进行分类」",
+        "textbook": "北师大版小学数学二年级下册·六 认识图形；四年级下册·二 认识三角形和四边形",
+        "kind": "核心"
+    },
     "file": "lesson-pingxing-sibianxing.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -2119,6 +2224,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zimu-biaoshi",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(3)「探索用字母表示事物的关系、性质和规律的方法，感悟用字母表示的一般性」",
+        "textbook": "北师大版小学数学四年级下册·五 认识方程「用字母表示数」",
+        "kind": "核心"
+    },
     "file": "lesson-zimu-biaoshi.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -2221,6 +2331,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fushu-chubu",
+    "source": {
+        "standard": "2022课标·第三学段·综合与实践·主题活动1「如何表达具有相反意义的量」；学业要求「能表达具体情境中负数的实际意义」",
+        "textbook": "北师大版小学数学四年级上册·七 生活中的负数",
+        "kind": "核心"
+    },
     "file": "lesson-fushu-chubu.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -2323,6 +2438,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "kenengxing",
+    "source": {
+        "standard": "2022课标·第三学段·统计与概率「了解随机现象发生的可能性」（第二学段·统计与概率衔接）",
+        "textbook": "北师大版小学数学四年级上册·八 可能性；五年级上册·七 可能性",
+        "kind": "核心"
+    },
     "file": "lesson-kenengxing.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -2425,6 +2545,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiaoshu-chu",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(4)「能进行简单的小数、分数四则运算和混合运算，感悟运算的一致性」",
+        "textbook": "北师大版小学数学五年级上册·一 小数除法",
+        "kind": "核心"
+    },
     "file": "lesson-xiaoshu-chu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -2527,6 +2652,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yinshu-beishu",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(1)「知道2，3，5的倍数的特征，了解公倍数和最小公倍数，了解公因数和最大公因数」",
+        "textbook": "北师大版小学数学五年级上册·三 倍数与因数；五 分数的意义（最大公因数、最小公倍数）",
+        "kind": "核心"
+    },
     "file": "lesson-yinshu-beishu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -2629,6 +2759,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshu-xingzhi",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(2)(3)「结合具体情境探索并理解小数和分数的意义，感悟计数单位……理解整数除法与分数的关系」",
+        "textbook": "北师大版小学数学五年级上册·五 分数的意义",
+        "kind": "核心"
+    },
     "file": "lesson-fenshu-xingzhi.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -2731,6 +2866,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshu-jiajian",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(4)「能进行简单的小数、分数四则运算和混合运算」",
+        "textbook": "北师大版小学数学五年级下册·一 分数加减法",
+        "kind": "核心"
+    },
     "file": "lesson-fenshu-jiajian.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -2833,6 +2973,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshu-chengchu",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(4)「能进行简单的小数、分数四则运算和混合运算」",
+        "textbook": "北师大版小学数学五年级下册·三 分数乘法、五 分数除法",
+        "kind": "核心"
+    },
     "file": "lesson-fenshu-chengchu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -2935,6 +3080,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jianyi-fangcheng",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(1)「根据具体情境理解等式的基本性质」",
+        "textbook": "北师大版小学数学四年级下册·五 认识方程；五年级下册·七 用方程解决问题",
+        "kind": "核心"
+    },
     "file": "lesson-jianyi-fangcheng.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -3037,6 +3187,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingxing-mianji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「探索几何图形面积和体积的计算方法，会计算常见平面图形的周长和面积」",
+        "textbook": "北师大版小学数学五年级上册·四 多边形的面积「平行四边形的面积」",
+        "kind": "核心"
+    },
     "file": "lesson-pingxing-mianji.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -3139,6 +3294,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "changfangti-tiji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见立体图形的体积和表面积」",
+        "textbook": "北师大版小学数学五年级下册·四 长方体（二）「长方体的体积」",
+        "kind": "核心"
+    },
     "file": "lesson-changfangti-tiji.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -3241,6 +3401,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tixing-mianji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「探索几何图形面积和体积的计算方法，会计算常见平面图形的周长和面积」",
+        "textbook": "北师大版小学数学五年级上册·四 多边形的面积「梯形的面积」",
+        "kind": "核心"
+    },
     "file": "lesson-tixing-mianji.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -3351,6 +3516,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiaoxing-mianji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「探索几何图形面积和体积的计算方法，会计算常见平面图形的周长和面积」",
+        "textbook": "北师大版小学数学五年级上册·四 多边形的面积「三角形的面积」",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiaoxing.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -3450,6 +3620,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-zhouchang",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见平面图形的周长和面积」",
+        "textbook": "北师大版小学数学六年级上册·一 圆「圆的周长」「圆周率的历史」",
+        "kind": "核心"
+    },
     "file": "lesson-yuan-zhouchang.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -3552,6 +3727,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-mianji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见平面图形的周长和面积」",
+        "textbook": "北师大版小学数学六年级上册·一 圆「圆的面积（一）（二）」",
+        "kind": "核心"
+    },
     "file": "lesson-yuan-mianji.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -3654,6 +3834,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "baifenshu",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算/数量关系「理解百分数的意义」（第三学段学段目标「理解百分数的意义」）",
+        "textbook": "北师大版小学数学六年级上册·四 百分数",
+        "kind": "核心"
+    },
     "file": "lesson-baifenshu.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -3756,6 +3941,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "bi",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(4)「在实际情境中理解比和比例以及按比例分配的含义，能解决简单的问题」",
+        "textbook": "北师大版小学数学六年级上册·六 比的认识",
+        "kind": "核心"
+    },
     "file": "lesson-bi.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -3858,6 +4048,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhengfan-bili",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(5)「通过具体情境，认识成正比的量……能探索规律或变化趋势」",
+        "textbook": "北师大版小学数学六年级下册·四 正比例与反比例",
+        "kind": "核心"
+    },
     "file": "lesson-zhengfan-bili.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -3960,6 +4155,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shanxing-tongjitu",
+    "source": {
+        "standard": "2022课标·第三学段·数据的收集、整理与表达「会用条形统计图、折线统计图表达数据」；教学提示「会用扇形统计图整理调查结果」",
+        "textbook": "北师大版小学数学六年级上册·五 数据处理「扇形统计图」「统计图的选择」",
+        "kind": "核心"
+    },
     "file": "lesson-shanxing-tongjitu.html",
     "stage": "xiaoxue",
     "grade": "六年级",
@@ -4062,6 +4262,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingjun-shu",
+    "source": {
+        "standard": "2022课标·第二学段·数据的收集、整理与表达(5)「探索平均数的意义，能解决有关的简单实际问题」",
+        "textbook": "北师大版小学数学四年级下册·六 数据的表示和分析（平均数）",
+        "kind": "核心"
+    },
     "file": "lesson-pingjun-shu.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -4161,6 +4366,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshu-hunhe",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(4)「能进行简单的小数、分数四则运算和混合运算，并说明运算过程」",
+        "textbook": "北师大版小学数学六年级上册·二 分数混合运算；六年级下册·总复习「数的运算」",
+        "kind": "衔接复习"
+    },
     "file": "lesson-fenshu-hunhe.html",
     "stage": "xiaoxue",
     "grade": "小升初",
@@ -4263,6 +4473,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "bili-yingyong",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(4)(5)「理解比和比例……能解决简单的问题」「认识成正比的量」",
+        "textbook": "北师大版小学数学六年级上册·六 比的认识；六年级下册·二 比例、四 正比例与反比例",
+        "kind": "衔接复习"
+    },
     "file": "lesson-bili-yingyong.html",
     "stage": "xiaoxue",
     "grade": "小升初",
@@ -4365,6 +4580,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "baifenshu-yingyong",
+    "source": {
+        "standard": "2022课标·第三学段·学段目标「理解百分数的意义」；数量关系(6)「能运用常见的数量关系解决实际问题」",
+        "textbook": "北师大版小学数学六年级上册·七 百分数的应用",
+        "kind": "衔接复习"
+    },
     "file": "lesson-baifenshu-yingyong.html",
     "stage": "xiaoxue",
     "grade": "小升初",
@@ -4469,6 +4689,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fangcheng-yingyong",
+    "source": {
+        "standard": "2022课标·第三学段·数量关系(1)(3)(6)「理解等式的基本性质……用字母表示……解决实际问题」",
+        "textbook": "北师大版小学数学五年级下册·七 用方程解决问题；六年级下册·总复习「式与方程」",
+        "kind": "衔接复习"
+    },
     "file": "lesson-fangcheng-yingyong.html",
     "stage": "xiaoxue",
     "grade": "小升初",
@@ -4571,6 +4796,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-zonghe",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见平面图形的周长和面积……形成几何直观」",
+        "textbook": "北师大版小学数学六年级上册·一 圆；六年级下册·总复习「图形与测量」",
+        "kind": "衔接复习"
+    },
     "file": "lesson-yuan-zonghe.html",
     "stage": "xiaoxue",
     "grade": "小升初",
@@ -4673,6 +4903,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "youli-shu",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(1)有理数①②「理解负数的意义……能用数轴上的点表示有理数，能比较有理数的大小」",
+        "textbook": "北师大版初中数学七年级上册·第二章 有理数及其运算（2.1 有理数、2.2 数轴、2.3 绝对值）",
+        "kind": "核心"
+    },
     "file": "lesson-youli-shu.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -4775,6 +5010,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "youli-yunsuan",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(1)有理数③④⑤「掌握有理数的加、减、乘、除、乘方及简单的混合运算；理解运算律」",
+        "textbook": "北师大版初中数学七年级上册·第二章 有理数及其运算（2.4～2.12）",
+        "kind": "核心"
+    },
     "file": "lesson-youli-yunsuan.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -4878,6 +5118,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "daishu-shi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式①②③⑤「了解代数式……会把具体数代入代数式进行计算；掌握合并同类项和去括号的法则」",
+        "textbook": "北师大版初中数学七年级上册·第三章 整式及其加减（3.1～3.4）",
+        "kind": "核心"
+    },
     "file": "lesson-daishu-shi.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -4981,6 +5226,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yiyuan-yici-fangcheng",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)方程与方程组①②「掌握等式的基本性质；能解一元一次方程」",
+        "textbook": "北师大版初中数学七年级上册·第五章 一元一次方程（5.1～5.3）",
+        "kind": "核心"
+    },
     "file": "lesson-fangcheng.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5080,6 +5330,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jiben-tuxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(1)点、线、面、角①②③⑥「了解从物体抽象出来的几何体、平面、直线和点等概念；掌握基本事实：两点确定一条直线；理解角的概念」",
+        "textbook": "北师大版初中数学七年级上册·第一章 丰富的图形世界；第四章 基本平面图形（4.1～4.4）",
+        "kind": "核心"
+    },
     "file": "lesson-jiben-tuxing.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5183,6 +5438,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shuju-shouji",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·抽样与数据分析(1)(2)「体会抽样的必要性，通过实例认识简单随机抽样……经历收集、整理、描述、分析数据的活动」",
+        "textbook": "北师大版初中数学七年级上册·第六章 数据的收集与整理（6.1 数据的收集、6.2 普查和抽样调查）",
+        "kind": "核心"
+    },
     "file": "lesson-shuju-shouji.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5286,6 +5546,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "mi-yunsuan",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式④「了解整数指数幂的意义和基本性质」",
+        "textbook": "北师大版初中数学七年级下册·第一章 整式的乘除（1 同底数幂的乘法、2 幂的乘方与积的乘方、3 同底数幂的除法）",
+        "kind": "核心"
+    },
     "file": "lesson-mi-yunsuan.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5390,6 +5655,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhengshi-chengfa",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑤「能进行简单的整式乘法运算（多项式乘法仅限于一次式之间和一次式与二次式的乘法）」",
+        "textbook": "北师大版初中数学七年级下册·第一章 整式的乘除（4 整式的乘法、7 整式的除法）",
+        "kind": "核心"
+    },
     "file": "lesson-zhengshi-chengfa.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5495,6 +5765,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingfang-cha",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑥「理解乘法公式 (a+b)(a-b)=a²-b²，(a±b)²=a²±2ab+b²，了解公式的几何背景」",
+        "textbook": "北师大版初中数学七年级下册·第一章 整式的乘除（5 平方差公式）",
+        "kind": "核心"
+    },
     "file": "lesson-pingfang-cha.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5591,6 +5866,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiangjiao-pingxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(2)相交线与平行线①②⑥⑦⑧⑨⑩⑪⑫「理解对顶角、余角、补角……理解平行线的概念……探索并证明平行线的判定与性质定理」",
+        "textbook": "北师大版初中数学七年级下册·第二章 相交线与平行线（1～3）",
+        "kind": "核心"
+    },
     "file": "lesson-xiangjiao-pingxing.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5696,6 +5976,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiaoxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形①②③「理解三角形及其内角、外角……探索并证明三角形的内角和定理；证明三角形的任意两边之和大于第三边」",
+        "textbook": "北师大版初中数学七年级下册·第四章 三角形（1 认识三角形）；七年级上册·第七章 平行线的证明（5 三角形的内角和定理）",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiaoxing-neijiao.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5802,6 +6087,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingjunshu",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·抽样与数据分析(4)「理解平均数、中位数、众数的意义，能计算中位数、众数、加权平均数」",
+        "textbook": "北师大版初中数学八年级上册·第六章 数据的分析（1 平均数、2 中位数与众数）",
+        "kind": "核心"
+    },
     "file": "lesson-pingjunshu.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -5907,6 +6197,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "wanquan-pingfang",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑥「理解乘法公式 (a±b)²=a²±2ab+b²，了解公式的几何背景」",
+        "textbook": "北师大版初中数学七年级下册·第一章 整式的乘除（6 完全平方公式）",
+        "kind": "核心"
+    },
     "file": "lesson-wanquan.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6006,6 +6301,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shishu",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(2)实数①②④⑤「了解无理数和实数……了解平方根、算术平方根、立方根的概念……了解乘方与开方互为逆运算」",
+        "textbook": "北师大版初中数学八年级上册·第二章 实数（1～6）",
+        "kind": "核心"
+    },
     "file": "lesson-shishu.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6119,6 +6419,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yinshi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑦「能用提公因式法、公式法（直接利用公式不超过二次）进行因式分解」",
+        "textbook": "北师大版初中数学八年级下册·第四章 因式分解（1 因式分解、2 提公因式法、3 公式法）",
+        "kind": "核心"
+    },
     "file": "lesson-yinshi.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6233,6 +6538,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑧「了解分式和最简分式的概念，能利用分式的基本性质进行约分和通分；能对简单的分式进行加、减、乘、除运算」",
+        "textbook": "北师大版初中数学八年级下册·第五章 分式与分式方程（1 认识分式、2 分式的乘除法、3 分式的加减法）",
+        "kind": "核心"
+    },
     "file": "lesson-fenshi.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6348,6 +6658,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fenshi-fangcheng",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)方程与方程组②「能解一元一次方程和可化为一元一次方程的分式方程」；⑧「能根据具体问题的实际意义，检验方程解的合理性」",
+        "textbook": "北师大版初中数学八年级下册·第五章 分式与分式方程（4 分式方程）",
+        "kind": "核心"
+    },
     "file": "lesson-fenshi-fangcheng.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6461,6 +6776,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "dengcha-shulie",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「数列」（等差数列的概念、通项公式与前 n 项和）",
+        "textbook": "人教A版（2019）选择性必修第二册·第四章 4.2 等差数列",
+        "kind": "核心"
+    },
     "file": "lesson-dengcha.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -6560,6 +6880,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "gougu-dingli",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形⑬「探索勾股定理及其逆定理，并能运用它们解决一些简单的实际问题」",
+        "textbook": "北师大版初中数学八年级上册·第一章 勾股定理（1 探索勾股定理、3 勾股定理的应用）",
+        "kind": "核心"
+    },
     "file": "lesson-gougu.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6665,6 +6990,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "quandeng",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形④⑤⑦⑧「理解全等三角形的概念……掌握基本事实：SSS、SAS、ASA；证明定理：AAS」",
+        "textbook": "北师大版初中数学七年级下册·第四章 三角形（2 图形的全等、3 探索三角形全等的条件）",
+        "kind": "核心"
+    },
     "file": "lesson-quandeng.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6787,6 +7117,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "gougu-nidingli",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形⑬「探索勾股定理及其逆定理，并能运用它们解决一些简单的实际问题」",
+        "textbook": "北师大版初中数学八年级上册·第一章 勾股定理（2 一定是直角三角形吗）",
+        "kind": "核心"
+    },
     "file": "lesson-gougu-nidingli.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -6901,6 +7236,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "duicheng-dengyao",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形⑨⑩⑪「探索并证明线段垂直平分线与角平分线的性质定理；等腰三角形的性质与判定定理」；(2)图形的变化·轴对称①③",
+        "textbook": "北师大版初中数学八年级下册·第一章 三角形的证明（1 等腰三角形、3 线段的垂直平分线、4 角平分线）；七年级下册·第五章 生活中的轴对称",
+        "kind": "核心"
+    },
     "file": "lesson-duicheng-dengyao.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7033,6 +7373,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-yici",
+    "source": {
+        "standard": "2022课标·第四学段·函数(1)函数的概念、(2)一次函数①②③④「了解函数的概念和表示法……能画一次函数的图象……能用一次函数解决简单实际问题」",
+        "textbook": "北师大版初中数学八年级上册·第四章 一次函数（1～4）",
+        "kind": "核心"
+    },
     "file": "lesson-hanshu-yici.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7157,6 +7502,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pinlv-gailv",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·随机事件的概率「通过列表、画树状图等方法列出简单随机事件所有可能的结果，了解随机事件的概率」；抽样与数据分析(11)「通过表格、折线图、趋势图感受随机现象的变化趋势」",
+        "textbook": "北师大版初中数学七年级下册·第六章 频率初步（1 感受可能性、2 频率的稳定性、3 等可能事件的概率）；九年级上册·第三章（2 用频率估计概率）",
+        "kind": "核心"
+    },
     "file": "lesson-pinlv-gailv.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7276,6 +7626,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "erci-genshi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(2)实数⑧「了解二次根式、最简二次根式的概念，了解二次根式加、减、乘、除运算法则」",
+        "textbook": "北师大版初中数学八年级上册·第二章 实数（7 二次根式）",
+        "kind": "核心"
+    },
     "file": "lesson-erci-genshi.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7400,6 +7755,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "eryuan-yici",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)方程与方程组③「掌握消元法，能解二元一次方程组」",
+        "textbook": "北师大版初中数学八年级上册·第五章 二元一次方程组（1～5）",
+        "kind": "核心"
+    },
     "file": "lesson-eryuan-yici.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7524,6 +7884,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yiyuan-budengshi",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(2)不等式与不等式组①②③「探索不等式的基本性质；能解数字系数的一元一次不等式……用数轴确定不等式组的解集」",
+        "textbook": "北师大版初中数学八年级下册·第二章 一元一次不等式和一元一次不等式组（1～6）",
+        "kind": "核心"
+    },
     "file": "lesson-yiyuan-budengshi.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7648,6 +8013,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fanbili-hanshu",
+    "source": {
+        "standard": "2022课标·第四学段·函数(4)反比例函数①②③「体会反比例函数的意义……能画反比例函数的图象……能用反比例函数解决简单实际问题」",
+        "textbook": "北师大版初中数学九年级上册·第六章 反比例函数（1～3）",
+        "kind": "核心"
+    },
     "file": "lesson-fanbili-hanshu.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7772,6 +8142,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pingxing-xingzhi",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(4)四边形②③「探索并证明平行四边形的性质定理与判定定理」",
+        "textbook": "北师大版初中数学八年级下册·第六章 平行四边形（1 平行四边形的性质、2 平行四边形的判定）",
+        "kind": "核心"
+    },
     "file": "lesson-pingxing-xingzhi.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -7895,6 +8270,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "teshu-pingxing-sibianxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(4)四边形②⑤「理解平行四边形、矩形、菱形、正方形的概念……探索并证明矩形、菱形的性质定理与判定定理」",
+        "textbook": "北师大版初中数学九年级上册·第一章 特殊平行四边形（1 菱形、2 矩形、3 正方形）",
+        "kind": "核心"
+    },
     "file": "lesson-teshu-pingxing-sibianxing.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -8019,6 +8399,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiangsi-sanjiaoxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的变化(4)图形的相似②③④⑤「了解相似三角形……掌握相似三角形的判定定理与性质定理」",
+        "textbook": "北师大版初中数学九年级上册·第四章 图形的相似（3～7）",
+        "kind": "核心"
+    },
     "file": "lesson-xiangsi-sanjiaoxing.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -8143,6 +8528,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shitu-touying",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的变化(5)图形的投影①②③「了解中心投影和平行投影的概念；会画直棱柱、圆柱、圆锥、球的主视图、左视图、俯视图」",
+        "textbook": "北师大版初中数学九年级上册·第五章 投影与视图（1 投影、2 视图）",
+        "kind": "核心"
+    },
     "file": "lesson-shitu-touying.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -8267,6 +8657,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yiyuan-erci-fangcheng",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)方程与方程组⑤⑥⑦「理解配方法，能用配方法、公式法、因式分解法解数字系数的一元二次方程；会用根的判别式……了解根与系数的关系」",
+        "textbook": "北师大版初中数学九年级上册·第二章 一元二次方程（1～5）",
+        "kind": "核心"
+    },
     "file": "lesson-yiyuan-erci-fangcheng.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -8392,6 +8787,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "erci-fangcheng-yingyong",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)方程与方程组⑧「能根据具体问题的实际意义，检验方程解的合理性」",
+        "textbook": "北师大版初中数学九年级上册·第二章 一元二次方程（6 应用一元二次方程）",
+        "kind": "核心"
+    },
     "file": "lesson-erci-fangcheng-yingyong.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -8507,6 +8907,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "erci-hanshu",
+    "source": {
+        "standard": "2022课标·第四学段·函数(3)二次函数①②③④「体会二次函数的意义……能画二次函数的图象……知道二次函数和一元二次方程之间的关系」",
+        "textbook": "北师大版初中数学九年级下册·第二章 二次函数（1～5）",
+        "kind": "核心"
+    },
     "file": "lesson-erci-hanshu.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -8632,6 +9037,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-jiben-xingzhi",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(5)圆①②③「理解圆、弧、弦、圆心角、圆周角的概念；探索并证明垂径定理；了解并证明圆周角定理及其推论」",
+        "textbook": "北师大版初中数学九年级下册·第三章 圆（1 圆、2 圆的对称性、3 垂径定理、4 圆周角和圆心角的关系）",
+        "kind": "核心"
+    },
     "file": "lesson-yuan-jiben-xingzhi.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -8757,6 +9167,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhixian-yuan-weizhi",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(5)圆⑤「了解直线与圆的位置关系，掌握切线的概念」",
+        "textbook": "北师大版初中数学九年级下册·第三章 圆（6 直线与圆的位置关系、7 切线长定理）",
+        "kind": "核心"
+    },
     "file": "lesson-zhixian-yuan-weizhi.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -8881,6 +9296,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-zhong-jisuan",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(5)圆③⑨「圆周角定理及其推论……会计算圆的弧长、扇形的面积」",
+        "textbook": "北师大版初中数学九年级下册·第三章 圆（9 弧长及扇形的面积）",
+        "kind": "核心"
+    },
     "file": "lesson-yuan-zhong-jisuan.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9005,6 +9425,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "lieju-fa-gailv",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·随机事件的概率(1)「能通过列表、画树状图等方法列出简单随机事件所有可能的结果，以及指定随机事件发生的所有可能结果」",
+        "textbook": "北师大版初中数学九年级上册·第三章 概率的进一步认识（1 用树状图或表格求概率）",
+        "kind": "核心"
+    },
     "file": "lesson-lieju-fa-gailv.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9129,6 +9554,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "ruijiao-sanjiao-hanshu",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的变化(4)图形的相似⑧⑨「利用相似的直角三角形，探索并认识锐角三角函数（sin A，cos A，tan A），知道30°、45°、60°角的三角函数值」",
+        "textbook": "北师大版初中数学九年级下册·第一章 直角三角形的边角关系（1 锐角三角函数、2 特殊角三角函数值）",
+        "kind": "核心"
+    },
     "file": "lesson-ruijiao-sanjiao-hanshu.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9253,6 +9683,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jie-zhijiao-sanjiaoxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的变化(4)图形的相似⑩「能用锐角三角函数解直角三角形，能用相关知识解决一些简单的实际问题」",
+        "textbook": "北师大版初中数学九年级下册·第一章 直角三角形的边角关系（4 解直角三角形、5 三角函数的应用）",
+        "kind": "核心"
+    },
     "file": "lesson-jie-zhijiao-sanjiaoxing.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9377,6 +9812,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fangcheng-budengshi-yingyong",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式(1)⑧、(2)③「能根据具体问题中的数量关系，列出一元一次不等式，解决简单的问题」",
+        "textbook": "北师大版初中数学七年级上册·第五章 一元一次方程；八年级下册·第二章 一元一次不等式和一元一次不等式组；九年级上册·第二章 一元二次方程",
+        "kind": "综合复习"
+    },
     "file": "lesson-fangcheng-budengshi-yingyong.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9501,6 +9941,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-fangcheng-tuxiang",
+    "source": {
+        "standard": "2022课标·第四学段·函数(3)二次函数④「知道二次函数和一元二次方程之间的关系，会利用二次函数的图象求一元二次方程的近似解」；(2)③「体会一次函数与二元一次方程的关系」",
+        "textbook": "北师大版初中数学八年级上册·第四章 一次函数；九年级下册·第二章 二次函数（5 二次函数与一元二次方程）",
+        "kind": "综合复习"
+    },
     "file": "lesson-hanshu-fangcheng-tuxiang.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9625,6 +10070,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chigui-zuotu",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(1)⑦、(2)③⑭、(3)⑯、(5)⑥「能用尺规作图：作一个角等于已知角；作角平分线；作线段垂直平分线；已知三边作三角形；过不在同一直线上的三点作圆……」",
+        "textbook": "北师大版初中数学七年级下册·第二章 2.4 用尺规作角、第四章 4.4 用尺规作三角形；九年级下册·第三章 圆（5 确定圆的条件）",
+        "kind": "核心"
+    },
     "file": "lesson-chigui-zuotu.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9749,6 +10199,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tongjitu-xuanze",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·抽样与数据分析(3)(10)「会制作扇形统计图，能用统计图直观、有效地描述数据；能解释数据分析的结果」",
+        "textbook": "北师大版初中数学七年级上册·第六章 6.3 数据的表示、6.4 统计图的选择；九年级上册·第三章 概率的进一步认识",
+        "kind": "综合复习"
+    },
     "file": "lesson-tongjitu-xuanze.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -9873,6 +10328,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-shu-yu-shi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式（有理数、实数、代数式全部条款）与学业要求",
+        "textbook": "北师大版初中数学七年级上册·第二章～第三章；七年级下册·第一章；八年级上册·第二章；八年级下册·第四章～第五章",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-shu-yu-shi.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -9997,6 +10457,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-fangcheng-budengshi",
+    "source": {
+        "standard": "2022课标·第四学段·方程与不等式（方程与方程组、不等式与不等式组全部条款）与学业要求",
+        "textbook": "北师大版初中数学七年级上册·第五章；八年级上册·第五章；八年级下册·第二章、第五章；九年级上册·第二章",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-fangcheng-budengshi.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10121,6 +10586,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-hanshu-yingyong",
+    "source": {
+        "standard": "2022课标·第四学段·函数（函数的概念、一次函数、二次函数、反比例函数全部条款）与学业要求",
+        "textbook": "北师大版初中数学八年级上册·第四章；九年级上册·第六章；九年级下册·第二章",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-hanshu-yingyong.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10245,6 +10715,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-sanjiaoxing-sibianxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形、(4)四边形与学业要求",
+        "textbook": "北师大版初中数学七年级下册·第四章；八年级下册·第一章、第六章；九年级上册·第一章、第四章",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-sanjiaoxing-sibianxing.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10369,6 +10844,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-yuan-sanjiao-hanshu",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(5)圆、图形的变化(4)锐角三角函数与学业要求",
+        "textbook": "北师大版初中数学九年级下册·第一章 直角三角形的边角关系、第三章 圆",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-yuan-sanjiao-hanshu.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10493,6 +10973,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-tongji-gailv",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率（抽样与数据分析、随机事件的概率全部条款）与学业要求",
+        "textbook": "北师大版初中数学七年级上册·第六章；七年级下册·第六章；八年级上册·第六章；九年级上册·第三章",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-tongji-gailv.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10617,6 +11102,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhongkao-yazhou-jieti",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何、函数、方程与不等式的综合学业要求（模型观念、推理能力、几何直观）",
+        "textbook": "北师大版初中数学九年级上册·第二章、第四章；九年级下册·第二章、第三章总复习",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhongkao-yazhou-jieti.html",
     "stage": "chuzhong",
     "grade": "中考专题",
@@ -10741,6 +11231,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "h0-yinshi-fenjie",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式⑦因式分解；衔接《普通高中数学课程标准（2017年版2020年修订）》必修·主题一预备知识",
+        "textbook": "北师大版初中数学八年级下册·第四章 因式分解；人教A版（2019）必修第一册·第二章 一元二次函数、方程和不等式",
+        "kind": "衔接"
+    },
     "file": "lesson-h0-yinshi-fenjie.html",
     "stage": "gaozhong",
     "grade": "初升高衔接",
@@ -10865,6 +11360,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "h0-erci-hanshu-gen",
+    "source": {
+        "standard": "2022课标·第四学段·函数(3)二次函数①②③④；衔接高中课标必修·主题一「从函数观点看一元二次方程和一元二次不等式」",
+        "textbook": "北师大版初中数学九年级下册·第二章 二次函数；人教A版（2019）必修第一册·第二章 2.3 二次函数与一元二次方程、不等式",
+        "kind": "衔接"
+    },
     "file": "lesson-h0-erci-hanshu-gen.html",
     "stage": "gaozhong",
     "grade": "初升高衔接",
@@ -10989,6 +11489,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tuiwei-jianfa",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(4)；学业要求「熟练口算20以内数的加减法」",
+        "textbook": "北师大版小学数学一年级下册·一 加与减（一）",
+        "kind": "核心"
+    },
     "file": "lesson-tuiwei-jianfa.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -11104,6 +11609,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "bai-yinei-jiajian",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(4)；学业要求「能口算简单的百以内数的加减法；能计算两位数和三位数的加减法」",
+        "textbook": "北师大版小学数学一年级下册·五 加与减（二）、六 加与减（三）",
+        "kind": "核心"
+    },
     "file": "lesson-bai-yinei-jiajian.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -11221,6 +11731,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "liangwei-cheng-liangwei",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(1)「探索并掌握多位数的乘除法」；学业要求「能计算两位数乘除三位数」",
+        "textbook": "北师大版小学数学三年级下册·三 乘法「队列表演（一）（二）」「电影院」",
+        "kind": "核心"
+    },
     "file": "lesson-liangwei-cheng-liangwei.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -11338,6 +11853,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chufa-liangwei",
+    "source": {
+        "standard": "2022课标·第二学段·数与运算(1)「探索并掌握多位数的乘除法」；学业要求「能计算两位数乘除三位数」",
+        "textbook": "北师大版小学数学四年级上册·六 除法",
+        "kind": "核心"
+    },
     "file": "lesson-chufa-liangwei.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -11455,6 +11975,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jieti-celue",
+    "source": {
+        "standard": "2022课标·第二学段·数量关系(3)「认识常见数量关系……能利用这些关系解决简单的实际问题」；第三学段·数量关系(6)「能运用常见的数量关系解决实际问题」",
+        "textbook": "北师大版小学数学四年级上册·六 除法；五年级上册·数学好玩「尝试与猜测」",
+        "kind": "核心"
+    },
     "file": "lesson-jieti-celue.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -11565,6 +12090,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiaoxing-neijiaohe",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(4)(5)「会根据图形特征对三角形分类……探索并掌握……面积」；学业要求「能说出……三角形内角和」",
+        "textbook": "北师大版小学数学四年级下册·二 认识三角形和四边形「三角形内角和」「三角形边的关系」",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiaoxing-neijiaohe.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -11674,6 +12204,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "changfangti-zhankaitu",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见立体图形的体积和表面积；形成量感、空间观念」",
+        "textbook": "北师大版小学数学五年级下册·二 长方体（一）「展开与折叠」",
+        "kind": "核心"
+    },
     "file": "lesson-changfangti-zhankaitu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -11784,6 +12319,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "biaomianji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见立体图形的体积和表面积」",
+        "textbook": "北师大版小学数学五年级下册·二 长方体（一）「长方体的表面积」",
+        "kind": "核心"
+    },
     "file": "lesson-biaomianji.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -11896,6 +12436,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhexian-tongjitu",
+    "source": {
+        "standard": "2022课标·第三学段·数据的收集、整理与表达「会用条形统计图、折线统计图表达数据，并作出简单的判断」",
+        "textbook": "北师大版小学数学五年级下册·八 数据的表示和分析「复式折线统计图」",
+        "kind": "核心"
+    },
     "file": "lesson-zhexian-tongjitu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -12008,6 +12553,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "gujisuan",
+    "source": {
+        "standard": "2022课标·第二学段·数量关系(1)「选择合适的单位进行简单估算，体会估算在生活中的作用」",
+        "textbook": "北师大版小学数学四年级上册·三 乘法（估算）",
+        "kind": "核心"
+    },
     "file": "lesson-gujisuan.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -12120,6 +12670,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tansuo-guilv",
+    "source": {
+        "standard": "2022课标·第二学段·数量关系(5)「经历探索简单规律的过程」；第三学段·数量关系(3)「探索用字母表示事物的关系、性质和规律的方法」",
+        "textbook": "北师大版小学数学四年级上册·三 乘法「有趣的算式」；四年级下册·五 认识方程",
+        "kind": "核心"
+    },
     "file": "lesson-tansuo-guilv.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -12233,6 +12788,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "weizhi-shunxu",
+    "source": {
+        "standard": "2022课标·第一学段·综合与实践「在主题活动中认识……基本方向」",
+        "textbook": "北师大版小学数学一年级上册·五 位置与顺序",
+        "kind": "核心"
+    },
     "file": "lesson-weizhi-shunxu.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -12345,6 +12905,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "renminbi-renshi",
+    "source": {
+        "standard": "2022课标·第一学段·综合与实践「在主题活动中认识货币单位、时间单位和基本方向」",
+        "textbook": "北师大版小学数学二年级上册·二 购物",
+        "kind": "核心"
+    },
     "file": "lesson-renminbi-renshi.html",
     "stage": "xiaoxue",
     "grade": "一年级",
@@ -12457,6 +13022,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "dapei-tuili",
+    "source": {
+        "standard": "2022课标·第一学段·数量关系(2)「探索用数或符号表达简单情境中的变化规律」；第二学段·数量关系(5)「经历探索简单规律的过程」",
+        "textbook": "北师大版小学数学三年级上册·数学好玩「搭配中的学问」；三年级下册·数学好玩「有趣的推理」",
+        "kind": "核心"
+    },
     "file": "lesson-dapei-tuili.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -12569,6 +13139,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shuju-diaocha",
+    "source": {
+        "standard": "2022课标·第二学段·数据的收集、整理与表达(1)「经历简单的数据收集和整理、描述和分析的过程」",
+        "textbook": "北师大版小学数学三年级下册·七 数据的整理和表示",
+        "kind": "核心"
+    },
     "file": "lesson-shuju-diaocha.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -12679,6 +13254,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "queding-weizhi",
+    "source": {
+        "standard": "2022课标·第三学段·图形的位置与运动「能用有序数对确定点的位置」",
+        "textbook": "北师大版小学数学四年级上册·五 方向与位置「确定位置」；五年级下册·六 确定位置",
+        "kind": "核心"
+    },
     "file": "lesson-queding-weizhi.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -12791,6 +13371,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhijiao-sanjiaoxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(3)三角形⑫⑭「直角三角形的两个锐角互余，直角三角形斜边上的中线等于斜边的一半……判定直角三角形全等的『斜边、直角边』定理」",
+        "textbook": "北师大版初中数学八年级下册·第一章 三角形的证明（2 直角三角形）",
+        "kind": "核心"
+    },
     "file": "lesson-zhijiao-sanjiaoxing.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -12911,6 +13496,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fangcha",
+    "source": {
+        "standard": "2022课标·第四学段·统计与概率·抽样与数据分析(5)「体会刻画数据离散程度的意义，会计算一组简单数据的离差平方和、方差」",
+        "textbook": "北师大版初中数学八年级上册·第六章 数据的分析（4 数据的离散程度）",
+        "kind": "核心"
+    },
     "file": "lesson-fangcha.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -13030,6 +13620,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "kexue-jishufa",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式④「了解整数指数幂的意义和基本性质；会用科学记数法表示数」",
+        "textbook": "北师大版初中数学七年级上册·第二章 2.10 科学记数法",
+        "kind": "核心"
+    },
     "file": "lesson-kexue-jishufa.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -13150,6 +13745,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "daishushi-qiuzhi",
+    "source": {
+        "standard": "2022课标·第四学段·数与式(3)代数式③「会把具体数代入代数式进行计算」",
+        "textbook": "北师大版初中数学七年级上册·第三章 3.2 代数式",
+        "kind": "核心"
+    },
     "file": "lesson-daishushi-qiuzhi.html",
     "stage": "chuzhong",
     "grade": "七年级",
@@ -13271,6 +13871,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "weisi",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的变化(4)图形的相似⑥「了解图形的位似，知道利用位似可以将一个图形放大或缩小」",
+        "textbook": "北师大版初中数学九年级上册·第四章 图形的相似（8 图形的位似）",
+        "kind": "核心"
+    },
     "file": "lesson-weisi.html",
     "stage": "chuzhong",
     "grade": "九年级",
@@ -13391,6 +13996,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tixing-tuxing",
+    "source": {
+        "standard": "2022课标·第四学段·图形与几何·图形的性质(4)四边形①②⑥「理解……梯形的概念……探索并证明三角形的中位线定理」",
+        "textbook": "北师大版初中数学八年级下册·第六章 平行四边形（3 三角形的中位线）；四年级下册·二 认识三角形和四边形（梯形）",
+        "kind": "核心"
+    },
     "file": "lesson-tixing-tuxing.html",
     "stage": "chuzhong",
     "grade": "八年级",
@@ -13510,6 +14120,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jihe-yunsuan",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题一 预备知识「集合」（集合的概念、集合间的基本关系、集合的基本运算）",
+        "textbook": "人教A版（2019）必修第一册·第一章 集合与常用逻辑用语（1.1～1.3）",
+        "kind": "核心"
+    },
     "file": "lesson-jihe-yunsuan.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -13631,6 +14246,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chongyao-tiaojian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题一 预备知识「常用逻辑用语」（充分条件、必要条件）",
+        "textbook": "人教A版（2019）必修第一册·第一章 1.4 充分条件与必要条件",
+        "kind": "核心"
+    },
     "file": "lesson-chongyao-tiaojian.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -13751,6 +14371,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "liangci-mingti",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题一 预备知识「常用逻辑用语」（全称量词与存在量词）",
+        "textbook": "人教A版（2019）必修第一册·第一章 1.5 全称量词与存在量词",
+        "kind": "核心"
+    },
     "file": "lesson-liangci-mingti.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -13870,6 +14495,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "budengshi-xingzhi",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题一 预备知识「相等关系与不等关系」（等式性质与不等式性质）",
+        "textbook": "人教A版（2019）必修第一册·第二章 2.1 等式性质与不等式性质",
+        "kind": "核心"
+    },
     "file": "lesson-budengshi-xingzhi.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -13989,6 +14619,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jiben-budengshi",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题一 预备知识「相等关系与不等关系」（基本不等式）",
+        "textbook": "人教A版（2019）必修第一册·第二章 2.2 基本不等式",
+        "kind": "核心"
+    },
     "file": "lesson-jiben-budengshi.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14108,6 +14743,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-gainian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「函数概念与性质」(1)函数概念「用集合语言和对应关系刻画函数……能求简单函数的定义域」",
+        "textbook": "人教A版（2019）必修第一册·第三章 3.1 函数的概念及其表示",
+        "kind": "核心"
+    },
     "file": "lesson-hanshu-gainian.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14230,6 +14870,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-xingzhi",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「函数概念与性质」(2)函数性质「借助函数图象，会用符号语言表达函数的单调性、最大值、最小值……了解奇偶性的概念和几何意义」",
+        "textbook": "人教A版（2019）必修第一册·第三章 3.2 函数的基本性质",
+        "kind": "核心"
+    },
     "file": "lesson-hanshu-xingzhi.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14352,6 +14997,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "mihanshu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「幂函数、指数函数、对数函数」(1)幂函数「结合 y=x、y=1/x、y=x²、y=√x、y=x³ 的图象，理解它们的变化规律」",
+        "textbook": "人教A版（2019）必修第一册·第三章 3.3 幂函数",
+        "kind": "核心"
+    },
     "file": "lesson-mihanshu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14475,6 +15125,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-lingdian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「函数应用」（结合函数图象，用函数观点认识方程，求方程的近似解）",
+        "textbook": "人教A版（2019）必修第一册·第三章 3.4 函数的应用（一）、第四章 4.5 函数的应用（二）「函数零点与方程的解」",
+        "kind": "核心"
+    },
     "file": "lesson-hanshu-lingdian.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14597,6 +15252,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "hanshu-moxing",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「函数应用」；主题五「数学建模活动与数学探究活动」",
+        "textbook": "人教A版（2019）必修第一册·第三章 3.4 函数的应用（一）、第四章 4.5 函数的应用（二）",
+        "kind": "核心"
+    },
     "file": "lesson-hanshu-moxing.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14720,6 +15380,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhishu-hanshu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「幂函数、指数函数、对数函数」(2)指数函数「掌握指数幂的运算性质……探索并理解指数函数的单调性与特殊点」",
+        "textbook": "人教A版（2019）必修第一册·第四章 4.1 指数、4.2 指数函数",
+        "kind": "核心"
+    },
     "file": "lesson-zhishu-hanshu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14842,6 +15507,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "duishu-hanshu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「幂函数、指数函数、对数函数」(3)对数函数「理解对数的概念和运算性质，知道换底公式……知道 y=logₐx 与 y=aˣ 互为反函数」",
+        "textbook": "人教A版（2019）必修第一册·第四章 4.3 对数、4.4 对数函数",
+        "kind": "核心"
+    },
     "file": "lesson-duishu-hanshu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -14964,6 +15634,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiao-dingyi",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「三角函数」（角与弧度、三角函数概念和性质、同角三角函数基本关系式、诱导公式）",
+        "textbook": "人教A版（2019）必修第一册·第五章 5.1 任意角和弧度制、5.2 三角函数的概念、5.3 诱导公式",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiao-dingyi.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15086,6 +15761,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiao-tuxiang",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「三角函数」（三角函数的周期性、奇偶性、单调性和最大（小）值；函数 y=A sin(ωx+φ)）",
+        "textbook": "人教A版（2019）必修第一册·第五章 5.4 三角函数的图象与性质、5.6 函数 y=A sin(ωx+φ)",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiao-tuxiang.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15208,6 +15888,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanjiao-hengbian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题二 函数「三角函数」（探索和研究三角函数之间的一些恒等关系）",
+        "textbook": "人教A版（2019）必修第一册·第五章 5.5 三角恒等变换",
+        "kind": "核心"
+    },
     "file": "lesson-sanjiao-hengbian.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15330,6 +16015,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiangliang-yunsuan",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「平面向量及其应用」（向量概念、向量运算、向量基本定理及坐标表示）",
+        "textbook": "人教A版（2019）必修第二册·第六章 6.1～6.3",
+        "kind": "核心"
+    },
     "file": "lesson-xiangliang-yunsuan.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15444,6 +16134,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "xiangliang-shuliangji",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「平面向量及其应用」（平面向量的数量积与坐标运算、向量应用）",
+        "textbook": "人教A版（2019）必修第二册·第六章 6.2 平面向量的运算（数量积）、6.4 平面向量的应用",
+        "kind": "核心"
+    },
     "file": "lesson-xiangliang-shuliangji.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15560,6 +16255,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jie-sanjiaoxing",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「平面向量及其应用」（用向量语言、方法表述和解决现实生活、数学和物理中的问题）",
+        "textbook": "人教A版（2019）必修第二册·第六章 6.4 平面向量的应用（余弦定理、正弦定理）",
+        "kind": "核心"
+    },
     "file": "lesson-jie-sanjiaoxing.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15676,6 +16376,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fushu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「复数」（通过方程的解认识复数；理解复数的代数表示及其几何意义；掌握复数代数表示式的四则运算）",
+        "textbook": "人教A版（2019）必修第二册·第七章 复数（7.1～7.2）",
+        "kind": "核心"
+    },
     "file": "lesson-fushu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15792,6 +16497,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "liti-chubu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「立体几何初步」（基本立体图形、直观图、表面积与体积、空间点直线平面的位置关系）",
+        "textbook": "人教A版（2019）必修第二册·第八章 立体几何初步（8.1～8.6）",
+        "kind": "核心"
+    },
     "file": "lesson-liti-chubu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -15908,6 +16618,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "kongjian-xiangliang",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「空间向量与立体几何」（空间向量及其运算、基本定理、坐标表示与应用）",
+        "textbook": "人教A版（2019）选择性必修第一册·第一章 空间向量与立体几何（1.1～1.4）",
+        "kind": "核心"
+    },
     "file": "lesson-kongjian-xiangliang.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16024,6 +16739,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhixian-fangcheng",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「直线和圆的方程」（直线的倾斜角与斜率、直线的方程、直线的交点坐标与距离公式）",
+        "textbook": "人教A版（2019）选择性必修第一册·第二章 2.1～2.3",
+        "kind": "核心"
+    },
     "file": "lesson-zhixian-fangcheng.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16140,6 +16860,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuan-fangcheng",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「直线和圆的方程」（圆的方程、直线与圆、圆与圆的位置关系）",
+        "textbook": "人教A版（2019）选择性必修第一册·第二章 2.4 圆的方程、2.5 直线与圆、圆与圆的位置关系",
+        "kind": "核心"
+    },
     "file": "lesson-yuan-fangcheng.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16256,6 +16981,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "sanshitu",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题三 几何与代数「立体几何初步」（立体图形的直观图；空间几何体的结构特征）",
+        "textbook": "人教A版（2019）必修第二册·第八章 8.1 基本立体图形、8.2 立体图形的直观图",
+        "kind": "核心"
+    },
     "file": "lesson-sanshitu.html",
     "stage": "gaozhong",
     "grade": "高一",
@@ -16372,6 +17102,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "tuoyuan",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「圆锥曲线的方程」（椭圆）",
+        "textbook": "人教A版（2019）选择性必修第一册·第三章 3.1 椭圆",
+        "kind": "核心"
+    },
     "file": "lesson-tuoyuan.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16488,6 +17223,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shuangquxian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「圆锥曲线的方程」（双曲线）",
+        "textbook": "人教A版（2019）选择性必修第一册·第三章 3.2 双曲线",
+        "kind": "核心"
+    },
     "file": "lesson-shuangquxian.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16604,6 +17344,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "paowuxian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「圆锥曲线的方程」（抛物线）",
+        "textbook": "人教A版（2019）选择性必修第一册·第三章 3.3 抛物线",
+        "kind": "核心"
+    },
     "file": "lesson-paowuxian.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16720,6 +17465,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhixian-yuanzhuiquxian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「圆锥曲线的方程」（直线与圆锥曲线的位置关系、弦长与面积）",
+        "textbook": "人教A版（2019）选择性必修第一册·第三章 圆锥曲线的方程（综合应用）",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhixian-yuanzhuiquxian.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -16836,6 +17586,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhuiquxian-zonghe",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·几何与代数「圆锥曲线的方程」与学业要求（圆锥曲线综合问题）",
+        "textbook": "人教A版（2019）选择性必修第一册·第三章 圆锥曲线的方程（综合复习）",
+        "kind": "综合复习"
+    },
     "file": "lesson-zhuiquxian-zonghe.html",
     "stage": "gaozhong",
     "grade": "高三",
@@ -16952,6 +17707,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shulie-gainian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「数列」（数列的概念、通项公式、递推公式、单调性）",
+        "textbook": "人教A版（2019）选择性必修第二册·第四章 4.1 数列的概念",
+        "kind": "核心"
+    },
     "file": "lesson-shulie-gainian.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17068,6 +17828,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "dengbi-shulie",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「数列」（等比数列的概念、通项公式与前 n 项和）",
+        "textbook": "人教A版（2019）选择性必修第二册·第四章 4.3 等比数列",
+        "kind": "核心"
+    },
     "file": "lesson-dengbi-shulie.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17184,6 +17949,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "shulie-qiuhe",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「数列」（等差数列、等比数列的前 n 项和及求和方法）",
+        "textbook": "人教A版（2019）选择性必修第二册·第四章 4.2、4.3（前 n 项和）",
+        "kind": "综合复习"
+    },
     "file": "lesson-shulie-qiuhe.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17300,6 +18070,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "daoshu-gainian",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「一元函数的导数及其应用」（导数的概念及其意义、导数的运算）",
+        "textbook": "人教A版（2019）选择性必修第二册·第五章 5.1 导数的概念及其意义、5.2 导数的运算",
+        "kind": "核心"
+    },
     "file": "lesson-daoshu-gainian.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17416,6 +18191,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "daoshu-yingyong",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·函数「一元函数的导数及其应用」（导数在研究函数中的应用：单调性、极值、最值）",
+        "textbook": "人教A版（2019）选择性必修第二册·第五章 5.3 导数在研究函数中的应用",
+        "kind": "核心"
+    },
     "file": "lesson-daoshu-yingyong.html",
     "stage": "gaozhong",
     "grade": "高三",
@@ -17532,6 +18312,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "jishu-yuanli",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·概率与统计「计数原理」（分类加法计数原理与分步乘法计数原理）",
+        "textbook": "人教A版（2019）选择性必修第三册·第六章 6.1 分类加法计数原理与分步乘法计数原理",
+        "kind": "核心"
+    },
     "file": "lesson-jishu-yuanli.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17648,6 +18433,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "pailie-zuhe",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·概率与统计「计数原理」（排列与组合）",
+        "textbook": "人教A版（2019）选择性必修第三册·第六章 6.2 排列与组合",
+        "kind": "核心"
+    },
     "file": "lesson-pailie-zuhe.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17764,6 +18554,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "erxiangshi",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·概率与统计「计数原理」（二项式定理）",
+        "textbook": "人教A版（2019）选择性必修第三册·第六章 6.3 二项式定理",
+        "kind": "核心"
+    },
     "file": "lesson-erxiangshi.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17880,6 +18675,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "suiji-shijian-gailv",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题四 概率与统计「概率」（随机事件与概率、事件的相互独立性、频率与概率）",
+        "textbook": "人教A版（2019）必修第二册·第十章 概率（10.1～10.3）",
+        "kind": "核心"
+    },
     "file": "lesson-suiji-shijian-gailv.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -17996,6 +18796,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "suiji-bianliang",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·概率与统计「随机变量及其分布」（离散型随机变量及其分布列、数字特征）",
+        "textbook": "人教A版（2019）选择性必修第三册·第七章 7.2 离散型随机变量及其分布、7.3 离散型随机变量的数字特征",
+        "kind": "核心"
+    },
     "file": "lesson-suiji-bianliang.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -18112,6 +18917,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "chouyang-guji",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·必修·主题四 概率与统计「统计」（简单随机抽样、分层随机抽样、用样本估计总体）",
+        "textbook": "人教A版（2019）必修第二册·第九章 统计（9.1 随机抽样、9.2 用样本估计总体）",
+        "kind": "核心"
+    },
     "file": "lesson-chouyang-guji.html",
     "stage": "gaozhong",
     "grade": "高二",
@@ -18228,6 +19038,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "huigui-duli",
+    "source": {
+        "standard": "高中课标（2017年版2020年修订）·选择性必修·概率与统计「成对数据的统计分析」（成对数据的相关关系、一元线性回归模型、分类变量与列联表）",
+        "textbook": "人教A版（2019）选择性必修第三册·第八章 成对数据的统计分析（8.1～8.3）",
+        "kind": "核心"
+    },
     "file": "lesson-huigui-duli.html",
     "stage": "gaozhong",
     "grade": "高三",
@@ -20482,6 +21297,11 @@ for _lesson in LESSONS:
 
 LESSONS.append({
     "id": "suanpan-zhusuan",
+    "source": {
+        "standard": "2022课标·第一学段·数与运算(1)「知道用算盘可以表示多位数（例1）」",
+        "textbook": "2022课标第一学段·数与运算例1（算盘表示多位数）；北师大版小学数学二年级下册·三 生活中的大数「拨一拨」",
+        "kind": "课标补齐"
+    },
     "file": "lesson-suanpan-zhusuan.html",
     "stage": "xiaoxue",
     "grade": "二年级",
@@ -20617,6 +21437,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "fangxiang-luxian",
+    "source": {
+        "standard": "2022课标·第二学段·综合与实践·主题活动3「寻找「宝藏」」与学业要求「在平面图上认识东北、西北、东南、西南四个方向」",
+        "textbook": "北师大版小学数学二年级下册·二 方向与位置「东南西北」「辨认方向」；四年级上册·五 方向与位置「去图书馆」",
+        "kind": "课标补齐"
+    },
     "file": "lesson-fangxiang-luxian.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -20750,6 +21575,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "nian-yue-ri",
+    "source": {
+        "standard": "2022课标·第二学段·综合与实践·主题活动1「年、月、日的秘密」与学业要求「知道24时记时法……知道年、月、日之间的关系」",
+        "textbook": "北师大版小学数学三年级上册·七 年、月、日「看日历」「一天的时间」「时间表」",
+        "kind": "课标补齐"
+    },
     "file": "lesson-nian-yue-ri.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -20885,6 +21715,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhiliang-danwei",
+    "source": {
+        "standard": "2022课标·第二学段·综合与实践·主题活动2「曹冲称象的故事」与学业要求「感受并认识克、千克、吨，能进行简单的单位换算」",
+        "textbook": "北师大版小学数学三年级下册·四 千克、克、吨「有多重」「1吨有多重」",
+        "kind": "课标补齐"
+    },
     "file": "lesson-zhiliang-danwei.html",
     "stage": "xiaoxue",
     "grade": "三年级",
@@ -21018,6 +21853,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "guancha-wuti",
+    "source": {
+        "standard": "2022课标·第二学段·图形的认识与测量(6)「能根据具体事物、照片或直观图辨认从不同角度观察到的简单物体」",
+        "textbook": "北师大版小学数学一年级下册·二 观察物体；三年级上册·二 观察物体；四年级下册·四 观察物体",
+        "kind": "课标补齐"
+    },
     "file": "lesson-guancha-wuti.html",
     "stage": "xiaoxue",
     "grade": "四年级",
@@ -21153,6 +21993,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "zhishu-heshu",
+    "source": {
+        "standard": "2022课标·第三学段·数与运算(1)「了解奇数、偶数、质数（或素数）和合数」；学业要求「能判断一个自然数是否是质数或合数」",
+        "textbook": "北师大版小学数学五年级上册·三 倍数与因数「找质数」",
+        "kind": "核心"
+    },
     "file": "lesson-zhishu-heshu.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -21288,6 +22133,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "buguize-mianji-tiji",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「探索几何图形面积和体积的计算方法」；教学提示「估计不规则图形面积」「体验不规则物体体积的测量方法」",
+        "textbook": "北师大版小学数学五年级上册·六 组合图形的面积「探索活动：成长的脚印」；五年级下册·四 长方体（二）「有趣的测量」",
+        "kind": "核心"
+    },
     "file": "lesson-buguize-mianji-tiji.html",
     "stage": "xiaoxue",
     "grade": "五年级",
@@ -21423,6 +22273,11 @@ LESSONS.append({
 
 LESSONS.append({
     "id": "yuanzhu-yuanzhui",
+    "source": {
+        "standard": "2022课标·第三学段·图形的认识与测量「会计算常见立体图形的体积和表面积」",
+        "textbook": "北师大版小学数学六年级下册·一 圆柱与圆锥",
+        "kind": "核心"
+    },
     "file": "lesson-yuanzhu-yuanzhui.html",
     "stage": "xiaoxue",
     "grade": "六年级",

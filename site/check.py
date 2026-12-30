@@ -52,7 +52,24 @@ def check_quiz_answers() -> None:
         print(f"   {lesson['id']:24s} answers={answers} option_counts={sorted(options)}")
 
 
+def check_sources() -> None:
+    import sys
+    sys.path.insert(0, str(ROOT / "site"))
+    from lessons import LESSONS
+    missing = [l["id"] for l in LESSONS
+               if not (l.get("source") or {}).get("standard") or not (l.get("source") or {}).get("textbook")]
+    doc = (ROOT / "docs" / "curriculum-sources.md")
+    text = doc.read_text(encoding="utf-8") if doc.exists() else ""
+    not_in_doc = [l["id"] for l in LESSONS if f"`{l['id']}`" not in text]
+    print(f"[SOURCES] lessons={len(LESSONS)} missing_standard_or_textbook={len(missing)} missing_in_doc={len(not_in_doc)}")
+    for item in missing[:10]:
+        print("   missing source:", item)
+    for item in not_in_doc[:10]:
+        print("   missing in doc:", item)
+
+
 if __name__ == "__main__":
     check_links()
     check_pages()
     check_quiz_answers()
+    check_sources()

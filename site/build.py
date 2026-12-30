@@ -477,6 +477,23 @@ def drill(lesson: dict) -> str:
   <div class="drill-feedback" role="status" data-drill-feedback></div>
 </section>"""
 
+def source_block(lesson: dict) -> str:
+    """展示本课的课标与教材依据，保证知识点有据可查。"""
+    src = lesson.get("source") or {}
+    std = src.get("standard", "")
+    book = src.get("textbook", "")
+    if not std and not book:
+        return ""
+    kind = src.get("kind", "核心")
+    return f"""
+<div class="source-card">
+  <div class="source-head"><span class="source-tag">依据与出处</span><span class="source-kind">{esc(kind)}</span></div>
+  <p><b>课标依据：</b>{esc(std)}</p>
+  <p><b>教材依据：</b>{esc(book)}</p>
+  <p class="source-more"><a href="docs/curriculum-sources.md">查看全部 171 节依据对照表 →</a></p>
+</div>"""
+
+
 def quiz(lesson: dict) -> str:
     items = []
     for i, q in enumerate(lesson["questions"]):
@@ -804,6 +821,10 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
             "drill", "动笔写一写", "自己写出来",
             drill(lesson),
         ))
+    sections.append((
+        "sources", "依据与出处", "课标 · 教材",
+        source_block(lesson),
+    ))
     sections.append((
         "practice", "练习巩固", "选完立刻判分",
         quiz(lesson),

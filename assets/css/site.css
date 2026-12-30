@@ -1667,3 +1667,13 @@ p { margin: 0; }
 .drill-feedback.no { color:var(--red-ink); }
 .drill-feedback.hint { color:var(--muted); }
 .drill-feedback small { display:block; font-size:12.5px; color:var(--muted); margin-top:4px; }
+/* 知识点依据与出处 */
+.source-card { margin-top:16px; padding:18px 20px; border:1px dashed var(--line); border-radius:10px; background:var(--paper-2); font-size:13.5px; line-height:1.8; color:var(--muted); }
+.source-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.source-tag { font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--board); color:var(--chalk); }
+.source-kind { font-size:12px; color:var(--faint); }
+.source-card p { margin:3px 0; }
+.source-card b { color:var(--ink); }
+.source-more { margin-top:8px !important; }
+.source-more a { color:var(--board-3); text-decoration:none; font-weight:600; }
+.source-more a:hover { text-decoration:underline; }
