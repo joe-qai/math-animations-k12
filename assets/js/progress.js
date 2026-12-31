@@ -120,26 +120,6 @@
     }
     return out;
   }
-  function exportJSON() {
-    return JSON.stringify({
-      version: 1, subject: 'math', exportedAt: new Date().toISOString(),
-      wrong: getWrong(), srs: getSrs(), daily: read(K.daily, {}),
-      done: getDone(), streak: read(K.streak, { last: '', days: 0 }),
-      goal: read(K.goal, { questions: 10, lessons: 1 })
-    }, null, 2);
-  }
-  function importJSON(text) {
-    var obj = JSON.parse(text);
-    if (!obj || typeof obj !== 'object' || obj.subject !== 'math') throw new Error('不是数益坊学习记录');
-    if (obj.wrong) write(K.wrong, obj.wrong);
-    if (obj.srs) write(K.srs, obj.srs);
-    if (obj.daily) write(K.daily, pruneDaily(obj.daily));
-    if (Array.isArray(obj.done)) write(K.done, obj.done);
-    if (obj.streak) write(K.streak, obj.streak);
-    if (obj.goal) write(K.goal, obj.goal);
-    return true;
-  }
-
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -161,40 +141,10 @@
       '<div class="lp-week" aria-label="近 7 天答题">' + bars + '</div>' +
       '</div><div class="lp-actions">' +
       '<a class="btn btn-primary" href="review.html">错题重练 →</a>' +
-      '<button type="button" class="btn-ghost" data-lp-export>导出记录</button>' +
-      '<button type="button" class="btn-ghost" data-lp-import>导入记录</button>' +
-      '<input type="file" accept="application/json,.json" data-lp-file hidden>' +
       '</div>';
     Array.prototype.slice.call(hosts).forEach(function (el) { el.innerHTML = html; });
-    Array.prototype.slice.call(document.querySelectorAll('[data-lp-export]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var blob = new Blob([exportJSON()], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'shuyifang-math-progress.json';
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-      });
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-lp-import]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var file = document.querySelector('[data-lp-file]');
-        if (file) file.click();
-      });
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-lp-file]')).forEach(function (inp) {
-      inp.addEventListener('change', function () {
-        var f = inp.files && inp.files[0];
-        if (!f) return;
-        var fr = new FileReader();
-        fr.onload = function () {
-          try { importJSON(String(fr.result)); renderPanel(); alert('学习记录已导入。'); }
-          catch (e) { alert('导入失败：' + e.message); }
-        };
-        fr.readAsText(f);
-      });
-    });
   }
+
   function renderLessonBadge() {
     var main = document.querySelector('[data-lesson-id]');
     if (!main) return;
@@ -218,7 +168,6 @@
     markLessonDone: markLessonDone, isDone: isDone,
     dueWrong: dueWrong, streakDays: streakDays, last7: last7,
     getWrong: getWrong, getSrs: getSrs, getDone: getDone,
-    exportJSON: exportJSON, importJSON: importJSON,
     renderPanel: renderPanel, renderLessonBadge: renderLessonBadge
   };
 

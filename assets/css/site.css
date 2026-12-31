@@ -1653,27 +1653,6 @@ p { margin: 0; }
 
 
 /* 每课动笔填空题 */
-.drill { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
-.drill-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.drill-tag { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; background:var(--board); color:var(--chalk); }
-.drill-prompt { margin:0; font-size:15px; font-weight:600; color:var(--ink); }
-.drill-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
-.drill-input { flex:1; min-width:200px; padding:10px 14px; font-size:15px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); outline:none; }
-.drill-input:focus { border-color:var(--board-3); }
-.btn-ghost { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:8px; padding:9px 14px; font-size:13px; cursor:pointer; }
-.btn-ghost:hover { border-color:var(--board-3); color:var(--ink); }
-.drill-feedback { min-height:24px; margin-top:12px; font-size:14px; line-height:1.7; }
-.drill-feedback.ok { color:var(--green-ink); }
-.drill-feedback.no { color:var(--red-ink); }
-.drill-feedback.hint { color:var(--muted); }
-.drill-feedback small { display:block; font-size:12.5px; color:var(--muted); margin-top:4px; }
-/* 知识点依据与出处 */
-.source-card { margin-top:16px; padding:18px 20px; border:1px dashed var(--line); border-radius:10px; background:var(--paper-2); font-size:13.5px; line-height:1.8; color:var(--muted); }
-.source-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-.source-tag { font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--board); color:var(--chalk); }
-.source-kind { font-size:12px; color:var(--faint); }
-.source-card p { margin:3px 0; }
-.source-card b { color:var(--ink); }
 .source-more { margin-top:8px !important; }
 .source-more a { color:var(--board-3); text-decoration:none; font-weight:600; }
 .source-more a:hover { text-decoration:underline; }
@@ -1696,5 +1675,5 @@ p { margin: 0; }
 .review-card { margin-top: 18px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .review-card .q-prompt { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 14px; }
 .review-card .options { display: grid; gap: 8px; }
-.review-card .option, .review-card .drill-input { font-size: 15px; }
+.review-card .option { font-size: 15px; }
 .review-empty { margin-top: 22px; padding: 32px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }

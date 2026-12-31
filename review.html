@@ -51,7 +51,6 @@
     var parts = qid.split(':');
     var lesson = BANK[parts[0]];
     if (!lesson) return null;
-    if (parts[1] === 'drill') return lesson.drill ? Object.assign({ type: 'drill', lesson: lesson }, lesson.drill) : null;
     var q = lesson.questions[parseInt(parts[1].slice(1), 10) - 1];
     return q ? Object.assign({ type: 'choice', lesson: lesson }, q) : null;
   }
@@ -64,13 +63,10 @@
     list.innerHTML = items.map(function (it, idx) {
       var head = '<div class="q-head"><span class="q-index">' + (idx + 1) + '</span>' +
         '<p class="q-prompt">' + esc(it.prompt || ('默写《' + it.lesson.title + '》核心公式')) + '</p></div>';
-      var body = it.type === 'choice'
-        ? '<div class="options">' + it.options.map(function (o, j) {
-            return '<button type="button" class="option" data-qid="' + esc(it.qid) + '" data-i="' + j + '"><span class="key">' + 'ABC'[j] + '</span><span>' + esc(o) + '</span></button>';
-          }).join('') + '</div>'
-        : '<div class="drill-row"><input class="drill-input" type="text" data-qid="' + esc(it.qid) + '" placeholder="输入公式或方法，回车提交">' +
-          '<button type="button" class="btn" data-drill-check>提交</button></div>';
-      return '<article class="review-card" data-type="' + it.type + '">' + head + body +
+      var body = '<div class="options">' + it.options.map(function (o, j) {
+        return '<button type="button" class="option" data-qid="' + esc(it.qid) + '" data-i="' + j + '"><span class="key">' + 'ABC'[j] + '</span><span>' + esc(o) + '</span></button>';
+      }).join('') + '</div>';
+      return '<article class="review-card" data-type="choice">' + head + body +
         '<div class="q-prompt" style="font-size:12px;margin:12px 0 0;"><a href="' + it.lesson.file + '">回到《' + esc(it.lesson.title) + '》→</a></div>' +
         '<div class="feedback" role="status" data-explain="' + esc(it.explanation || it.explain || '') + '"></div></article>';
     }).join('');
@@ -91,32 +87,6 @@
         setTimeout(function () { LP.renderPanel(); }, 300);
       });
     });
-    list.querySelectorAll('[data-type="drill"]').forEach(function (card) {
-      var input = card.querySelector('.drill-input'), btn = card.querySelector('[data-drill-check]');
-      function check() {
-        if (card.classList.contains('is-done')) return;
-        var qid = input.dataset.qid, it = find(qid);
-        if (!input.value.trim()) { input.focus(); return; }
-        var ok = normal(input.value) === normal(it.answer);
-        card.classList.add('is-done');
-        var fb = card.querySelector('.feedback');
-        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
-        fb.innerHTML = (ok ? '<b>写出来啦。</b> ' : '<b>参考答案：</b> ') + esc(it.answer);
-        if (ok) LP.recordRight(qid); else LP.recordWrong(qid);
-        setTimeout(function () { LP.renderPanel(); }, 300);
-      }
-      btn.addEventListener('click', check);
-      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
-    });
-  }
-  function normal(s) {
-    return String(s || '').toLowerCase()
-      .replace(/[²²]/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
-      .replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt')
-      .replace(/\\(?:dfrac|tfrac|frac)\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '($1)/($2)')
-      .replace(/\\(text|pi|times|div|approx|sqrt)/g, '')
-      .replace(/[\s，。、；：！？,.!?;:'"“”‘’（）()\[\]{}≈=]/g, '')
-      .replace(/\$\$/g, '');
   }
   document.getElementById('startReview').addEventListener('click', function () { render(LP.dueWrong(10)); });
   document.getElementById('showAll').addEventListener('click', function () { render(Object.keys(LP.getWrong())); });
