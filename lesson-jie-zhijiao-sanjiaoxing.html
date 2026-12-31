@@ -7,7 +7,7 @@
 <meta name="description" content="要测一栋楼的高度，站在离楼 30 米处测得仰角 30°，这道题就变成了：在直角三角形里，已知一个锐角和一条边，求另一条边。这就是解直角三角形——除直角外再知道两个元素（至少一个是边），剩下的边和角都能求出来。这一节讲清三件事：怎么按「已知谁、求谁」挑公式，解题的四步流程，以及实际应用中的仰角、俯角与坡度。最后用「30 米、仰角 30°、眼高 1.6 米」完整算一遍楼高，提醒别忘加眼高。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="jie-zhijiao-sanjiaoxing">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">九年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>解直角三角形</h1>
         <p class="subtitle">已知一边一角，求其余</p>
         <p class="brief">要测一栋楼的高度，站在离楼 30 米处测得仰角 30°，这道题就变成了：在直角三角形里，已知一个锐角和一条边，求另一条边。这就是解直角三角形——除直角外再知道两个元素（至少一个是边），剩下的边和角都能求出来。这一节讲清三件事：怎么按「已知谁、求谁」挑公式，解题的四步流程，以及实际应用中的仰角、俯角与坡度。最后用「30 米、仰角 30°、眼高 1.6 米」完整算一遍楼高，提醒别忘加眼高。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="画图标边，选式求解" data-explain="解直角三角形就是在直角三角形里，除直角外再知道两个元素（至少一个是边），把其余元素求出来。做法四步：画图把条件标上、看清已知谁求谁、选一个同时含这两条边的式子、解方程并按题目要求取近似。选式子的口诀是：求对边用正弦或正切，求邻边用余弦，求斜边用正弦或余弦。实际应用中要分清仰角、俯">
+<section class="drill" data-drill data-qid="jie-zhijiao-sanjiaoxing:drill" data-answer="画图标边，选式求解" data-explain="解直角三角形就是在直角三角形里，除直角外再知道两个元素（至少一个是边），把其余元素求出来。做法四步：画图把条件标上、看清已知谁求谁、选一个同时含这两条边的式子、解方程并按题目要求取近似。选式子的口诀是：求对边用正弦或正切，求邻边用余弦，求斜边用正弦或余弦。实际应用中要分清仰角、俯">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《解直角三角形》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="jie-zhijiao-sanjiaoxing:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">Rt△ABC 中 ∠C = 90°，斜边 c = 10，∠A = 30°，则对边 a 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>5√3</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>10√3</span></button></div>
     <div class="feedback" role="status" data-explain="a = c·sinA = 10 × sin30° = 10 × 1/2 = 5。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="jie-zhijiao-sanjiaoxing:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">同一题中，邻边 b 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>10√3</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>5√3</span></button></div>
     <div class="feedback" role="status" data-explain="b = c·cosA = 10 × cos30° = 10 × √3/2 = 5√3 ≈ 8.66。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="jie-zhijiao-sanjiaoxing:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">关于仰角和俯角，说法正确的是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>仰角从竖直线向上量</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>仰角从水平线向上量</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>俯角从水平线向上量</span></button></div>
     <div class="feedback" role="status" data-explain="仰角是视线与水平线的夹角，向上看；俯角同样是视线与水平线的夹角，向下看。都从水平线量起。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="jie-zhijiao-sanjiaoxing:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">坡面的坡度 i 与坡角 α 的关系是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>i = tanα</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>i = sinα</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>i = cosα</span></button></div>
     <div class="feedback" role="status" data-explain="坡度是竖直高度与水平宽度之比，正好是坡角的正切，即 i = tanα。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

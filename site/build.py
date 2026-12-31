@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import shutil
 import struct
 import subprocess
@@ -403,6 +404,7 @@ def footer(prefix: str = "") -> str:
     </div>
   </div>
 </footer>
+<script src="{prefix}assets/js/progress.js?v={ASSET_VER}"></script>
 <script src="{prefix}assets/js/site.js?v={ASSET_VER}"></script>
 </body>
 </html>
@@ -467,7 +469,7 @@ def drill(lesson: dict) -> str:
         else f"合上书，说一说《{esc(lesson['title'])}》这一课最核心的一句话："
     )
     return f"""
-<section class="drill" data-drill data-answer="{html.escape(ans, quote=True)}" data-explain="{html.escape(explain, quote=True)}">
+<section class="drill" data-drill data-qid="{lesson['id']}:drill" data-answer="{html.escape(ans, quote=True)}" data-explain="{html.escape(explain, quote=True)}">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">{esc(prompt)}</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -506,7 +508,7 @@ def quiz(lesson: dict) -> str:
             )
         items.append(
             f"""
-  <article class="q" data-answer="{q['answer']}">
+  <article class="q" data-qid="{lesson['id']}:q{i + 1}" data-answer="{q['answer']}">
     <div class="q-head"><span class="q-index">{i + 1:02d}</span><p class="q-prompt">{esc(q['prompt'])}</p></div>
     <div class="options">{''.join(opts)}</div>
     <div class="feedback" role="status" data-explain="{html.escape(q['explanation'], quote=True)}"></div>
@@ -670,6 +672,8 @@ def build_home() -> str:
       </div>
     </section>
 
+    <section class="progress-panel reveal" data-progress-panel aria-label="学习进度"></section>
+
     <section class="section" id="lessons">
       <div class="section-head">
         <span class="num">03</span>
@@ -720,6 +724,8 @@ def build_catalog() -> str:
         + f"""
 <main id="main">
   <div class="wrap">
+    <section class="progress-panel reveal" data-progress-panel aria-label="学习进度"></section>
+
     <header class="catalog-head">
       <h1>全部课时</h1>
       <p>{len(LESSONS)} 节课时，按学段分组。手机上每个学段是一排卡片，左右滑动即可切换；搜索框直接检索全部课时，不区分学段。</p>
@@ -860,7 +866,7 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
         )
         + header("", "lessons")
         + f"""
-<main id="main">
+<main id="main" data-lesson-id="{lesson['id']}">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -875,6 +881,7 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
           <span class="chip">{esc(lesson['grade'])}</span>
           <span class="chip">{DIFFICULTY[lesson['difficulty']]}</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>{esc(lesson['title'])}</h1>
         <p class="subtitle">{esc(lesson['subtitle'])}</p>
         <p class="brief">{esc(lesson['brief'])}</p>
@@ -923,7 +930,36 @@ def write_if_changed(path: Path, text: str) -> bool:
     return True
 
 
+def write_question_bank() -> None:
+    """导出稳定题目 ID 与题干，供错题重练页离线读取。"""
+    bank = {}
+    for lesson in LESSONS:
+        bank[lesson["id"]] = {
+            "title": lesson["title"],
+            "file": lesson["file"],
+            "questions": [
+                {
+                    "qid": f"{lesson['id']}:q{i + 1}",
+                    "prompt": q["prompt"],
+                    "options": q["options"],
+                    "answer": q["answer"],
+                    "explanation": q["explanation"],
+                }
+                for i, q in enumerate(lesson["questions"])
+            ],
+            "drill": {
+                "qid": f"{lesson['id']}:drill",
+                "answer": lesson.get("keyformula", ""),
+                "explain": lesson.get("summary", ""),
+            } if lesson.get("keyformula") else None,
+        }
+    payload = "/* 由 site/build.py 自动生成，供错题重练使用 */\n" \
+              "window.MATH_QUESTIONS = " + json.dumps(bank, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (ROOT / "assets" / "js" / "question-bank.js").write_text(payload, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
+    write_question_bank()
     for name, content in (
         ("index.html", build_home()),
         ("lessons.html", build_catalog()),

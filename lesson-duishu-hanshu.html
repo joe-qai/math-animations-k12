@@ -7,7 +7,7 @@
 <meta name="description" content="已知 2 的几次方等于 8，这个「几次方」就是对数的意思，写成 log₂8 = 3。所以对数和指数是同一件事的两种问法：指数是「底数乘几次」，对数是「要乘几次」。对数有三条运算律，把乘除变成加减、把乘方变成倍数。对数函数 y = logₐx 与指数函数互为反函数，图像关于 y = x 对称。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="duishu-hanshu">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>对数与对数函数</h1>
         <p class="subtitle">对数就是问指数</p>
         <p class="brief">已知 2 的几次方等于 8，这个「几次方」就是对数的意思，写成 log₂8 = 3。所以对数和指数是同一件事的两种问法：指数是「底数乘几次」，对数是「要乘几次」。对数有三条运算律，把乘除变成加减、把乘方变成倍数。对数函数 y = logₐx 与指数函数互为反函数，图像关于 y = x 对称。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="对数就是问指数" data-explain="对数是指数的逆运算：aᵇ = N 等价于 b = logₐN，真数必须为正。三条运算律把积、商、幂分别变成和、差、倍数，换底公式能把任意底化成同底。对数函数 y = logₐx 定义域 (0, +∞)、值域 R、恒过 (1, 0)，a &gt; 1 时递增、0 &lt; a &lt; 1 时递减，">
+<section class="drill" data-drill data-qid="duishu-hanshu:drill" data-answer="对数就是问指数" data-explain="对数是指数的逆运算：aᵇ = N 等价于 b = logₐN，真数必须为正。三条运算律把积、商、幂分别变成和、差、倍数，换底公式能把任意底化成同底。对数函数 y = logₐx 定义域 (0, +∞)、值域 R、恒过 (1, 0)，a &gt; 1 时递增、0 &lt; a &lt; 1 时递减，">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《对数与对数函数》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="duishu-hanshu:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">log₂8 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>3</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>4</span></button></div>
     <div class="feedback" role="status" data-explain="因为 2³ = 8，所以 log₂8 = 3。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="duishu-hanshu:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">log₂6 − log₂3 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>log₂3</span></button></div>
     <div class="feedback" role="status" data-explain="商的对数等于对数的差：log₂6 − log₂3 = log₂(6/3) = log₂2 = 1。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="duishu-hanshu:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">对数函数 y = log₂x 的图像一定经过哪个点？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(1, 0)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(0, 0)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(0, 1)</span></button></div>
     <div class="feedback" role="status" data-explain="log₂1 = 0，所以图像一定过 (1, 0)。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="duishu-hanshu:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">若 0 &lt; a &lt; 1，函数 y = logₐx 在 (0, +∞) 上？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>单调递增</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>单调递减</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>先减后增</span></button></div>
     <div class="feedback" role="status" data-explain="底数在 0 与 1 之间时，对数函数在 (0, +∞) 上单调递减。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

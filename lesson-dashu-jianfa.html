@@ -7,7 +7,7 @@
 <meta name="description" content="图书馆原有 3865 本，又买 1240 本，现在多少本？先认清个十百千万，再列竖式算——每一步都踩着数位走，就不会错位。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="dashu-jianfa">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">四年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>大数的认识与万以内加减法</h1>
         <p class="subtitle">数位对齐，满十进一</p>
         <p class="brief">图书馆原有 3865 本，又买 1240 本，现在多少本？先认清个十百千万，再列竖式算——每一步都踩着数位走，就不会错位。</p>
@@ -113,7 +114,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="数位对齐，满十进一" data-explain="大数计算抓住三件事：数位对齐、从个位算起、满十进一不够减借一。算完用相反运算验算，先用估算看答案量级对不对。">
+<section class="drill" data-drill data-qid="dashu-jianfa:drill" data-answer="数位对齐，满十进一" data-explain="大数计算抓住三件事：数位对齐、从个位算起、满十进一不够减借一。算完用相反运算验算，先用估算看答案量级对不对。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《大数的认识与万以内加减法》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -142,22 +143,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="dashu-jianfa:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">3050 应该怎么读？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>三千零五十</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>三千零五零</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>三千五十</span></button></div>
     <div class="feedback" role="status" data-explain="中间的 0 要读出来，末尾的 0 不读，所以 3050 读作三千零五十。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="dashu-jianfa:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">比较 3865 和 985，哪个大？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>985 大</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>一样大</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>3865 大</span></button></div>
     <div class="feedback" role="status" data-explain="3865 是四位数，985 是三位数，位数多的数大，所以 3865 ＞ 985。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="dashu-jianfa:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">计算 3865 + 1240，十位 6 + 4 = 10，应该怎么写？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>十位写 10，不进位</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>十位写 0，向百位进 1</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>十位写 1，向百位进 0</span></button></div>
     <div class="feedback" role="status" data-explain="满十要向前一位进一：十位写 0，向百位进 1，百位计算时要记得加上这个 1。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="dashu-jianfa:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">要验算 3865 + 1240 = 5105，用哪种方法最直接？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5105 − 3865</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>5105 + 3865</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>3865 − 1240</span></button></div>
     <div class="feedback" role="status" data-explain="加法用减法验算：和减去一个加数，应该等于另一个加数，5105 − 3865 = 1240。"></div>
@@ -227,6 +228,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

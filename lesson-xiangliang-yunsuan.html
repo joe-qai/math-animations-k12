@@ -7,7 +7,7 @@
 <meta name="description" content="向量是既有大小又有方向的量。加法用三角形法则：首尾相接，从起点指向终点；减法用「指向被减向量的终点」；数乘只改变长度，负数则反向。把向量放进坐标系，加减与数乘就变成坐标的加减与倍数。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="xiangliang-yunsuan">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>平面向量的线性运算</h1>
         <p class="subtitle">首尾相接，指向终点</p>
         <p class="brief">向量是既有大小又有方向的量。加法用三角形法则：首尾相接，从起点指向终点；减法用「指向被减向量的终点」；数乘只改变长度，负数则反向。把向量放进坐标系，加减与数乘就变成坐标的加减与倍数。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="首尾相接，指向终点" data-explain="加法首尾相接指向终点，减法指向被减向量终点，数乘只改长度；坐标运算逐个分量做。">
+<section class="drill" data-drill data-qid="xiangliang-yunsuan:drill" data-answer="首尾相接，指向终点" data-explain="加法首尾相接指向终点，减法指向被减向量终点，数乘只改长度；坐标运算逐个分量做。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《平面向量的线性运算》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="xiangliang-yunsuan:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">化简 AB + BC，结果是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>AC</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>CA</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>BA</span></button></div>
     <div class="feedback" role="status" data-explain="三角形法则：首尾相接，从 A 指向 C，所以 AB + BC = AC。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="xiangliang-yunsuan:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">已知 a = (1, 2)，b = (2, 4)，则 a 与 b 的关系是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>a ⊥ b</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>b = 2a</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>a = b</span></button></div>
     <div class="feedback" role="status" data-explain="b 的每个坐标都是 a 的 2 倍，所以 b = 2a，两向量共线且同向。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="xiangliang-yunsuan:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">化简 AB − AC，结果是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>CB</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>BC</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>0</span></button></div>
     <div class="feedback" role="status" data-explain="AB − AC = AB + CA = CA + AB = CB，方向从 C 指向 B。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="xiangliang-yunsuan:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">A、B、C 三点共线，只需要满足？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>AB = AC</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>AB ∥ AC</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>|AB| = |AC|</span></button></div>
     <div class="feedback" role="status" data-explain="三点共线等价于 AB 与 AC 共线；模相等只能说明到 A 的距离相等，不能保证共线。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

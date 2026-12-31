@@ -7,7 +7,7 @@
 <meta name="description" content="老师报平均分、鞋店看哪个尺码最好卖、班长想知道中间的同学有多高——这三件事分别用到平均数、众数和中位数。它们都用来描述一组数据，但看问题的角度完全不同：平均数每个数都参与计算，信息最全，却最怕极端值；中位数排好队取中间，稳定不被拉偏；众数看谁出现得最多，适合找「最常见」。这节课把它们算清楚，也说清什么时候该用哪一个。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="pingjunshu">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">七年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>平均数、中位数、众数</h1>
         <p class="subtitle">同一个班，三种看法</p>
         <p class="brief">老师报平均分、鞋店看哪个尺码最好卖、班长想知道中间的同学有多高——这三件事分别用到平均数、众数和中位数。它们都用来描述一组数据，但看问题的角度完全不同：平均数每个数都参与计算，信息最全，却最怕极端值；中位数排好队取中间，稳定不被拉偏；众数看谁出现得最多，适合找「最常见」。这节课把它们算清楚，也说清什么时候该用哪一个。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="平均数 = 总和÷个数" data-explain="平均数 = 总和 ÷ 个数，每个数据都参与计算，信息最全但怕极端值；加权平均数按权重相乘再相加。中位数要先从小到大排序，再取正中间那个，偶数个数据取中间两个的平均，它不受极端值影响。众数是出现次数最多的数，可以有多个，也可能没有。选哪个看数据：整齐无极端值用平均数，有极端值或看中">
+<section class="drill" data-drill data-qid="pingjunshu:drill" data-answer="平均数 = 总和÷个数" data-explain="平均数 = 总和 ÷ 个数，每个数据都参与计算，信息最全但怕极端值；加权平均数按权重相乘再相加。中位数要先从小到大排序，再取正中间那个，偶数个数据取中间两个的平均，它不受极端值影响。众数是出现次数最多的数，可以有多个，也可能没有。选哪个看数据：整齐无极端值用平均数，有极端值或看中">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《平均数、中位数、众数》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pingjunshu:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">数据 2、3、5、7、9 的中位数是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>3</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>5</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>7</span></button></div>
     <div class="feedback" role="status" data-explain="一共 5 个数据，已从小到大排列，正中间第 3 个是 5，所以中位数是 5。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="pingjunshu:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">数据 4、4、6、8、8、9 的中位数是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>8</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>7</span></button></div>
     <div class="feedback" role="status" data-explain="偶数个数据，正中间有两个：6 和 8，取它们的平均数 (6 + 8) ÷ 2 = 7。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="pingjunshu:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">数据 3、5、5、7、9 的众数是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>7</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>没有众数</span></button></div>
     <div class="feedback" role="status" data-explain="5 出现了两次，其他数都只出现一次，出现次数最多的是 5，所以众数是 5。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pingjunshu:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">某小组 5 人的零花钱是 10、10、10、10、100 元，用哪个数代表大多数人的水平最合适？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>平均数 28 元</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>中位数 10 元</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>总和 140 元</span></button></div>
     <div class="feedback" role="status" data-explain="有一个极端值 100，平均数被拉高到 28 元，不能代表大多数人。排序后正中间是 10，中位数更能代表这组数据的中间水平。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

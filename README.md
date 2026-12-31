@@ -70,17 +70,25 @@ scripts/optimize_videos.py mp4 faststart 预处理（部署前执行）
 scripts/compress_videos.py 视频压缩工具（按需）
 ```
 
+## 家长 3 分钟上手
+
+1. 打开 `index.html`（双击即可，无需安装）或访问线上地址。
+2. 按年级选一节课：比如三年级「两位数乘两位数」，先看 1 分钟动画。
+3. 看完点「动笔写一写」，在草稿纸上写出公式再输入核对。
+4. 做 4 道随堂选择题，答错会自动进错题本，隔天到「错题重练」再练一次，连对 2 次自动移出。
+5. 首页可看连续打卡天数、近 7 天答题柱状图与已完成课时；支持导出/导入学习记录 JSON，换设备不丢。
+
 ## 本地预览
 
 ```powershell
 # 方式一：直接双击 index.html（file:// 协议，视频可正常播放）
 
-# 方式二：起一个静态服务
-python -m http.server 8899
-# 打开 http://127.0.0.1:8899/
+# 方式二：起一个自带 Range 的零依赖静态服务（推荐）
+node server.cjs
+# 打开 http://127.0.0.1:8899/  （可用 node server.cjs 9000 指定端口）
 ```
 
-> 注意：Python 自带的 `http.server` 不支持 `Range` 请求，浏览器里拖动视频进度条会回到 0 秒。`file://` 或支持 Range 的静态托管（Nginx、Vercel、GitHub Pages、OSS 等）没有这个问题。
+> 常见部署问题：Python 自带的 `http.server` 不支持 `Range`，用它预览时拖动视频进度条会回到 0 秒，请改用 `node server.cjs`。GitHub Pages、Nginx、Vercel、OSS 等支持 Range 的托管没有问题；浏览器不支持某视频编码时，课时页提供「点此下载视频」链接。学习记录保存在本机 `localStorage`，换浏览器或设备请用首页「导出记录 / 导入记录」。
 
 ## 改内容 / 加课时
 

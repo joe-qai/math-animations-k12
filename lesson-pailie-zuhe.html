@@ -7,7 +7,7 @@
 <meta name="description" content="从 n 个不同元素中取 m 个：讲顺序就是排列 A(n,m)，不讲顺序就是组合 C(n,m)。排列先选后排，组合只选不排。相邻问题用捆绑，不相邻问题用插空，平均分组要除以组数的阶乘。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="pailie-zuhe">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高二</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>排列与组合</h1>
         <p class="subtitle">有序排列，无序组合</p>
         <p class="brief">从 n 个不同元素中取 m 个：讲顺序就是排列 A(n,m)，不讲顺序就是组合 C(n,m)。排列先选后排，组合只选不排。相邻问题用捆绑，不相邻问题用插空，平均分组要除以组数的阶乘。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="有序排列，无序组合" data-explain="讲顺序用排列，不讲顺序用组合；相邻捆绑，不相邻插空，平均分组除阶乘。">
+<section class="drill" data-drill data-qid="pailie-zuhe:drill" data-answer="有序排列，无序组合" data-explain="讲顺序用排列，不讲顺序用组合；相邻捆绑，不相邻插空，平均分组除阶乘。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《排列与组合》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pailie-zuhe:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">从 5 人中选 3 人排成一排，有多少种？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>60</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>20</span></button></div>
     <div class="feedback" role="status" data-explain="讲顺序用排列：A(5,3) = 5 × 4 × 3 = 60。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="pailie-zuhe:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">从 5 人中选 3 人组成小组，有多少种？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>60</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>20</span></button></div>
     <div class="feedback" role="status" data-explain="不讲顺序用组合：C(5,3) = 10。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="pailie-zuhe:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">C(5,2) 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>20</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>10</span></button></div>
     <div class="feedback" role="status" data-explain="C(5,2) = 5!/(2!3!) = 10。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pailie-zuhe:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">处理「必须相邻」的排列问题，常用？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>插空法</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>捆绑法</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>隔板法</span></button></div>
     <div class="feedback" role="status" data-explain="把相邻元素捆成一个整体，再考虑整体与内部的排列。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

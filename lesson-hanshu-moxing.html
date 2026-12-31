@@ -7,7 +7,7 @@
 <meta name="description" content="应用题难的不是计算，是把文字翻译成函数。先设自变量和因变量，再找出它们之间的关系，写清楚实际范围，最后在范围内求最值并回到题目检验。常见模型有五种：一次、二次、指数、对数、幂。增长率问题用指数，面积利润问题多用二次。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="hanshu-moxing">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>函数模型及应用</h1>
         <p class="subtitle">先建模，再求解</p>
         <p class="brief">应用题难的不是计算，是把文字翻译成函数。先设自变量和因变量，再找出它们之间的关系，写清楚实际范围，最后在范围内求最值并回到题目检验。常见模型有五种：一次、二次、指数、对数、幂。增长率问题用指数，面积利润问题多用二次。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="先建模，再求解" data-explain="应用题先建模：设变量、找关系、写实际定义域、在范围内求最值，最后回到情境检验。常见模型有一次、二次、指数、对数、幂五类，面积利润多用二次，增长衰减用 y = a(1 ± r)ˣ。注意顶点不在定义域内时最值在端点取到，整数变量还要在顶点附近比较取整。">
+<section class="drill" data-drill data-qid="hanshu-moxing:drill" data-answer="先建模，再求解" data-explain="应用题先建模：设变量、找关系、写实际定义域、在范围内求最值，最后回到情境检验。常见模型有一次、二次、指数、对数、幂五类，面积利润多用二次，增长衰减用 y = a(1 ± r)ˣ。注意顶点不在定义域内时最值在端点取到，整数变量还要在顶点附近比较取整。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《函数模型及应用》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="hanshu-moxing:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">某商品原价 100 元，每年涨价 10%，两年后的价格约是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>120 元</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>121 元</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>110 元</span></button></div>
     <div class="feedback" role="status" data-explain="100 × 1.1² = 121，两年各涨 10% 是乘两次 1.1，不是加两次 10。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="hanshu-moxing:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">用长 20 的篱笆围矩形，面积最大时两边的长度是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5 和 5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>4 和 6</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>3 和 7</span></button></div>
     <div class="feedback" role="status" data-explain="周长固定时正方形面积最大，20 ÷ 4 = 5，两边都是 5。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="hanshu-moxing:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">建模的第一步应该做什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>直接求最值</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>先画图像</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>设变量、找关系</span></button></div>
     <div class="feedback" role="status" data-explain="先把文字翻译成变量和关系，写出函数解析式，后面才谈得上求最值。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="hanshu-moxing:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">函数 y = a(1 − r)ˣ（a &gt; 0，0 &lt; r &lt; 1）表示什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>每年增长 r</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>每年减少 r</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>每年减少 a</span></button></div>
     <div class="feedback" role="status" data-explain="每期乘以 (1 − r)，表示每期比上一期减少 r，是衰减模型。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

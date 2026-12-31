@@ -7,7 +7,7 @@
 <meta name="description" content="跑道弯道是一段弧，折扇扇面是一个扇形，它们的大小都只跟两件事有关：圆心角 n 和半径 r。圆心角占整个圆 360° 的几分之几，弧长和面积就占整个圆的几分之几。于是得到弧长 l = nπr/180，扇形面积 S = nπr²/360，还有一个更好用的形式 S = ½ l r。后半节把圆锥的侧面剪开铺平：得到一个扇形，扇形的半径是母线 l，扇形的弧长正好是底面周长 2πr，由此推出侧面积 πrl、全面积 πrl + πr²，再用一道「半径 6、圆心角 120°」的例题把公式走一遍。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="yuan-zhong-jisuan">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">九年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>圆中的计算</h1>
         <p class="subtitle">弧长、扇形面积与圆锥</p>
         <p class="brief">跑道弯道是一段弧，折扇扇面是一个扇形，它们的大小都只跟两件事有关：圆心角 n 和半径 r。圆心角占整个圆 360° 的几分之几，弧长和面积就占整个圆的几分之几。于是得到弧长 l = nπr/180，扇形面积 S = nπr²/360，还有一个更好用的形式 S = ½ l r。后半节把圆锥的侧面剪开铺平：得到一个扇形，扇形的半径是母线 l，扇形的弧长正好是底面周长 2πr，由此推出侧面积 πrl、全面积 πrl + πr²，再用一道「半径 6、圆心角 120°」的例题把公式走一遍。</p>
@@ -125,7 +126,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="弧长面积，看圆心角" data-explain="圆中的计算只有一条主线：看圆心角占整个圆 360° 的几分之几。弧长 l = nπr/180，分母是 180；扇形面积 S = nπr²/360，也可以写成更好用的 S = ½ l r，这里的 l 是弧长。圆锥的侧面展开后是一个扇形，扇形的半径是母线 l，扇形的弧长是底面周长 2">
+<section class="drill" data-drill data-qid="yuan-zhong-jisuan:drill" data-answer="弧长面积，看圆心角" data-explain="圆中的计算只有一条主线：看圆心角占整个圆 360° 的几分之几。弧长 l = nπr/180，分母是 180；扇形面积 S = nπr²/360，也可以写成更好用的 S = ½ l r，这里的 l 是弧长。圆锥的侧面展开后是一个扇形，扇形的半径是母线 l，扇形的弧长是底面周长 2">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《圆中的计算》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -154,22 +155,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="yuan-zhong-jisuan:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">半径是 3、圆心角是 120° 的弧，弧长是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>2π</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>3π</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>π</span></button></div>
     <div class="feedback" role="status" data-explain="l = nπr/180 = (120×π×3)/180 = 2π。注意分母是 180，不是 360。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yuan-zhong-jisuan:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">一个扇形的弧长是 4π，半径是 6，它的面积是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>24π</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>12π</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>6π</span></button></div>
     <div class="feedback" role="status" data-explain="用 S = ½ l r = ½ × 4π × 6 = 12π，比先求圆心角再套面积公式更快。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="yuan-zhong-jisuan:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">圆锥的底面半径是 2，母线是 5，它的侧面积是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10π</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>20π</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>5π</span></button></div>
     <div class="feedback" role="status" data-explain="侧面展开后是扇形，半径是母线 5、弧长是底面周长 2π×2 = 4π，所以 S侧 = ½ × 4π × 5 = 10π，也就是 πrl。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yuan-zhong-jisuan:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">同一个圆锥（底面半径 2、母线 5），全面积是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10π</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>14π</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>24π</span></button></div>
     <div class="feedback" role="status" data-explain="S全 = πrl + πr² = 10π + 4π = 14π，别忘了加上底面圆。"></div>
@@ -239,6 +240,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

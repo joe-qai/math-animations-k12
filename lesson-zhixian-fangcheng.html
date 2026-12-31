@@ -7,7 +7,7 @@
 <meta name="description" content="直线由「一个点 + 一个方向」确定，斜率就是方向的量化。点斜式、斜截式、一般式只是同一件事的不同写法。两条直线平行看斜率相等，垂直看斜率乘积为 −1；点到直线的距离则用一般式直接代入。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="zhixian-fangcheng">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高二</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>直线与方程</h1>
         <p class="subtitle">一个点和斜率定一条线</p>
         <p class="brief">直线由「一个点 + 一个方向」确定，斜率就是方向的量化。点斜式、斜截式、一般式只是同一件事的不同写法。两条直线平行看斜率相等，垂直看斜率乘积为 −1；点到直线的距离则用一般式直接代入。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="点斜式定直线" data-explain="一点一斜率定直线；平行看斜率相等，垂直看乘积 −1；距离用一般式代入。">
+<section class="drill" data-drill data-qid="zhixian-fangcheng:drill" data-answer="点斜式定直线" data-explain="一点一斜率定直线；平行看斜率相等，垂直看乘积 −1；距离用一般式代入。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《直线与方程》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="zhixian-fangcheng:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">过点 (1, 2) 且斜率为 3 的直线方程是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>y − 2 = 3(x − 1)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>y + 2 = 3(x + 1)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>y = 3x + 2</span></button></div>
     <div class="feedback" role="status" data-explain="点斜式 y − y₀ = k(x − x₀)，代入 (1,2) 与 k=3 即得。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="zhixian-fangcheng:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">直线 x + y − 1 = 0 的斜率是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>−1</span></button></div>
     <div class="feedback" role="status" data-explain="化为斜截式 y = −x + 1，所以斜率是 −1。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="zhixian-fangcheng:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">两条直线垂直（斜率都存在）的条件是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>k₁ = k₂</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>k₁k₂ = −1</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>k₁ + k₂ = 0</span></button></div>
     <div class="feedback" role="status" data-explain="斜率都存在时，垂直等价于斜率乘积为 −1。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="zhixian-fangcheng:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">点 (1, 1) 到直线 x + y − 3 = 0 的距离是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>√2/2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>√2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>1</span></button></div>
     <div class="feedback" role="status" data-explain="d = |1+1−3|/√2 = 1/√2 = √2/2。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

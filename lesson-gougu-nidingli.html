@@ -7,7 +7,7 @@
 <meta name="description" content="勾股定理反过来也成立：如果一个三角形的三边满足 a² + b² = c²，那它就是直角三角形。装修师傅量出 60、80、100 就能画出直角，用的正是这一条。这一节讲清定理的条件、和原定理的区别、判断的三步流程，以及要记住的几组勾股数。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="gougu-nidingli">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">八年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>勾股定理的逆定理</h1>
         <p class="subtitle">用边长判断直角</p>
         <p class="brief">勾股定理反过来也成立：如果一个三角形的三边满足 a² + b² = c²，那它就是直角三角形。装修师傅量出 60、80、100 就能画出直角，用的正是这一条。这一节讲清定理的条件、和原定理的区别、判断的三步流程，以及要记住的几组勾股数。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="a² + b² = c² → 直角" data-explain="勾股定理的逆定理：如果三角形的三边满足 a² + b² = c²，那么这个三角形是直角三角形，且 c 所对的角是直角。c 必须是最长边。它和勾股定理正好反过来——原定理已知直角、用来算边长，逆定理已知边的关系、用来判断形状。判断三步：找最长边 c、算另两边的平方和、与 c² 比较">
+<section class="drill" data-drill data-qid="gougu-nidingli:drill" data-answer="a² + b² = c² → 直角" data-explain="勾股定理的逆定理：如果三角形的三边满足 a² + b² = c²，那么这个三角形是直角三角形，且 c 所对的角是直角。c 必须是最长边。它和勾股定理正好反过来——原定理已知直角、用来算边长，逆定理已知边的关系、用来判断形状。判断三步：找最长边 c、算另两边的平方和、与 c² 比较">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《勾股定理的逆定理》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="gougu-nidingli:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">三边为 6、8、10 的三角形，是什么三角形？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>直角三角形</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>锐角三角形</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>不是三角形</span></button></div>
     <div class="feedback" role="status" data-explain="最长边是 10，6² + 8² = 36 + 64 = 100 = 10²，满足逆定理，所以是直角三角形。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="gougu-nidingli:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">用逆定理判断之前，第一步应该做什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>先量出最大的角</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>找出最长边，记作 c</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>把三条边相加</span></button></div>
     <div class="feedback" role="status" data-explain="逆定理里的 c 必须是最长边，所以要先把它找出来，再把另外两边的平方和与它的平方比较。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="gougu-nidingli:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">三边为 2、3、4 的三角形，是直角三角形吗？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>不是直角三角形</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>是直角三角形</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>三边不能组成三角形</span></button></div>
     <div class="feedback" role="status" data-explain="4 是最长边，2² + 3² = 4 + 9 = 13，而 4² = 16，13 ≠ 16，所以它不是直角三角形（但仍然是一个三角形）。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="gougu-nidingli:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">下面哪一组是勾股数？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>4、5、6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>6、8、10</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>5、6、7</span></button></div>
     <div class="feedback" role="status" data-explain="6、8、10 是 3、4、5 的 2 倍：36 + 64 = 100 = 10²。另外两组都不满足 a² + b² = c²。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="一张边长 a 的正方形纸，从角上剪掉边长 b 的小正方形，剩下一个 L 形，面积是 a² − b²。把 L 形剪成两块重新拼起来，正好是一个长 a + b、宽 a − b 的长方形。面积不变，所以 (a + b)(a − b) = a² − b²。这节课先用剪纸看懂这条公式，再用乘法展开验证，最后练三种常见的变化。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="pingfang-cha">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">七年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>平方差公式</h1>
         <p class="subtitle">剪拼图形看懂 (a+b)(a−b)=a²−b²</p>
         <p class="brief">一张边长 a 的正方形纸，从角上剪掉边长 b 的小正方形，剩下一个 L 形，面积是 a² − b²。把 L 形剪成两块重新拼起来，正好是一个长 a + b、宽 a − b 的长方形。面积不变，所以 (a + b)(a − b) = a² − b²。这节课先用剪纸看懂这条公式，再用乘法展开验证，最后练三种常见的变化。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="(a+b)(a−b)=a²−b²" data-explain="平方差公式：(a + b)(a − b) = a² − b²。几何上就是「大正方形剪掉一个小正方形，再把 L 形拼成长方形」；代数上就是展开后中间两项 −ab 与 +ab 抵消。用时先找相同项和相反项，结果是相同项的平方减相反项的平方，系数要整体平方。和完全平方公式的区别是：平方">
+<section class="drill" data-drill data-qid="pingfang-cha:drill" data-answer="(a+b)(a−b)=a²−b²" data-explain="平方差公式：(a + b)(a − b) = a² − b²。几何上就是「大正方形剪掉一个小正方形，再把 L 形拼成长方形」；代数上就是展开后中间两项 −ab 与 +ab 抵消。用时先找相同项和相反项，结果是相同项的平方减相反项的平方，系数要整体平方。和完全平方公式的区别是：平方">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《平方差公式》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pingfang-cha:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">计算 (x + 5)(x − 5)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>x² − 5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>x² − 25</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>x² + 25</span></button></div>
     <div class="feedback" role="status" data-explain="相同项是 x，相反项是 5，套平方差公式得 x² − 5² = x² − 25。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="pingfang-cha:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">计算 (2m + 3)(2m − 3)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>4m² − 9</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2m² − 9</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>4m² − 3</span></button></div>
     <div class="feedback" role="status" data-explain="相同项是 2m，相反项是 3，结果是 (2m)² − 3² = 4m² − 9。系数 2 也要平方。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pingfang-cha:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">计算 (y − 2x)(y + 2x)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>y² − 2x²</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>y² − 4x²</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>y² + 4x²</span></button></div>
     <div class="feedback" role="status" data-explain="先调成 (y + 2x)(y − 2x)，相同项是 y，相反项是 2x，结果是 y² − (2x)² = y² − 4x²。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="pingfang-cha:q4" data-answer="2">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">下列哪个式子可以直接用平方差公式？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(a + b)(a + b)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(a − b)(a − b)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(a + b)(a − b)</span></button></div>
     <div class="feedback" role="status" data-explain="平方差要求「一加一减」：相同项一个取加、一个取减。前两个都是两个相同符号，属于完全平方。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

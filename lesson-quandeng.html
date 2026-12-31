@@ -7,7 +7,7 @@
 <meta name="description" content="把两个三角形剪下来，能完全重合，就叫全等。判断全等不用把六个元素都比一遍：三条边、两边加夹角、两角加夹边，凑够三组就能定住形状和大小。这一节把 SSS、SAS、ASA、AAS、HL 摆清楚，专门讲明白 SSA 为什么不行，再给出规范的证明书写格式。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="quandeng">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">八年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>全等三角形</h1>
         <p class="subtitle">五种判定，一种写法</p>
         <p class="brief">把两个三角形剪下来，能完全重合，就叫全等。判断全等不用把六个元素都比一遍：三条边、两边加夹角、两角加夹边，凑够三组就能定住形状和大小。这一节把 SSS、SAS、ASA、AAS、HL 摆清楚，专门讲明白 SSA 为什么不行，再给出规范的证明书写格式。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="对应边、对应角相等" data-explain="形状、大小都相同的两个三角形叫全等三角形，记作 △ABC ≌ △DEF，顶点要按对应顺序写。判定全等只要凑够三组条件：SSS、SAS、ASA、AAS，直角三角形还可以用 HL（斜边 + 一条直角边）。SSA 和 AAA 都不能判定全等。全等的性质是对应边相等、对应角相等。写证明时">
+<section class="drill" data-drill data-qid="quandeng:drill" data-answer="对应边、对应角相等" data-explain="形状、大小都相同的两个三角形叫全等三角形，记作 △ABC ≌ △DEF，顶点要按对应顺序写。判定全等只要凑够三组条件：SSS、SAS、ASA、AAS，直角三角形还可以用 HL（斜边 + 一条直角边）。SSA 和 AAA 都不能判定全等。全等的性质是对应边相等、对应角相等。写证明时">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《全等三角形》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="quandeng:q1" data-answer="2">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">下列条件中，不能判定两个三角形全等的是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>三边分别相等（SSS）</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>两边和它们的夹角分别相等（SAS）</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>两边和其中一边的对角分别相等（SSA）</span></button></div>
     <div class="feedback" role="status" data-explain="SSA 画出图形时可能得到两个不同的三角形，所以不能作为判定依据。SSS 与 SAS 都能把三角形定死。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="quandeng:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">已知 AB = DE，BC = EF，再添一个条件就能用 SAS 判定 △ABC ≌ △DEF，这个条件是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>∠A = ∠D</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>∠B = ∠E</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>∠C = ∠F</span></button></div>
     <div class="feedback" role="status" data-explain="SAS 里的角必须是两条边的夹角。AB 与 BC 的夹角是 ∠B，所以需要 ∠B = ∠E。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="quandeng:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">直角三角形全等的判定 HL 指的是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>斜边和一条直角边分别对应相等</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>两条直角边分别对应相等</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>斜边和一个锐角分别对应相等</span></button></div>
     <div class="feedback" role="status" data-explain="HL 是斜边（Hypotenuse）加一条直角边（Leg），并且只对直角三角形有效。两条直角边相等其实是 SAS。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="quandeng:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">用 ASA 判定 △ABC ≌ △DEF，已知 ∠B = ∠E，∠C = ∠F，还需要哪一个条件？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>AB = DE</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>BC = EF</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>AC = DF</span></button></div>
     <div class="feedback" role="status" data-explain="ASA 里的边必须是两个角的夹边，∠B 与 ∠C 的公共边是 BC，所以需要 BC = EF。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

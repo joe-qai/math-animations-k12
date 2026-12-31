@@ -7,7 +7,7 @@
 <meta name="description" content="初中看二次函数，主要看开口、对称轴和顶点，会画图、会求最值就够了。到了高中，题目问的常常不是图长什么样，而是方程的两根落在哪里：都在某个数的右边，分布在某个数的两边，或者落在某个区间里——这就是根的分布。这一节把工具理清：图像三要素（开口由 a 的正负决定、对称轴 x = −b/(2a)、顶点把对称轴代回函数）；判别式 Δ = b² − 4ac 决定交点个数；三个模型——两根都大于 k 要同时满足 Δ &gt; 0、对称轴在 k 右边、f(k) &gt; 0；k 夹在两根之间只需 f(k) &lt; 0；根落在区间内要 Δ ≥ 0、对称轴在区间内、两端点函数值都为正，只有一根在区间内则用 f(m)·f(n) &lt; 0。最后三个提醒：条件靠画图验证、端点能否取到单独算、别忘判别式。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="h0-erci-hanshu-gen">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">初升高衔接</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>二次函数图像与根的分布</h1>
         <p class="subtitle">先算 Δ、再看对称轴、最后看端点</p>
         <p class="brief">初中看二次函数，主要看开口、对称轴和顶点，会画图、会求最值就够了。到了高中，题目问的常常不是图长什么样，而是方程的两根落在哪里：都在某个数的右边，分布在某个数的两边，或者落在某个区间里——这就是根的分布。这一节把工具理清：图像三要素（开口由 a 的正负决定、对称轴 x = −b/(2a)、顶点把对称轴代回函数）；判别式 Δ = b² − 4ac 决定交点个数；三个模型——两根都大于 k 要同时满足 Δ &gt; 0、对称轴在 k 右边、f(k) &gt; 0；k 夹在两根之间只需 f(k) &lt; 0；根落在区间内要 Δ ≥ 0、对称轴在区间内、两端点函数值都为正，只有一根在区间内则用 f(m)·f(n) &lt; 0。最后三个提醒：条件靠画图验证、端点能否取到单独算、别忘判别式。</p>
@@ -125,7 +126,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="先Δ，再看端点" data-explain="根的分布就是把「根在哪」翻译成图像上的条件。先把图像三要素摆出来：开口看 a 的正负，对称轴 x = −b/(2a)，顶点把对称轴代回函数。再看判别式 Δ = b² − 4ac 决定有没有交点。三个模型要记牢：两根都大于 k，要 Δ &gt; 0、对称轴在 k 右边、f(k) &gt; 0 ">
+<section class="drill" data-drill data-qid="h0-erci-hanshu-gen:drill" data-answer="先Δ，再看端点" data-explain="根的分布就是把「根在哪」翻译成图像上的条件。先把图像三要素摆出来：开口看 a 的正负，对称轴 x = −b/(2a)，顶点把对称轴代回函数。再看判别式 Δ = b² − 4ac 决定有没有交点。三个模型要记牢：两根都大于 k，要 Δ &gt; 0、对称轴在 k 右边、f(k) &gt; 0 ">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《二次函数图像与根的分布》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -154,22 +155,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="h0-erci-hanshu-gen:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">方程 x² − 4x + 3 = 0 的两个根是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1 和 3</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>−1 和 −3</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>2 和 3</span></button></div>
     <div class="feedback" role="status" data-explain="因式分解得 (x − 1)(x − 3) = 0，所以两根是 1 和 3；也可以先用判别式确认有两个不等实根。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="h0-erci-hanshu-gen:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">关于 x 的方程有两个不相等的实数根，需要满足？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>Δ &lt; 0</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>Δ = 0</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>Δ &gt; 0</span></button></div>
     <div class="feedback" role="status" data-explain="判别式 Δ = b² − 4ac：Δ &gt; 0 有两个不等实根，Δ = 0 有两个相等实根，Δ &lt; 0 没有实根。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="h0-erci-hanshu-gen:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">若 f(x) = ax² + bx + c（a &gt; 0）满足 f(k) &lt; 0，则 k 与两根的关系是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>k 比两根都大</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>k 夹在两根之间</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>k 比两根都小</span></button></div>
     <div class="feedback" role="status" data-explain="图像在 k 处落到横轴下方，说明抛物线与横轴的交点一个在 k 左边、一个在 k 右边，即 k 夹在两根之间。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="h0-erci-hanshu-gen:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">要求两根都在区间 (m, n) 内，除了 Δ ≥ 0、f(m) &gt; 0、f(n) &gt; 0，还需要？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>对称轴在 m 与 n 之间</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>顶点在 x 轴上</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>f(0) &gt; 0</span></button></div>
     <div class="feedback" role="status" data-explain="对称轴必须落在区间内，否则两个根会跑到区间外；顶点在 x 轴上意味着重根，f(0) 与区间无关。"></div>
@@ -239,6 +240,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

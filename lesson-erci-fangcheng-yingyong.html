@@ -7,7 +7,7 @@
 <meta name="description" content="学会了解方程，还要会用方程解决真实问题。这一节把最常见的三类应用讲透：增长率问题（两年连乘，写成 (1+x)²）、几何面积问题（长比宽多几米，列 x(x+3)=40）、销售利润问题（总利润 = 每件利润 × 销量，降价后销量要加括号）。三类题解完都要回到题意检验，负根、不合理的根一律舍去。后半节把判别式用到含参数的题里：既要二次项系数不为零，又要 Δ 的符号符合要求；再用配方证明判别式总不小于零，说明方程总有实数根。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="erci-fangcheng-yingyong">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">九年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>一元二次方程的应用</h1>
         <p class="subtitle">增长率、面积、利润与判别式</p>
         <p class="brief">学会了解方程，还要会用方程解决真实问题。这一节把最常见的三类应用讲透：增长率问题（两年连乘，写成 (1+x)²）、几何面积问题（长比宽多几米，列 x(x+3)=40）、销售利润问题（总利润 = 每件利润 × 销量，降价后销量要加括号）。三类题解完都要回到题意检验，负根、不合理的根一律舍去。后半节把判别式用到含参数的题里：既要二次项系数不为零，又要 Δ 的符号符合要求；再用配方证明判别式总不小于零，说明方程总有实数根。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="先列等量关系再检验" data-explain="列方程解应用题，第一步永远是找等量关系。增长率问题两年连乘，写成 a(1 + x)² = b，别忘了 (1 + x) 要平方；面积问题先设宽为 x，再按「长比宽多几米」写长，用长乘宽等于面积；销售利润问题记住总利润 = 每件利润 × 销量，降价后每件利润和销量都要加括号。判别式在">
+<section class="drill" data-drill data-qid="erci-fangcheng-yingyong:drill" data-answer="先列等量关系再检验" data-explain="列方程解应用题，第一步永远是找等量关系。增长率问题两年连乘，写成 a(1 + x)² = b，别忘了 (1 + x) 要平方；面积问题先设宽为 x，再按「长比宽多几米」写长，用长乘宽等于面积；销售利润问题记住总利润 = 每件利润 × 销量，降价后每件利润和销量都要加括号。判别式在">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《一元二次方程的应用》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="erci-fangcheng-yingyong:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">某厂产量从 100 万件增加到 121 万件，设年平均增长率为 x，则应列方程？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>100(1 + x)² = 121</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>100(1 + 2x) = 121</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>100 + x² = 121</span></button></div>
     <div class="feedback" role="status" data-explain="一年后是 100(1 + x)，两年后要再乘一次，得 100(1 + x)² = 121，解出 x = 10%。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="erci-fangcheng-yingyong:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">长方形空地长比宽多 3 米，面积 40 平方米，则宽是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>8 米</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>5 米</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>4 米</span></button></div>
     <div class="feedback" role="status" data-explain="设宽为 x，得 x(x + 3) = 40，即 (x + 8)(x − 5) = 0，x = −8 或 5；宽度不能为负，取 5 米，长是 8 米。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="erci-fangcheng-yingyong:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">关于 x 的方程 (m − 1)x² + 2x + 1 = 0 有两个不相等的实根，则 m 满足？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>m &lt; 2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>m ≠ 1</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>m &lt; 2 且 m ≠ 1</span></button></div>
     <div class="feedback" role="status" data-explain="既要保证是二次方程（m − 1 ≠ 0），又要判别式 4 − 4(m − 1) &gt; 0 得 m &lt; 2，两个条件合起来是 m &lt; 2 且 m ≠ 1。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="erci-fangcheng-yingyong:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">某商品每件利润 40 元，每天卖 20 件；每降价 1 元每天多卖 2 件。要使日利润达到 1200 元，且让顾客更优惠，应降价？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10 元</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>20 元</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>30 元</span></button></div>
     <div class="feedback" role="status" data-explain="列 (40 − x)(20 + 2x) = 1200，得 x² − 30x + 200 = 0，x = 10 或 20；要让顾客更优惠，取降 20 元。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="抛一次硬币，猜不准；抛一万次，正面就接近一半。这种「次数多了就稳定」的现象，是概率的入口。这一节从抛硬币讲起：先分清频数与频率，再讲频率的稳定性，然后用稳定的频率认识概率，最后用公式算等可能事件的概率。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="pinlv-gailv">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">八年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>频率与概率</h1>
         <p class="subtitle">次数多了，偶然就露出规律</p>
         <p class="brief">抛一次硬币，猜不准；抛一万次，正面就接近一半。这种「次数多了就稳定」的现象，是概率的入口。这一节从抛硬币讲起：先分清频数与频率，再讲频率的稳定性，然后用稳定的频率认识概率，最后用公式算等可能事件的概率。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="次数多，频率稳" data-explain="做 n 次试验、某结果出现 m 次，m 是频数，m/n 是频率。频率会波动，但次数越多越稳定在某个常数附近，这叫频率的稳定性。这个稳定的数就是概率：概率刻画随机事件发生可能性的大小，满足 0 ≤ P ≤ 1，必然事件为 1、不可能事件为 0。求概率有两种办法：次数很大时用频率估计">
+<section class="drill" data-drill data-qid="pinlv-gailv:drill" data-answer="次数多，频率稳" data-explain="做 n 次试验、某结果出现 m 次，m 是频数，m/n 是频率。频率会波动，但次数越多越稳定在某个常数附近，这叫频率的稳定性。这个稳定的数就是概率：概率刻画随机事件发生可能性的大小，满足 0 ≤ P ≤ 1，必然事件为 1、不可能事件为 0。求概率有两种办法：次数很大时用频率估计">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《频率与概率》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="pinlv-gailv:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">抛一枚硬币 100 次，正面朝上 52 次，正面出现的频率是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>0.52</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>0.48</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>52</span></button></div>
     <div class="feedback" role="status" data-explain="频率 = 频数 ÷ 总次数 = 52 ÷ 100 = 0.52。52 是频数，不是频率。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="pinlv-gailv:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">关于频率与概率，下面说法正确的是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>概率会随试验次数变化</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>试验次数越多，频率越稳定在概率附近</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>频率和概率是同一个数</span></button></div>
     <div class="feedback" role="status" data-explain="频率会随试验变化，概率是固定的数；试验次数越多，频率越稳定地接近概率，但两者不是同一个数。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="pinlv-gailv:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">掷一枚均匀骰子，点数大于 4 的概率是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1/6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>1/2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>1/3</span></button></div>
     <div class="feedback" role="status" data-explain="大于 4 的点数是 5、6，共 2 种，六个面等可能，所以概率是 2/6 = 1/3。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="pinlv-gailv:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">袋中有 2 个红球、3 个白球，除颜色外都相同，任摸一个摸到红球的概率是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>2/5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>3/5</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>1/2</span></button></div>
     <div class="feedback" role="status" data-explain="共 5 个球，每个球被摸到的可能性相同，红球有 2 个，所以概率是 2/5。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

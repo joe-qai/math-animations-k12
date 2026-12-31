@@ -8,20 +8,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+ERRORS = []
+
+
 def check_links() -> None:
     bad = []
     for page in sorted(ROOT.glob("*.html")):
         text = page.read_text(encoding="utf-8")
         for match in re.finditer(r'(?:href|src)="([^"]+)"', text):
             url = match.group(1)
-            if url.startswith(("http", "data:", "#", "mailto:")):
-                continue
+            if url.startswith(("http", "data:", "#", "mailto:")) or "' +" in url:
+                continue  # 跳过内联 JS 拼接的模板片段
             target = (page.parent / url.split("#")[0].split("?")[0]).resolve()
             if not target.exists():
                 bad.append((page.relative_to(ROOT).as_posix(), url))
     print(f"[LINKS] broken={len(bad)}")
     for item in bad[:30]:
         print("   ", item)
+    if bad:
+        ERRORS.append(f"broken links: {len(bad)}")
 
 
 def check_pages() -> None:
@@ -35,7 +40,7 @@ def check_pages() -> None:
     print(f"[PAGES] lesson pages={len(lessons)}")
     for page in lessons:
         text = page.read_text(encoding="utf-8")
-        q = len(re.findall(r'class="q" data-answer=', text))
+        q = len(re.findall(r'class="q" data-qid=', text))
         video = re.search(r'<source src="([^"]+)"', text)
         size = (ROOT / video.group(1)).stat().st_size / 1024 / 1024 if video else 0
         has_poster = 'poster="assets/videos/covers/' in text
@@ -68,8 +73,31 @@ def check_sources() -> None:
         print("   missing in doc:", item)
 
 
+def check_progress() -> None:
+    bank = ROOT / "assets" / "js" / "question-bank.js"
+    progress = ROOT / "assets" / "js" / "progress.js"
+    review = ROOT / "review.html"
+    missing = [p.name for p in (bank, progress, review) if not p.exists()]
+    bad_ids = []
+    for page in sorted(ROOT.glob("lesson-*.html")):
+        text = page.read_text(encoding="utf-8")
+        ids = re.findall(r'data-qid="([^"]+)"', text)
+        if not ids or not all(":" in i for i in ids):
+            bad_ids.append(page.name)
+    print(f"[PROGRESS] assets_ok={not missing} pages_without_stable_qid={len(bad_ids)}")
+    if missing:
+        ERRORS.append("missing progress assets: " + ", ".join(missing))
+    if bad_ids:
+        ERRORS.append("pages without stable question ids: " + ", ".join(bad_ids[:5]))
+
+
 if __name__ == "__main__":
     check_links()
     check_pages()
     check_quiz_answers()
     check_sources()
+    check_progress()
+    if ERRORS:
+        print("[FAIL] " + "; ".join(ERRORS))
+        raise SystemExit(1)
+    print("[PASS] all checks passed")

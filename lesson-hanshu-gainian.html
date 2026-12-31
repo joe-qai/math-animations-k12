@@ -7,7 +7,7 @@
 <meta name="description" content="汽车匀速行驶，时间定了，路程就定了；正方形边长定了，面积就定了。这种「一个量定了，另一个量跟着唯一确定」的关系，就是函数。函数有三要素：定义域、对应关系、值域，其中定义域和对应关系决定一切。判断两个函数是不是同一个，只看定义域和对应关系，字母叫什么名字不算数。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="hanshu-gainian">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>函数的概念与表示</h1>
         <p class="subtitle">一个 x 配一个 y</p>
         <p class="brief">汽车匀速行驶，时间定了，路程就定了；正方形边长定了，面积就定了。这种「一个量定了，另一个量跟着唯一确定」的关系，就是函数。函数有三要素：定义域、对应关系、值域，其中定义域和对应关系决定一切。判断两个函数是不是同一个，只看定义域和对应关系，字母叫什么名字不算数。</p>
@@ -125,7 +126,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="一个 x 配一个 y" data-explain="函数是两个非空实数集之间的对应关系：定义域里任意一个 x，都有唯一确定的 y 与之对应，记作 y = f(x)。三要素中定义域和对应关系是根本，值域由它们决定，判断两个函数相同也只看这两条。表示方法有解析法、图像法、列表法；分段函数本质仍是一个函数，求值时先判断 x 落在哪一段。">
+<section class="drill" data-drill data-qid="hanshu-gainian:drill" data-answer="一个 x 配一个 y" data-explain="函数是两个非空实数集之间的对应关系：定义域里任意一个 x，都有唯一确定的 y 与之对应，记作 y = f(x)。三要素中定义域和对应关系是根本，值域由它们决定，判断两个函数相同也只看这两条。表示方法有解析法、图像法、列表法；分段函数本质仍是一个函数，求值时先判断 x 落在哪一段。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《函数的概念与表示》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -154,22 +155,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="hanshu-gainian:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">函数 f(x) = 1/(x − 2) 的定义域是什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>x ≠ 2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>x &gt; 2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>x ≠ 0</span></button></div>
     <div class="feedback" role="status" data-explain="分母不能为零，所以 x − 2 ≠ 0，即 x ≠ 2。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="hanshu-gainian:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">下列与 y = x 表示同一个函数的是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>y = √(x²)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>y = x²/x</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>y = x，x ∈ R</span></button></div>
     <div class="feedback" role="status" data-explain="√(x²) = |x|，对应关系不同；x²/x 的定义域少了 0；只有定义域和对应关系都相同的才是同一个函数。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="hanshu-gainian:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">已知 f(x) = x² + 1，那么 f(2) 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>4</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>5</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>3</span></button></div>
     <div class="feedback" role="status" data-explain="把 x = 2 代入：f(2) = 2² + 1 = 5。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="hanshu-gainian:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">分段函数 f(x) 在 x ≥ 0 时为 x + 1，在 x &lt; 0 时为 x²，那么 f(−2) 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>4</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>−1</span></button></div>
     <div class="feedback" role="status" data-explain="−2 &lt; 0，落在第二段，用 x²：f(−2) = (−2)² = 4。"></div>
@@ -239,6 +240,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

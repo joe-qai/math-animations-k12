@@ -7,7 +7,7 @@
 <meta name="description" content="屋顶木架、自行车车架为什么都用三角形？因为三条边一定，形状就定了，推都推不动。这节课讲三角形的两条基本规律：一是内角和恒为 180°，可以用「过顶点作平行线」把它变成一个平角来证明；二是三边关系，任意两边之和大于第三边，任意两边之差小于第三边。最后用它们解决求第三边范围和等腰三角形分类两类常考题。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="sanjiaoxing">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">七年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>三角形内角和与三边关系</h1>
         <p class="subtitle">三个角加起来 180°，三条边要凑得成</p>
         <p class="brief">屋顶木架、自行车车架为什么都用三角形？因为三条边一定，形状就定了，推都推不动。这节课讲三角形的两条基本规律：一是内角和恒为 180°，可以用「过顶点作平行线」把它变成一个平角来证明；二是三边关系，任意两边之和大于第三边，任意两边之差小于第三边。最后用它们解决求第三边范围和等腰三角形分类两类常考题。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="内角和 = 180°" data-explain="三角形内角和恒为 180°，证明的关键是过顶点作对边的平行线，用内错角把两个角搬到顶点，与第三个角拼成平角。推论有两条：直角三角形两锐角互余；三角形的外角等于不相邻两内角之和，且大于其中任何一个。三边关系来自「两点之间线段最短」：任意两边之和大于第三边，任意两边之差小于第三边。判">
+<section class="drill" data-drill data-qid="sanjiaoxing:drill" data-answer="内角和 = 180°" data-explain="三角形内角和恒为 180°，证明的关键是过顶点作对边的平行线，用内错角把两个角搬到顶点，与第三个角拼成平角。推论有两条：直角三角形两锐角互余；三角形的外角等于不相邻两内角之和，且大于其中任何一个。三边关系来自「两点之间线段最短」：任意两边之和大于第三边，任意两边之差小于第三边。判">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《三角形内角和与三边关系》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="sanjiaoxing:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">任意一个三角形的内角和是多少度？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>90°</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>180°</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>360°</span></button></div>
     <div class="feedback" role="status" data-explain="三角形内角和恒为 180°，与形状、大小无关。360° 是四边形的内角和。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="sanjiaoxing:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">直角三角形中，两个锐角之间是什么关系？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>互余</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>互补</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>相等</span></button></div>
     <div class="feedback" role="status" data-explain="有一个角是 90°，剩下两个角的和是 180° − 90° = 90°，所以两个锐角互余。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="sanjiaoxing:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">三条线段长 1、2、4，能组成三角形吗？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>能组成</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>无法确定</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>不能组成</span></button></div>
     <div class="feedback" role="status" data-explain="检查两条较短的边：1 + 2 = 3 &lt; 4，两边之和不大于第三边，所以围不成三角形，会断开。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="sanjiaoxing:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">等腰三角形有两条边长分别是 3 和 7，它的周长是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>13</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>17</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>13 或 17</span></button></div>
     <div class="feedback" role="status" data-explain="若腰是 3，则 3 + 3 = 6 &lt; 7，围不成三角形，舍去；若腰是 7，7 + 7 &gt; 3 成立，周长 = 7 + 7 + 3 = 17。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

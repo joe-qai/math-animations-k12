@@ -7,7 +7,7 @@
 <meta name="description" content="边长 4 厘米的正方形里画一个最大的圆，四个角剩下的面积是多少？这类题看着复杂，其实只有两条路：整体减空白、分割求和。这节课把圆与正方形的关键关系、扇形减三角形的弓形讲透，再用两道例题走完整过程。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="yuan-zonghe">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">小升初</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>圆的综合：组合图形面积</h1>
         <p class="subtitle">外方内圆、外圆内方、弓形一次讲清</p>
         <p class="brief">边长 4 厘米的正方形里画一个最大的圆，四个角剩下的面积是多少？这类题看着复杂，其实只有两条路：整体减空白、分割求和。这节课把圆与正方形的关键关系、扇形减三角形的弓形讲透，再用两道例题走完整过程。</p>
@@ -113,7 +114,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="整体减空白" data-explain="组合图形面积只有两条路：整体减空白、分割求和。外方内圆时圆的直径等于正方形边长；外圆内方时正方形的对角线等于圆的直径，面积用对角线乘对角线除以二。弓形就用四分之一圆减直角三角形。算完检查：阴影应该比整体小，近似值要写约等于。">
+<section class="drill" data-drill data-qid="yuan-zonghe:drill" data-answer="整体减空白" data-explain="组合图形面积只有两条路：整体减空白、分割求和。外方内圆时圆的直径等于正方形边长；外圆内方时正方形的对角线等于圆的直径，面积用对角线乘对角线除以二。弓形就用四分之一圆减直角三角形。算完检查：阴影应该比整体小，近似值要写约等于。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《圆的综合：组合图形面积》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -142,22 +143,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="yuan-zonghe:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">边长 6 厘米的正方形里画一个最大的圆，圆的面积是多少平方厘米？（π 取 3.14）</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>28.26</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>113.04</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>18.84</span></button></div>
     <div class="feedback" role="status" data-explain="直径 = 边长 = 6，半径 = 3，面积 = 3.14 × 3² = 28.26（平方厘米）。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yuan-zonghe:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">边长 6 厘米的正方形里画一个最大的圆，四个角的阴影面积是多少平方厘米？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>3.44</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>7.74</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>9.42</span></button></div>
     <div class="feedback" role="status" data-explain="正方形 36，圆 28.26，阴影 = 36 - 28.26 = 7.74（平方厘米）。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="yuan-zonghe:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">圆的直径是 6 厘米，里面画一个最大的正方形，正方形面积是多少平方厘米？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>28.26</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>36</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>18</span></button></div>
     <div class="feedback" role="status" data-explain="正方形的对角线 = 直径 = 6，面积 = 6 × 6 ÷ 2 = 18（平方厘米）。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yuan-zonghe:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">半径 4 厘米的半圆，面积是多少平方厘米？（π 取 3.14）</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>50.24</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>25.12</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>12.56</span></button></div>
     <div class="feedback" role="status" data-explain="整圆 3.14 × 4² = 50.24，半圆再除以 2，等于 25.12（平方厘米）。"></div>
@@ -227,6 +228,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

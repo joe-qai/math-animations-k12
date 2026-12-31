@@ -7,7 +7,7 @@
 <meta name="description" content="梯子靠墙的生活问题出发，把三条边上的正方形切成小方格，一格一格搬进斜边正方形——定理就这样被看见。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="gougu-dingli">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">八年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>勾股定理</h1>
         <p class="subtitle">a² + b² = c²，为什么一定成立</p>
         <p class="brief">梯子靠墙的生活问题出发，把三条边上的正方形切成小方格，一格一格搬进斜边正方形——定理就这样被看见。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="a² + b² = c²" data-explain="勾股定理说的是面积关系：两条直角边上的正方形面积之和，等于斜边上的正方形面积。a² + b² = c²。">
+<section class="drill" data-drill data-qid="gougu-dingli:drill" data-answer="a² + b² = c²" data-explain="勾股定理说的是面积关系：两条直角边上的正方形面积之和，等于斜边上的正方形面积。a² + b² = c²。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《勾股定理》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="gougu-dingli:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">直角三角形的两条直角边分别是 3 和 4，斜边是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>5</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>7</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>25</span></button></div>
     <div class="feedback" role="status" data-explain="c² = 3² + 4² = 9 + 16 = 25，所以 c = 5。注意最后要开平方。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="gougu-dingli:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">直角三角形斜边是 13，一条直角边是 5，另一条直角边是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>8</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>18</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>12</span></button></div>
     <div class="feedback" role="status" data-explain="b² = 13² − 5² = 169 − 25 = 144，所以 b = 12。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="gougu-dingli:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">三边长为 2、3、4 的三角形，是直角三角形吗？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>不是</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>是</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>无法判断</span></button></div>
     <div class="feedback" role="status" data-explain="2² + 3² = 4 + 9 = 13，而 4² = 16，13 ≠ 16，不满足勾股定理，所以不是直角三角形。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="gougu-dingli:q4" data-answer="2">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">在直角三角形中，a² + b² = c² 里的 c 表示什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>任意一条边</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>直角边</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>斜边，也就是最长边</span></button></div>
     <div class="feedback" role="status" data-explain="c 必须是斜边，即直角所对的那条最长边。写错位置是最常见的失分点。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

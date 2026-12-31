@@ -7,7 +7,7 @@
 <meta name="description" content="等比数列从第二项起，每一项与前一项的比都等于同一个常数 q。通项 aₙ = a₁qⁿ⁻¹，前 n 项和要分 q = 1 与 q ≠ 1 两种情况。等比中项、下标运算、求和讨论，是这一节最常考的三件事。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="dengbi-shulie">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高二</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>等比数列</h1>
         <p class="subtitle">后项比前项等于 q</p>
         <p class="brief">等比数列从第二项起，每一项与前一项的比都等于同一个常数 q。通项 aₙ = a₁qⁿ⁻¹，前 n 项和要分 q = 1 与 q ≠ 1 两种情况。等比中项、下标运算、求和讨论，是这一节最常考的三件事。</p>
@@ -108,7 +109,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="后项比前项等于 q" data-explain="通项 a₁qⁿ⁻¹，求和先看 q 是否为 1；等比中项 b² = ac，注意正负。">
+<section class="drill" data-drill data-qid="dengbi-shulie:drill" data-answer="后项比前项等于 q" data-explain="通项 a₁qⁿ⁻¹，求和先看 q 是否为 1；等比中项 b² = ac，注意正负。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《等比数列》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -137,22 +138,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="dengbi-shulie:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">等比数列 2，6，18，… 的第 5 项是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>54</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>162</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>486</span></button></div>
     <div class="feedback" role="status" data-explain="q = 3，a₅ = 2 × 3⁴ = 162。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="dengbi-shulie:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">等比数列 q = 1 时，前 n 项和 Sₙ 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>a₁qⁿ</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>a₁(1−qⁿ)/(1−q)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>n a₁</span></button></div>
     <div class="feedback" role="status" data-explain="q = 1 时每一项都等于 a₁，所以 Sₙ = n a₁。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="dengbi-shulie:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">若 a、b、c 成等比数列，则？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>b² = ac</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2b = a + c</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>b = a + c</span></button></div>
     <div class="feedback" role="status" data-explain="等比中项满足 b² = ac；2b = a + c 是等差中项。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="dengbi-shulie:q4" data-answer="2">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">已知 aₘ 与 aₙ，则 aₙ 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>aₘ qᵐ⁻ⁿ</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>aₘ qⁿ⁺ᵐ</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>aₘ qⁿ⁻ᵐ</span></button></div>
     <div class="feedback" role="status" data-explain="从第 m 项到第 n 项乘了 n−m 次 q，所以 aₙ = aₘqⁿ⁻ᵐ。"></div>
@@ -222,6 +223,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

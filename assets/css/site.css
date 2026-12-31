@@ -1677,3 +1677,24 @@ p { margin: 0; }
 .source-more { margin-top:8px !important; }
 .source-more a { color:var(--board-3); text-decoration:none; font-weight:600; }
 .source-more a:hover { text-decoration:underline; }
+
+/* 学习进度、错题本与错题重练 */
+.progress-panel { margin: 26px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow-sm); }
+.lp-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.lp-stats > div > b { display: block; font-size: 24px; color: var(--board); font-variant-numeric: tabular-nums; }
+.lp-stats > div > small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lp-week { display: flex; align-items: flex-end; gap: 5px; height: 30px; margin-left: auto; }
+.lp-bar { width: 10px; border-radius: 3px 3px 0 0; background: var(--board-3); opacity: .85; }
+.lp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.lesson-progress { margin: 8px 0 4px; }
+.lp-done { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 99px; padding: 5px 12px; font-size: 12px; cursor: pointer; }
+.lp-done:hover { border-color: var(--board-3); color: var(--board); }
+.lp-done.is-done { background: var(--board); border-color: var(--board); color: var(--chalk); }
+.review-wrap { max-width: 860px; margin: 0 auto; padding: 28px 0 48px; }
+.review-wrap h1 { font-size: 28px; margin: 10px 0 4px; }
+.review-wrap .muted { color: var(--muted); font-size: 14px; }
+.review-card { margin-top: 18px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.review-card .q-prompt { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 14px; }
+.review-card .options { display: grid; gap: 8px; }
+.review-card .option, .review-card .drill-input { font-size: 15px; }
+.review-empty { margin-top: 22px; padding: 32px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }

@@ -7,7 +7,7 @@
 <meta name="description" content="数列求和先看通项的结构：等差、等比用公式；等差乘等比用错位相减；分式且分母是相邻两项乘积用裂项相消；项数有规律可以分组。方法选对，计算量会小一个数量级。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="shulie-qiuhe">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高二</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>数列求和</h1>
         <p class="subtitle">错位相减，裂项相消</p>
         <p class="brief">数列求和先看通项的结构：等差、等比用公式；等差乘等比用错位相减；分式且分母是相邻两项乘积用裂项相消；项数有规律可以分组。方法选对，计算量会小一个数量级。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="错位相减，裂项相消" data-explain="先看通项结构：等差等比套公式，等差乘等比错位减，分式裂项，复杂就分组。">
+<section class="drill" data-drill data-qid="shulie-qiuhe:drill" data-answer="错位相减，裂项相消" data-explain="先看通项结构：等差等比套公式，等差乘等比错位减，分式裂项，复杂就分组。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《数列求和》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="shulie-qiuhe:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">1/[n(n+1)] 裂项后等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1/n − 1/(n+1)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>1/n + 1/(n+1)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>1/(n+1) − 1/n</span></button></div>
     <div class="feedback" role="status" data-explain="通分验证：1/n − 1/(n+1) = 1/[n(n+1)]。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="shulie-qiuhe:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">通项为 n·2ⁿ 的数列，求和用？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>裂项相消</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>错位相减</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>倒序相加</span></button></div>
     <div class="feedback" role="status" data-explain="这是等差乘等比型，标准方法是错位相减。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="shulie-qiuhe:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">1 + 2 + … + n 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>n(n+1)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>n²</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>n(n+1)/2</span></button></div>
     <div class="feedback" role="status" data-explain="等差数列求和公式：首项加末项乘项数除以 2。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="shulie-qiuhe:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">等比数列求和前，首先要讨论？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>q = 1</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>n = 1</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>a₁ = 0</span></button></div>
     <div class="feedback" role="status" data-explain="q = 1 时公式分母为零，必须单独处理。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

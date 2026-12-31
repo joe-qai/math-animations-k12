@@ -72,16 +72,20 @@
     var hintBtn = root.querySelector('[data-drill-hint]');
     function norm(s) {
       return String(s || '').toLowerCase()
-        .replace(/[²²]/g, '^2').replace(/³/g, '^3')
+        .replace(/[²²]/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
         .replace(/×/g, '*').replace(/÷/g, '/')
+        .replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+        .replace(/\\(?:dfrac|tfrac|frac)\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '($1)/($2)')
+        .replace(/\\(text|pi|times|div|approx|sqrt)/g, '')
         .replace(/[\s，。、；：！？,.!?;:'"“”‘’（）()\[\]{}≈=]/g, '')
-        .replace(/\\(text|frac|dfrac|pi|times|div|approx)/g, '')
         .replace(/\$\$/g, '');
     }
     function check() {
       var v = norm(input.value), a = norm(ans);
       if (!v) { input.focus(); return; }
-      var ok = v === a || (v.length >= 3 && a.indexOf(v) >= 0) || (a.length >= 3 && v.indexOf(a) >= 0);
+      var ok = v === a; // 严格等价于参考答案，不接受只写对其中几个字
+      var lp = window.LearnProgress;
+      if (lp) { if (ok) lp.recordRight(root.dataset.qid); else lp.recordWrong(root.dataset.qid); }
       fb.className = 'drill-feedback ' + (ok ? 'ok' : 'no');
       fb.innerHTML = ok
         ? '✓ 写出来啦！参考答案：<b></b>'
@@ -159,6 +163,8 @@
 
           answered += 1;
           if (isRight) score += 1;
+          var lp = window.LearnProgress;
+          if (lp) { if (isRight) lp.recordRight(card.dataset.qid); else lp.recordWrong(card.dataset.qid); }
           paintProgress();
 
           if (answered === total) showResult();

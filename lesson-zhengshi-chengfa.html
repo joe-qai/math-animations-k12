@@ -7,7 +7,7 @@
 <meta name="description" content="教室里每排 7 张桌子、摆 5 排，一共 35 张；如果每张桌面长 a、宽 b，面积就是 7a × 5b = 35ab。整式的乘法说的就是这件事：系数和系数乘，字母按同底数幂的法则乘。三条路线由易到难：单项式乘单项式、单项式乘多项式、多项式乘多项式，最后都能落到一张分块的长方形上。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="zhengshi-chengfa">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">七年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>整式的乘法</h1>
         <p class="subtitle">单项式乘单项式、单项式乘多项式、多项式乘多项式</p>
         <p class="brief">教室里每排 7 张桌子、摆 5 排，一共 35 张；如果每张桌面长 a、宽 b，面积就是 7a × 5b = 35ab。整式的乘法说的就是这件事：系数和系数乘，字母按同底数幂的法则乘。三条路线由易到难：单项式乘单项式、单项式乘多项式、多项式乘多项式，最后都能落到一张分块的长方形上。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="系数相乘，指数相加" data-explain="整式乘法有三条路线：单项式乘单项式，系数相乘、同底数幂相乘，3x² · 2x³ = 6x⁵；单项式乘多项式，用分配律逐项相乘，2x(3x + 1) = 6x² + 2x；多项式乘多项式，逐项相乘再合并同类项，(x + 2)(x + 3) = x² + 5x + 6。整个过程可以画">
+<section class="drill" data-drill data-qid="zhengshi-chengfa:drill" data-answer="系数相乘，指数相加" data-explain="整式乘法有三条路线：单项式乘单项式，系数相乘、同底数幂相乘，3x² · 2x³ = 6x⁵；单项式乘多项式，用分配律逐项相乘，2x(3x + 1) = 6x² + 2x；多项式乘多项式，逐项相乘再合并同类项，(x + 2)(x + 3) = x² + 5x + 6。整个过程可以画">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《整式的乘法》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="zhengshi-chengfa:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">计算 2x² · 3x³，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>6x⁶</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>6x⁵</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>5x⁵</span></button></div>
     <div class="feedback" role="status" data-explain="系数 2 × 3 = 6，同底数幂相乘指数相加 2 + 3 = 5，所以结果是 6x⁵。系数是相乘，不是相加。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="zhengshi-chengfa:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">计算 3a(2a + 1)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>6a² + 3a</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>6a² + 1</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>6a + 3a</span></button></div>
     <div class="feedback" role="status" data-explain="用分配律逐项乘：3a · 2a = 6a²，3a · 1 = 3a，所以结果是 6a² + 3a。括号里两项都要乘。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="zhengshi-chengfa:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">计算 (x + 1)(x + 4)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>x² + 4x + 4</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>x² + 5x + 4</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>x² + 5x + 5</span></button></div>
     <div class="feedback" role="status" data-explain="逐项相乘得 x²、4x、x、4，合并同类项 4x + x = 5x，所以结果是 x² + 5x + 4。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="zhengshi-chengfa:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">计算 (2a − 3)(a + 2)，结果是多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>2a² + a − 6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2a² − a − 6</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>2a² + 7a − 6</span></button></div>
     <div class="feedback" role="status" data-explain="2a·a = 2a²，2a·2 = 4a，(−3)·a = −3a，(−3)·2 = −6；合并 4a − 3a = a，结果 2a² + a − 6。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

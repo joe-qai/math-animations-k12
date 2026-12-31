@@ -7,7 +7,7 @@
 <meta name="description" content="解三角形就是已知一部分边和角，求其余部分。正弦定理把边与对角的正弦连起来，适合「两角一边」；余弦定理把三边与一个角连起来，适合「两边夹角」或「三边」。选对定理，计算量会差很多。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="jie-sanjiaoxing">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>正弦定理与余弦定理</h1>
         <p class="subtitle">边比对边，角用余弦</p>
         <p class="brief">解三角形就是已知一部分边和角，求其余部分。正弦定理把边与对角的正弦连起来，适合「两角一边」；余弦定理把三边与一个角连起来，适合「两边夹角」或「三边」。选对定理，计算量会差很多。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="边比对边，角用余弦" data-explain="两角一边用正弦，两边夹角或三边用余弦；求角后记得检验解与大小关系。">
+<section class="drill" data-drill data-qid="jie-sanjiaoxing:drill" data-answer="边比对边，角用余弦" data-explain="两角一边用正弦，两边夹角或三边用余弦；求角后记得检验解与大小关系。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《正弦定理与余弦定理》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="jie-sanjiaoxing:q1" data-answer="2">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">在三角形 ABC 中，A = 30°，B = 45°，a = 2，则 b 等于？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>√6</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>2√2</span></button></div>
     <div class="feedback" role="status" data-explain="由正弦定理 b = a sinB / sinA = 2 × (√2/2) / (1/2) = 2√2。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="jie-sanjiaoxing:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">三边为 3、4、5 的三角形，最大角是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>60°</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>90°</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>120°</span></button></div>
     <div class="feedback" role="status" data-explain="cosC = (9 + 16 − 25) / 24 = 0，所以最大角 C = 90°。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="jie-sanjiaoxing:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">余弦定理 a² = b² + c² − 2bc cosA 可以直接求出？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>边 a</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>角 A</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>面积</span></button></div>
     <div class="feedback" role="status" data-explain="公式左边是 a²，已知 b、c、A 时先求 a；要求角 A 需要用它的推论。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="jie-sanjiaoxing:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">已知两边及夹角，求第三边，应优先使用？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>正弦定理</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>余弦定理</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>面积公式</span></button></div>
     <div class="feedback" role="status" data-explain="已知两边及其夹角，直接代入余弦定理求第三边最方便。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

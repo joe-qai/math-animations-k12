@@ -7,7 +7,7 @@
 <meta name="description" content="1 加到 10 不用硬算。把阶梯复制一份倒过来，拼成长方形，答案就是一半。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="dengcha-shulie">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高一</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>等差数列求和</h1>
         <p class="subtitle">倒序相加：为什么是 (首项 + 末项) × 项数 ÷ 2</p>
         <p class="brief">1 加到 10 不用硬算。把阶梯复制一份倒过来，拼成长方形，答案就是一半。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="S = (首项 + 末项) × 项数 ÷ 2" data-explain="倒序相加把加法变成乘法：两个阶梯拼成一个长方形，所以和 =（首项 + 末项）× 项数 ÷ 2。">
+<section class="drill" data-drill data-qid="dengcha-shulie:drill" data-answer="S = (首项 + 末项) × 项数 ÷ 2" data-explain="倒序相加把加法变成乘法：两个阶梯拼成一个长方形，所以和 =（首项 + 末项）× 项数 ÷ 2。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《等差数列求和》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="dengcha-shulie:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">1 + 2 + 3 + … + 20 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>210</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>190</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>420</span></button></div>
     <div class="feedback" role="status" data-explain="首项 1、末项 20、项数 20：S = (1 + 20) × 20 ÷ 2 = 210。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="dengcha-shulie:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">2 + 4 + 6 + … + 20 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>100</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>120</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>110</span></button></div>
     <div class="feedback" role="status" data-explain="首项 2、末项 20，项数 = (20 − 2) ÷ 2 + 1 = 10，S = (2 + 20) × 10 ÷ 2 = 110。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="dengcha-shulie:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">等差数列 1, 3, 5, …, 99 一共有多少项？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>49 项</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>50 项</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>99 项</span></button></div>
     <div class="feedback" role="status" data-explain="项数 = (99 − 1) ÷ 2 + 1 = 49 + 1 = 50（项）。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="dengcha-shulie:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">倒序相加时，把两个阶梯拼成的长方形，长和宽分别是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10 和 11</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>10 和 10</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>11 和 11</span></button></div>
     <div class="feedback" role="status" data-explain="10 行不变，每行原来是 1 到 10 个点，倒扣后每行都凑成 11 个，所以是 10 行 11 列。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

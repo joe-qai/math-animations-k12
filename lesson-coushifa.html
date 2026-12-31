@@ -7,7 +7,7 @@
 <meta name="description" content="一盒鸡蛋能装 10 个，里面已经装了 9 个，外面还有 4 个。借 1 个把盒子装满，进位加法就变成了「10 加几」。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="coushifa">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">一年级</span>
           <span class="chip">基础</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>凑十法</h1>
         <p class="subtitle">9 + 4 为什么先凑成 10</p>
         <p class="brief">一盒鸡蛋能装 10 个，里面已经装了 9 个，外面还有 4 个。借 1 个把盒子装满，进位加法就变成了「10 加几」。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="9 + 4 = 10 + 3 = 13" data-explain="凑十法就是「先装满十，再数零头」：看大数缺几，就从小数里拆出几凑成 10，剩下多少再加多少。9 + 4，拆 4 为 1 和 3，10 + 3 = 13。">
+<section class="drill" data-drill data-qid="coushifa:drill" data-answer="9 + 4 = 10 + 3 = 13" data-explain="凑十法就是「先装满十，再数零头」：看大数缺几，就从小数里拆出几凑成 10，剩下多少再加多少。9 + 4，拆 4 为 1 和 3，10 + 3 = 13。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《凑十法》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="coushifa:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">用凑十法算 9 + 5，应该把 5 拆成哪两个数？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>1 和 4</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>2 和 3</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>5 和 0</span></button></div>
     <div class="feedback" role="status" data-explain="9 差 1 就到 10，所以从 5 里拆出 1，剩下 4。9 + 1 = 10，10 + 4 = 14。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="coushifa:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">算 8 + 6 时，先算 8 + 2 = 10，接下来要算哪一步？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>10 + 6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>10 + 4</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>10 + 2</span></button></div>
     <div class="feedback" role="status" data-explain="6 拆成 2 和 4，2 用来凑十，剩下的 4 还要加上去：10 + 4 = 14。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="coushifa:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">下面哪个算式的结果是 13？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>9 + 3</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>7 + 5</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>8 + 5</span></button></div>
     <div class="feedback" role="status" data-explain="8 + 5：把 5 拆成 2 和 3，8 + 2 = 10，10 + 3 = 13。另外两个分别是 12 和 12。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="coushifa:q4" data-answer="0">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">小明算 9 + 7，写成 9 + 1 = 10，就说答案是 10。他错在哪？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>忘了加剩下的 6</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>拆错了 7</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>9 加 1 不等于 10</span></button></div>
     <div class="feedback" role="status" data-explain="7 拆成 1 和 6，凑十只用了 1，剩下的 6 必须加上：10 + 6 = 16。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

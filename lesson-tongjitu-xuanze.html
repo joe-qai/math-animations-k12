@@ -7,7 +7,7 @@
 <meta name="description" content="同一组数据，选错统计图就看不出重点：比较每种有多少人要用条形图，看一周气温怎么变要用折线图，看各部分占多少要用扇形图，看连续数据怎么分布要用频数直方图。这一节先把四种图的适用场景和规矩讲清，再讲抽样与估计——总体、个体、样本、样本容量，样本要随机、要有代表性，用样本的比例估计总体。最后是两个综合实践：用相似或解直角三角形测旗杆高度、构造全等三角形测池塘距离；用二次函数解决「篱笆总长固定，怎样围面积最大」的方案设计，并强调取值范围不能丢。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="tongjitu-xuanze">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">九年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>统计图的选择与综合实践</h1>
         <p class="subtitle">选对图，读懂数据</p>
         <p class="brief">同一组数据，选错统计图就看不出重点：比较每种有多少人要用条形图，看一周气温怎么变要用折线图，看各部分占多少要用扇形图，看连续数据怎么分布要用频数直方图。这一节先把四种图的适用场景和规矩讲清，再讲抽样与估计——总体、个体、样本、样本容量，样本要随机、要有代表性，用样本的比例估计总体。最后是两个综合实践：用相似或解直角三角形测旗杆高度、构造全等三角形测池塘距离；用二次函数解决「篱笆总长固定，怎样围面积最大」的方案设计，并强调取值范围不能丢。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="先看目的再选图" data-explain="统计图的选择只看目的：比多少用条形图，看变化用折线图，看占比用扇形图，看分布用直方图。扇形图必须先有总数，各百分比之和为 1，百分比乘 360° 就是圆心角；条形图直条要等宽等距；直方图的横轴是分组、纵轴是频数。抽样要随机、有代表性，样本容量不带单位，用样本比例估计总体数量。综合">
+<section class="drill" data-drill data-qid="tongjitu-xuanze:drill" data-answer="先看目的再选图" data-explain="统计图的选择只看目的：比多少用条形图，看变化用折线图，看占比用扇形图，看分布用直方图。扇形图必须先有总数，各百分比之和为 1，百分比乘 360° 就是圆心角；条形图直条要等宽等距；直方图的横轴是分组、纵轴是频数。抽样要随机、有代表性，样本容量不带单位，用样本比例估计总体数量。综合">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《统计图的选择与综合实践》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="tongjitu-xuanze:q1" data-answer="2">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">要表示各部分占总体的百分比，应选择？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>条形图</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>折线图</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>扇形图</span></button></div>
     <div class="feedback" role="status" data-explain="扇形图用扇形面积（或圆心角）表示各部分占总体的百分比，最适合看占比。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="tongjitu-xuanze:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">记录一周气温的变化趋势，应选择？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>折线图</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>扇形图</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>频数分布直方图</span></button></div>
     <div class="feedback" role="status" data-explain="折线图按时间顺序描点连线，最能表现变化趋势，适合一周气温这类按时间记录的数据。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="tongjitu-xuanze:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">抽查 200 名学生，近视率为 30%，估计全校 1200 名学生中近视人数约为？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>300 人</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>360 人</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>400 人</span></button></div>
     <div class="feedback" role="status" data-explain="用样本比例估计总体：1200 × 30% = 360 人。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="tongjitu-xuanze:q4" data-answer="2">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">频数分布直方图的横轴表示？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>类别</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>频数</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>数据分组</span></button></div>
     <div class="feedback" role="status" data-explain="直方图的横轴是数据分组，纵轴是频数，每个小矩形的面积表示该组的频数。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

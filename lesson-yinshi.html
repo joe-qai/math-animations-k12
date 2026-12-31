@@ -7,7 +7,7 @@
 <meta name="description" content="12 可以拆成 3 × 4，多项式也能这么拆：把一长串加减的式子写成几个式子相乘，这就叫因式分解。为什么要拆？因为乘法比加减好算——101 × 99 直接列竖式要算半天，凑成 (100 + 1)(100 − 1) 用平方差一步就是 9999。这节课讲两种基本方法：提公因式与套公式，并强调一条铁律——必须分解到不能再分解为止。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="yinshi">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">八年级</span>
           <span class="chip">进阶</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>因式分解</h1>
         <p class="subtitle">把和差写成乘积</p>
         <p class="brief">12 可以拆成 3 × 4，多项式也能这么拆：把一长串加减的式子写成几个式子相乘，这就叫因式分解。为什么要拆？因为乘法比加减好算——101 × 99 直接列竖式要算半天，凑成 (100 + 1)(100 − 1) 用平方差一步就是 9999。这节课讲两种基本方法：提公因式与套公式，并强调一条铁律——必须分解到不能再分解为止。</p>
@@ -121,7 +122,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="a²−b²=(a+b)(a−b)" data-explain="因式分解是把多项式化成几个整式乘积的过程。两种基本方法：提公因式（系数取最大公约数、字母取最低次，如 6a²b + 9ab² = 3ab(2a + 3b)）与公式法（平方差 a² − b² = (a + b)(a − b)，完全平方 a² ± 2ab + b² = (a ± b)">
+<section class="drill" data-drill data-qid="yinshi:drill" data-answer="a²−b²=(a+b)(a−b)" data-explain="因式分解是把多项式化成几个整式乘积的过程。两种基本方法：提公因式（系数取最大公约数、字母取最低次，如 6a²b + 9ab² = 3ab(2a + 3b)）与公式法（平方差 a² − b² = (a + b)(a − b)，完全平方 a² ± 2ab + b² = (a ± b)">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">不看讲解，自己写出《因式分解》最关键的公式或方法：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -150,22 +151,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yinshi:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">下列变形中，属于因式分解的是哪一个？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(a + b)(a − b) = a² − b²</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>a² − b² = (a + b)(a − b)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>a² − b² + 1 = (a + b)(a − b) + 1</span></button></div>
     <div class="feedback" role="status" data-explain="因式分解是把和差写成乘积。第一个是整式乘法（把积乘开），第三个右边还带着加号，不是乘积形式。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="yinshi:q2" data-answer="2">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">6a²b + 9ab² 的公因式是什么？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>ab</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>3a</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>3ab</span></button></div>
     <div class="feedback" role="status" data-explain="6 和 9 的最大公约数是 3；a 的最低次是 1 次，b 的最低次也是 1 次，所以公因式是 3ab。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="yinshi:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">x² − 4 分解因式的结果是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(x + 2)(x − 2)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(x − 2)²</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(x + 4)(x − 1)</span></button></div>
     <div class="feedback" role="status" data-explain="两项、都是平方、中间是减号，用平方差：x² − 2² = (x + 2)(x − 2)。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="yinshi:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">x⁴ − 1 分解因式最彻底的结果是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(x² + 1)(x² − 1)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(x² + 1)(x + 1)(x − 1)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(x + 1)²(x − 1)²</span></button></div>
     <div class="feedback" role="status" data-explain="先用平方差得 (x² + 1)(x² − 1)，其中 x² − 1 还能再拆成 (x + 1)(x − 1)，而 x² + 1 在实数范围内拆不动。分解必须到不能再拆为止。"></div>
@@ -235,6 +236,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

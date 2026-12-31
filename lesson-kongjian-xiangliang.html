@@ -7,7 +7,7 @@
 <meta name="description" content="空间向量把立体几何变成计算题：先找两两垂直的三条线建系，写出各点坐标；再求平面的法向量；线面角用 sin，二面角用两法向量的夹角，点到平面的距离用点积投影。步骤固定，关键是坐标写对、法向量解对。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="kongjian-xiangliang">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">高二</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>空间向量与立体几何</h1>
         <p class="subtitle">建系、求法向量、算角</p>
         <p class="brief">空间向量把立体几何变成计算题：先找两两垂直的三条线建系，写出各点坐标；再求平面的法向量；线面角用 sin，二面角用两法向量的夹角，点到平面的距离用点积投影。步骤固定，关键是坐标写对、法向量解对。</p>
@@ -104,7 +105,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">04</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="法向量定线面角" data-explain="建系写点、解方程求法向量；线面角用 sin，二面角看图形定锐钝，距离用点积投影。">
+<section class="drill" data-drill data-qid="kongjian-xiangliang:drill" data-answer="法向量定线面角" data-explain="建系写点、解方程求法向量；线面角用 sin，二面角看图形定锐钝，距离用点积投影。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《空间向量与立体几何》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -133,22 +134,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="kongjian-xiangliang:q1" data-answer="0">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">直线与平面所成角 θ 的计算公式使用？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>sin</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>cos</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>tan</span></button></div>
     <div class="feedback" role="status" data-explain="线面角满足 sinθ = |a·n|/(|a||n|)，用方向向量与法向量。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="kongjian-xiangliang:q2" data-answer="1">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">过 A(1,0,0)、B(0,1,0)、C(0,0,1) 的平面，一个法向量是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(1,1,0)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(1,1,1)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(1,0,0)</span></button></div>
     <div class="feedback" role="status" data-explain="平面方程是 x + y + z = 1，法向量为 (1,1,1)。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="kongjian-xiangliang:q3" data-answer="0">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">点 P 到平面 α 的距离公式是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>|AP·n| / |n|</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>|AP×n|</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>|AP|</span></button></div>
     <div class="feedback" role="status" data-explain="距离等于 AP 在法向量方向上的投影长度，即 |AP·n|/|n|。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="kongjian-xiangliang:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">二面角与两个法向量夹角的关系是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>一定相等</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>可能相等也可能互补</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>一定互补</span></button></div>
     <div class="feedback" role="status" data-explain="法向量夹角与二面角相等或互补，要结合图形判断取哪一个。"></div>
@@ -218,6 +219,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

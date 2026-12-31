@@ -7,7 +7,7 @@
 <meta name="description" content="喷泉的水柱、投篮的弧线、拱桥的桥洞，弯出来的都是抛物线。这一节从生活里的三条曲线讲起，给出二次函数 y = ax² + bx + c（a ≠ 0）的定义，再一步步拆开它的图像：先看最简单的 y = ax²，弄清开口方向由 a 的符号决定、宽窄由 |a| 决定；再看 y = a(x − h)² + k 的平移规律「左加右减、上加下减」，顶点就是 (h, k)；然后用配方法把一般式化成顶点式，得到对称轴 x = −b/(2a) 与顶点纵坐标；最后用顶点求最值，解决「篱笆围出最大面积」这类应用题。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="erci-hanshu">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">九年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>二次函数</h1>
         <p class="subtitle">开口、顶点与最值</p>
         <p class="brief">喷泉的水柱、投篮的弧线、拱桥的桥洞，弯出来的都是抛物线。这一节从生活里的三条曲线讲起，给出二次函数 y = ax² + bx + c（a ≠ 0）的定义，再一步步拆开它的图像：先看最简单的 y = ax²，弄清开口方向由 a 的符号决定、宽窄由 |a| 决定；再看 y = a(x − h)² + k 的平移规律「左加右减、上加下减」，顶点就是 (h, k)；然后用配方法把一般式化成顶点式，得到对称轴 x = −b/(2a) 与顶点纵坐标；最后用顶点求最值，解决「篱笆围出最大面积」这类应用题。</p>
@@ -125,7 +126,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="先看开口再找顶点" data-explain="二次函数的一般式是 y = ax² + bx + c（a ≠ 0），图像是一条抛物线。y = ax² 关于 y 轴对称、顶点在原点，a &gt; 0 开口向上、a &lt; 0 开口向下，|a| 越大开口越窄。顶点式 y = a(x − h)² + k 的顶点是 (h, k)，对称轴是 x ">
+<section class="drill" data-drill data-qid="erci-hanshu:drill" data-answer="先看开口再找顶点" data-explain="二次函数的一般式是 y = ax² + bx + c（a ≠ 0），图像是一条抛物线。y = ax² 关于 y 轴对称、顶点在原点，a &gt; 0 开口向上、a &lt; 0 开口向下，|a| 越大开口越窄。顶点式 y = a(x − h)² + k 的顶点是 (h, k)，对称轴是 x ">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《二次函数》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -154,22 +155,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="erci-hanshu:q1" data-answer="1">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">抛物线 y = −2x² 的开口方向是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>向上</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>向下</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>无法确定</span></button></div>
     <div class="feedback" role="status" data-explain="a = −2 &lt; 0，开口向下；开口方向只看 a 的符号，与 |a| 的大小无关。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="erci-hanshu:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">抛物线 y = (x − 3)² + 1 的顶点坐标是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>(3, 1)</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>(−3, 1)</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>(3, −1)</span></button></div>
     <div class="feedback" role="status" data-explain="顶点式中顶点是 (h, k)，这里 h = 3、k = 1，所以顶点是 (3, 1)，对称轴是 x = 3。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="erci-hanshu:q3" data-answer="2">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">抛物线 y = x² − 4x + 5 的对称轴是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>x = −2</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>x = 4</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>x = 2</span></button></div>
     <div class="feedback" role="status" data-explain="配方得 y = (x − 2)² + 1，对称轴是 x = 2；也可用公式 x = −b/(2a) = 4/2 = 2。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="erci-hanshu:q4" data-answer="1">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">用 20 米篱笆靠墙围矩形，面积的最大值是？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>40 m²</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>50 m²</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>100 m²</span></button></div>
     <div class="feedback" role="status" data-explain="设宽为 x，S = x(20 − 2x) = −2(x − 5)² + 50，x = 5 时取最大值 50 m²，此时长 10 米、宽 5 米。"></div>
@@ -239,6 +240,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

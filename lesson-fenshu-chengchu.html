@@ -7,7 +7,7 @@
 <meta name="description" content="一张纸先取三分之一，再取这三分之一的一半，一共是多少？折一折就发现答案正好是六分之一——求一个数的几分之几，用乘法。这节课先讲分数乘整数、分数乘分数，再讲倒数，把除法变成乘法，最后用「四分之三米用去三分之二」这类应用题收尾。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=8a6c851d">
+<link rel="stylesheet" href="assets/css/site.css?v=2e77b688">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-lesson-id="fenshu-chengchu">
   <div class="wrap">
     <nav class="crumbs" aria-label="面包屑">
       <a href="index.html">首页</a><span class="sep">/</span>
@@ -44,6 +44,7 @@
           <span class="chip">五年级</span>
           <span class="chip">挑战</span>
         </div>
+        <div data-lesson-progress class="lesson-progress"></div>
         <h1>分数乘除法</h1>
         <p class="subtitle">求几分之几用乘法，除以一个数乘倒数</p>
         <p class="brief">一张纸先取三分之一，再取这三分之一的一半，一共是多少？折一折就发现答案正好是六分之一——求一个数的几分之几，用乘法。这节课先讲分数乘整数、分数乘分数，再讲倒数，把除法变成乘法，最后用「四分之三米用去三分之二」这类应用题收尾。</p>
@@ -117,7 +118,7 @@
         <section class="block" id="drill">
           <div class="block-head"><span class="num">05</span><h2>动笔写一写</h2><span class="hint">自己写出来</span></div>
           
-<section class="drill" data-drill data-answer="除以一个数，乘倒数" data-explain="分数乘整数：分子乘整数、分母不变。分数乘分数：分子乘分子、分母乘分母，能先约分就约分。求一个数的几分之几用乘法。分子分母交换位置得到倒数；除以一个分数等于乘它的倒数，只把除数变倒数。最后结果一律约成最简分数。">
+<section class="drill" data-drill data-qid="fenshu-chengchu:drill" data-answer="除以一个数，乘倒数" data-explain="分数乘整数：分子乘整数、分母不变。分数乘分数：分子乘分子、分母乘分母，能先约分就约分。求一个数的几分之几用乘法。分子分母交换位置得到倒数；除以一个分数等于乘它的倒数，只把除数变倒数。最后结果一律约成最简分数。">
   <div class="drill-head"><span class="drill-tag">动笔写一写</span><p class="drill-prompt">合上书，说一说《分数乘除法》这一课最核心的一句话：</p></div>
   <div class="drill-row">
     <input class="drill-input" type="text" autocomplete="off" placeholder="在这里输入答案，回车提交" aria-label="填写答案">
@@ -146,22 +147,22 @@
     <div class="quiz-bar"><span data-bar></span></div>
     <span class="quiz-score" data-score>得分 0</span>
   </div>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="fenshu-chengchu:q1" data-answer="2">
     <div class="q-head"><span class="q-index">01</span><p class="q-prompt">三分之二乘四分之三等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>六分之五</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>十二分之五</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>二分之一</span></button></div>
     <div class="feedback" role="status" data-explain="分子 2 × 3 = 6，分母 3 × 4 = 12，得十二分之六，约成二分之一。"></div>
   </article>
-  <article class="q" data-answer="0">
+  <article class="q" data-qid="fenshu-chengchu:q2" data-answer="0">
     <div class="q-head"><span class="q-index">02</span><p class="q-prompt">二分之一除以三分之一等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>二分之三</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>六分之一</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>三分之二</span></button></div>
     <div class="feedback" role="status" data-explain="除以三分之一等于乘 3，二分之一乘 3 等于二分之三。"></div>
   </article>
-  <article class="q" data-answer="1">
+  <article class="q" data-qid="fenshu-chengchu:q3" data-answer="1">
     <div class="q-head"><span class="q-index">03</span><p class="q-prompt">五分之二乘 3 等于多少？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>五分之二</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>一又五分之一</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>十五分之六</span></button></div>
     <div class="feedback" role="status" data-explain="分子 2 × 3 = 6，得五分之六，化成带分数是一又五分之一。"></div>
   </article>
-  <article class="q" data-answer="2">
+  <article class="q" data-qid="fenshu-chengchu:q4" data-answer="2">
     <div class="q-head"><span class="q-index">04</span><p class="q-prompt">一根绳子长四分之三米，用去三分之二，用去多少米？</p></div>
     <div class="options"><button class="option" type="button" data-i="0"><span class="key">A</span><span>六分之一米</span></button><button class="option" type="button" data-i="1"><span class="key">B</span><span>八分之三米</span></button><button class="option" type="button" data-i="2"><span class="key">C</span><span>二分之一米</span></button></div>
     <div class="feedback" role="status" data-explain="求四分之三米的三分之二，用乘法：四分之三乘三分之二等于十二分之六，约成二分之一米。"></div>
@@ -231,6 +232,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8a6c851d"></script>
+<script src="assets/js/progress.js?v=2e77b688"></script>
+<script src="assets/js/site.js?v=2e77b688"></script>
 </body>
 </html>

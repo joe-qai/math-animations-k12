@@ -1,3 +1,13 @@
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 4569f2df-6b09-4cf4-96bd-da79195cda00:9af8a219-df0a-4ecc-91d2-29936a79022e
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 4569f2df-6b09-4cf4-96bd-da79195cda00:9af8a219-df0a-4ecc-91d2-29936a79022e
+  ReservedCode2: ""
+---
 # 数益坊 · 知识点依据与来源对照表
 
 > 本站所有知识点的选取与编排均有官方依据，**不凭个人臆测、不空穴来风**。
