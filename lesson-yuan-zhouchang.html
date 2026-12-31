@@ -7,7 +7,7 @@
 <meta name="description" content="自行车轮子转一圈能走多远？先得量出车轮的周长。这节课先用绕绳法和滚动法把圆周「拉直」量一量，再比较几个大小不同的圆，发现周长总是直径的 3 倍多一点，从而引出圆周率 π 和公式 C = πd、C = 2πr，最后用车轮滚动求路程收尾。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>2:02</b></span><span>建议学习 <b>11 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/yuan-zhouchang.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/yuan-zhouchang.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 2 节用绳子绕圆一圈再拉直，直观看到「一圈的长度」；第 3 节把直径 2、4、6 的三个圆和「周长 ÷ 直径」表格并排放，比值都是 3.14。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -75,7 +84,7 @@
         </section>
         <section class="block" id="knowledge">
           <div class="block-head"><span class="num">02</span><h2>知识精讲</h2><span class="hint">概念 · 公式 · 例题</span></div>
-          
+          <div class="today-goal"><b>今天要弄明白：</b>理解周长的意义：围成圆那一圈的长度</div>
 <article class="know">
   <div class="know-head"><span class="kind concept">概念</span><h3>周长怎么量</h3></div>
   <p>围成圆那一圈的长度，就是圆的周长。</p><p>绕绳法：用绳子贴着圆边绕一圈，再拉直了量。滚动法：在圆上做个记号，从记号处滚一周，量出滚了多远。两个办法都能量出周长。</p>
@@ -182,6 +191,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -219,7 +236,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

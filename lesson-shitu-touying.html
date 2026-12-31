@@ -7,7 +7,7 @@
 <meta name="description" content="太阳下的影子、台灯的手影、工人手里的三张图纸，说的其实是同一件事：光被挡住留下投影，从三个方向看物体得到三视图。这一节先分清平行投影、中心投影与正投影，再讲主视图、左视图、俯视图的方向与摆放位置，记住「长对正、高平齐、宽相等」，接着把圆柱、圆锥、球、正方体、三棱柱的三视图排成一张表，练习由三视图还原几何体，最后用俯视图标数字的例题算一遍小正方体的个数。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>3:34</b></span><span>建议学习 <b>12 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/shitu-touying.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/shitu-touying.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 1 节用太阳下的影子、台灯的手影、三张设计图引出投影与三视图；第 2 节左右对照画平行投影与中心投影，突出光线平行与光线交于一点，并给出正投影；第 3 节画主视图、左视图、俯视图的位置，用虚线标出长对正、高平齐、宽相等；第 4 节用一张表列出圆柱、圆锥、球、正方体、三棱柱的三视图；第 5 节由三组三视图反推圆柱、圆锥、正方体；第 6 节在俯视图上标数字，算出小正方体总数是 5，并画出主视图与左视图；第 7 节总结三个易错点。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -190,6 +199,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -227,7 +244,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

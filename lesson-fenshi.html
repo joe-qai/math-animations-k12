@@ -7,7 +7,7 @@
 <meta name="description" content="二分之一、四分之三，分子分母都是具体的数；把分母换成一个字母，比如 x 分之二，就成了分式。分式的麻烦全在分母上：分母不能等于零，所以要先算「什么时候有意义」；分子为零时整个分式未必为零，还要回头看分母。这节课从定义讲到四则运算——约分、通分、乘除、加减，最后落在一条铁律上：约分只能约因式，不能约项。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>3:51</b></span><span>建议学习 <b>14 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/fenshi.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/fenshi.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 1 节用 1/2、3/4 两个分数过渡到 2/x 与 (x+1)/(x−1)，点明分母必须含字母，并说明 x/2 是整式；第 2 节让分母等于零解出不能取的值，再讲「值为零」要分子为零且分母不为零；第 3 节用 a/b 同乘 c 变成 ac/bc 演示基本性质，配一条反向的约分箭头；第 4 节把 6a²b/9ab² 约成 2a/3b，用叉号指出「不能约项」；第 5 节并排写出乘除两条法则；第 6 节对比同分母与异分母的加减，讲最简公分母怎么找；第 7 节化简 (x²−1)/(x²+2x+1) 并列出三个易错点。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -190,6 +199,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -227,7 +244,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

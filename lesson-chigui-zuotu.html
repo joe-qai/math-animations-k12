@@ -7,7 +7,7 @@
 <meta name="description" content="木匠在木板上画直角、装修师傅在墙上找水平线、剪纸时把角对折得一样大，这些活儿都只用两样工具：没有刻度的直尺和圆规。这一节先讲清规矩——直尺只能连两点画直线，圆规只能画弧、截取，每一步都要留下痕迹；再逐个攻破五种基本作图：作线段等于已知线段、作一个角等于已知角、作角平分线、作线段的垂直平分线、过一点作垂线；最后把它们组合起来，作全等三角形、三角形的外接圆与内切圆。作图题的关键不只是画对，还要说清理由。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>3:01</b></span><span>建议学习 <b>12 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/chigui-zuotu.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/chigui-zuotu.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 1 节用木匠画直角、墙上找水平、剪纸对折三个场景说明只用直尺和圆规也能画准确；第 2 节讲清规矩：直尺只能连线不能量长度，圆规只能画弧和截取，作图痕迹不能擦，最后要写结论；第 3 节演示作线段等于已知线段、作一个角等于已知角；第 4 节分三步作角平分线，并用三边相等说明两角相等；第 5 节作线段垂直平分线，指出线上的点到两端距离相等；第 6 节组合出全等三角形、外接圆与内切圆；第 7 节总结四个易错点。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -186,6 +195,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -223,7 +240,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

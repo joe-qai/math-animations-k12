@@ -7,7 +7,7 @@
 <meta name="description" content="一班收集了 36 个矿泉水瓶，二班收集了 27 个，一共多少个？把两个数上下对齐，个位对个位、十位对十位，先算个位：6 + 7 = 13，满了十就把 10 根捆成一捆送到十位，个位只剩 3；十位算 3 + 2 + 1 = 6。反过来 63 − 27，个位 3 不够减 7，就向十位借一个十，13 − 7 = 6，十位剩下 5，5 − 2 = 3。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>1:12</b></span><span>建议学习 <b>8 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/bai-yinei-jiajian.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/bai-yinei-jiajian.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                <button type="button" class="vt-btn" data-sub-toggle>字幕</button>
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              <div class="video-subtitle" data-video-subtitle hidden></div>
             </div>
             <div class="video-note">手绘动画讲解，6 个章节、约 1 分 12 秒：先估算，再用小棒把「满十捆一捆」演一遍，落到竖式上走完进位加法与退位减法，配加减互逆验算。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -75,7 +84,7 @@
         </section>
         <section class="block" id="knowledge">
           <div class="block-head"><span class="num">02</span><h2>知识精讲</h2><span class="hint">概念 · 公式 · 例题</span></div>
-          
+          <div class="today-goal"><b>今天要弄明白：</b>知道竖式要把相同数位对齐：个位对个位，十位对十位</div>
 <article class="know">
   <div class="know-head"><span class="kind concept">概念</span><h3>竖式为什么要数位对齐</h3></div>
   <p>36 里的 3 表示 3 个十，6 表示 6 个一；27 里的 2 表示 2 个十，7 表示 7 个一。</p><p>加法只能把同类的东西合在一起：几个一和几个一相加，几个十和几个十相加。所以写竖式时，个位要对齐个位，十位要对齐十位。</p><p>对齐之后，从个位开始算，一位一位往前推，这样才不会把「十」当成「一」。</p>
@@ -182,6 +191,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -219,7 +236,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

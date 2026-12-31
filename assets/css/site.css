@@ -1677,3 +1677,47 @@ p { margin: 0; }
 .review-card .options { display: grid; gap: 8px; }
 .review-card .option { font-size: 15px; }
 .review-empty { margin-top: 22px; padding: 32px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+
+/* 低龄友好：播放器内嵌倍速/字幕/随堂出题（不占额外纵向空间） */
+.video-wrap { position: relative; }
+.video-tools { position:absolute; top:10px; right:10px; display:flex; align-items:center; gap:6px; z-index:3; opacity:.92; }
+.vt-speed { display:flex; background:rgba(22,58,53,.88); border:1px solid rgba(244,239,226,.28); border-radius:8px; overflow:hidden; }
+.vt-speed button, .vt-btn { border:0; background:transparent; color:var(--chalk-white); font:600 12px/1 var(--font-sans); padding:7px 9px; cursor:pointer; }
+.vt-speed button + button { border-left:1px solid rgba(244,239,226,.2); }
+.vt-speed button.on, .vt-btn.on { background:var(--chalk); color:var(--board); }
+.vt-btn { background:rgba(22,58,53,.88); border:1px solid rgba(244,239,226,.28); border-radius:8px; padding:7px 10px; }
+.vt-speed button:hover, .vt-btn:hover { background:var(--board-3); color:var(--chalk-white); }
+.vt-speed button.on:hover, .vt-btn.on:hover { background:var(--chalk); color:var(--board); }
+.video-subtitle { position:absolute; left:5%; right:5%; bottom:14%; z-index:3; text-align:center; pointer-events:none; background:rgba(16,24,22,.78); color:#fff; padding:8px 14px; border-radius:8px; font-size:clamp(14px,2vw,20px); line-height:1.5; }
+.today-goal { margin:0 0 18px; padding:10px 14px; border-left:3px solid var(--chalk); background:var(--paper-2); border-radius:0 8px 8px 0; font-size:14px; color:var(--ink); }
+.classroom-btn { margin-top:14px; font-size:13px; }
+/* 课堂模式：隐藏装饰、放大字号 */
+body.classroom .site-header, body.classroom .site-footer, body.classroom .lesson-aside, body.classroom .crumbs, body.classroom .pager, body.classroom .game-entry, body.classroom .progress-panel, body.classroom .today-goal { display:none !important; }
+body.classroom .lesson-hero { padding:24px 0 14px; }
+body.classroom .lesson-hero h1 { font-size:38px; }
+body.classroom .lesson-main { max-width:100%; }
+body.classroom .block { padding:24px 0; }
+body.classroom .q-prompt, body.classroom .know-body p { font-size:18px; }
+body.classroom .option { font-size:17px; padding:14px 18px; }
+/* 随堂出题全屏浮层 */
+.classroom-quiz-overlay { position:fixed; inset:0; z-index:99; background:rgba(16,34,30,.88); display:flex; align-items:center; justify-content:center; padding:20px; }
+.classroom-quiz-overlay[hidden] { display:none; }
+.cq-card { width:min(780px,100%); background:var(--card); border:2px solid var(--chalk); border-radius:14px; padding:26px 30px; box-shadow:0 24px 60px rgba(0,0,0,.4); }
+.cq-top { display:flex; align-items:center; gap:12px; }
+.cq-tag { font-size:13px; font-weight:700; color:var(--chalk); background:var(--board); padding:4px 12px; border-radius:99px; }
+.cq-timer { margin-left:auto; font:600 14px/1 var(--font-mono); color:var(--amber-ink); }
+.cq-close { border:0; background:transparent; font-size:24px; cursor:pointer; color:var(--muted); line-height:1; }
+.cq-prompt { font-size:clamp(18px,2.4vw,24px); font-weight:700; color:var(--ink); margin:20px 0 18px; line-height:1.5; }
+.cq-options { display:grid; gap:12px; }
+.cq-option { display:flex; align-items:center; gap:14px; text-align:left; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:16px 18px; font-size:18px; color:var(--ink); cursor:pointer; }
+.cq-option:hover:not(:disabled) { border-color:var(--board-3); background:var(--paper-2); }
+.cq-option .key { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:6px; background:var(--board); color:var(--chalk); font-weight:700; flex:none; }
+.cq-option:disabled { cursor:default; }
+.cq-feedback { min-height:24px; margin-top:16px; font-size:15px; line-height:1.6; }
+.cq-feedback.ok { color:var(--green-ink); }
+.cq-feedback.no { color:var(--red-ink); }
+@media (max-width: 640px) {
+  .video-tools { top:6px; right:6px; gap:4px; }
+  .vt-speed button, .vt-btn { padding:5px 7px; font-size:11px; }
+  body.classroom .lesson-hero h1 { font-size:28px; }
+}

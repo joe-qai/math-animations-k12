@@ -7,7 +7,7 @@
 <meta name="description" content="正方形边长不知道多长，就叫它 a，周长 4a、面积 a²；小明 n 岁，妈妈就是 n+26 岁。字母能表示任何数，还能把运算定律和公式写得很短。这节课把书写规矩和代入求值一次讲清。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>2:02</b></span><span>建议学习 <b>10 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/zimu-biaoshi.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/zimu-biaoshi.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 3 节把四个书写规矩排成一行：a×b 写成 ab，3×a 写成 3a，1×a 直接写 a，a×a 写成 a²。第 5 节把最常见的三个错写在红叉下面：a²=2a、a+a=a²、3a=3+a，都是把「乘」和「加」搞混了。</div>
             <a class="game-entry" href="games/balance-detective.html"><span class="ge-icon">⚖️</span><span class="ge-txt"><b>玩一玩 · 天平侦探</b><small>等式像天平，两边同时操作，把 x 单独称出来</small></span><span class="ge-arrow">→</span></a>
@@ -75,7 +84,7 @@
         </section>
         <section class="block" id="knowledge">
           <div class="block-head"><span class="num">02</span><h2>知识精讲</h2><span class="hint">概念 · 公式 · 例题</span></div>
-          
+          <div class="today-goal"><b>今天要弄明白：</b>理解字母可以表示任何数，也能表示数量关系</div>
 <article class="know">
   <div class="know-head"><span class="kind concept">概念</span><h3>字母表示数</h3></div>
   <p>数学里，可以用字母表示一个还不知道的数，也可以表示任意一个数。正方形边长记作 a，周长就是 4a，面积就是 a²。</p><p>字母还能表示两个量之间的关系：小明 n 岁，妈妈比他大 26 岁，妈妈就是 (n + 26) 岁。n 变，妈妈的年龄跟着变，但「大 26 岁」这个关系不变。</p>
@@ -182,6 +191,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -219,7 +236,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

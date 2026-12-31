@@ -7,7 +7,7 @@
 <meta name="description" content="喷泉的水柱、投篮的弧线、拱桥的桥洞，弯出来的都是抛物线。这一节从生活里的三条曲线讲起，给出二次函数 y = ax² + bx + c（a ≠ 0）的定义，再一步步拆开它的图像：先看最简单的 y = ax²，弄清开口方向由 a 的符号决定、宽窄由 |a| 决定；再看 y = a(x − h)² + k 的平移规律「左加右减、上加下减」，顶点就是 (h, k)；然后用配方法把一般式化成顶点式，得到对称轴 x = −b/(2a) 与顶点纵坐标；最后用顶点求最值，解决「篱笆围出最大面积」这类应用题。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>3:09</b></span><span>建议学习 <b>13 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/erci-hanshu.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/erci-hanshu.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 1 节用喷泉水柱、投篮弧线、拱桥桥洞引出二次函数 y = ax² + bx + c（a ≠ 0）；第 2 节画 y = ax² 的抛物线，讲关于 y 轴对称、顶点在原点、a 的符号定开口、|a| 定宽窄；第 3 节给出顶点式 y = a(x − h)² + k，讲左加右减、上加下减，并用 y = (x − 2)² + 3 演示平移；第 4 节用配方法把 y = x² − 4x + 5 化成 (x − 2)² + 1，再推广出对称轴与顶点公式；第 5 节用两条抛物线说明 a &gt; 0 有最小值、a &lt; 0 有最大值；第 6 节用 20 米篱笆靠墙围矩形，算出 x = 5 时面积最大 50 平方米；第 7 节总结四个注意事项。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -190,6 +199,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -227,7 +244,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>

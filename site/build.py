@@ -17,8 +17,11 @@ from pathlib import Path
 
 from lessons import LESSONS
 
+import make_subtitles
+
 ROOT = Path(__file__).resolve().parent.parent
 VIDEO_DIR = ROOT / "assets" / "videos"
+SUBTITLE_IDS = set()
 
 
 def _asset_version() -> str:
@@ -314,6 +317,18 @@ GAME_INFO = {
     "error-doctor": ("🩺", "错因急诊室", "这一课最容易错在哪？去给小粉笔的错题诊断一下"),
 }
 
+def subtitle_ids() -> set[str]:
+    """已导出逐句字幕的课时 ID。"""
+    p = ROOT / "assets" / "js" / "subtitles.js"
+    if not p.exists():
+        return set()
+    txt = p.read_text(encoding="utf-8")
+    i = txt.find("window.MATH_SUBTITLES = ")
+    if i < 0:
+        return set()
+    return set(json.loads(txt[i + len("window.MATH_SUBTITLES = "):].strip().rstrip(";")))
+
+
 def game_link(lesson: dict) -> str:
     """在视频下方放一个轻巧的「玩一玩」入口，把课时与对应小游戏连起来。"""
     gid = GAME_BY_LESSON.get(lesson["id"], "error-doctor")
@@ -367,7 +382,7 @@ def header(prefix: str = "", current: str = "") -> str:
 </header>"""
 
 
-def footer(prefix: str = "") -> str:
+def footer(prefix: str = "", extra_js: str = "") -> str:
     return f"""
 <footer class="site-footer">
   <div class="wrap">
@@ -404,6 +419,7 @@ def footer(prefix: str = "") -> str:
     </div>
   </div>
 </footer>
+{extra_js}
 <script src="{prefix}assets/js/progress.js?v={ASSET_VER}"></script>
 <script src="{prefix}assets/js/site.js?v={ASSET_VER}"></script>
 </body>
@@ -771,6 +787,14 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
                 <source src="{lesson['video']}" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="{lesson['video']}">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                {f'<button type="button" class="vt-btn" data-sub-toggle>字幕</button>' if lesson['id'] in SUBTITLE_IDS else ''}
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              {f'<div class="video-subtitle" data-video-subtitle hidden></div>' if lesson['id'] in SUBTITLE_IDS else ''}
             </div>
             {f'<div class="video-note">{esc(lesson["videoNote"])}</div>' if lesson.get('videoNote') else ''}
             {game_link(lesson)}
@@ -778,7 +802,8 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
         ))
     sections.append((
         "knowledge", "知识精讲", "概念 · 公式 · 例题",
-        knowledge_blocks(lesson) + f"""
+        (f'<div class="today-goal"><b>今天要弄明白：</b>{esc(lesson["goals"][0])}</div>' if lesson["stage"] == "xiaoxue" and lesson.get("goals") else "")
+        + knowledge_blocks(lesson) + f"""
           <div class="summary-card">
             <div class="label">一句话记住</div>
             <p>{esc(lesson['summary'])}</p>
@@ -861,6 +886,7 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
         <div class="lesson-meta">
           {meta_html}
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -889,9 +915,17 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 """
-        + footer()
+        + footer(prefix="", extra_js='<script src="assets/js/subtitles.js?v=' + ASSET_VER + '"></script>\r\n<script src="assets/js/classroom.js?v=' + ASSET_VER + '"></script>')
     )
 
 
@@ -927,6 +961,12 @@ def write_question_bank() -> None:
 
 
 def main() -> None:
+
+    global SUBTITLE_IDS
+
+    make_subtitles.main()
+
+    SUBTITLE_IDS = subtitle_ids()
     write_question_bank()
     for name, content in (
         ("index.html", build_home()),

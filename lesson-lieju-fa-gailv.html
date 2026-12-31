@@ -7,7 +7,7 @@
 <meta name="description" content="抛硬币、掷骰子、摸球，这些结果事先都不能确定，但可能性有大小，这个大小就是概率。求概率最朴素的办法是数：P = 事件包含的结果数 ÷ 所有等可能的结果数。这一节按结果的数量分三种情形讲：结果少时直接列举，比如一枚硬币正反两种；结果多时用列表，比如两枚骰子 6×6 = 36 种，和为 7 的有 6 种；试验分几步完成时用树状图，比如两红一白不放回摸两次，共 6 条路径，两次都摸到红球有 2 条。最后讲放回与不放回的区别、如何判断游戏公平，以及频率和概率不是一回事。">
 <meta name="theme-color" content="#163a35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23163a35'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c14e' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=2a3fa2f8">
+<link rel="stylesheet" href="assets/css/site.css?v=c158256b">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <div class="lesson-meta">
           <span>视频 <b>3:20</b></span><span>建议学习 <b>13 分钟</b></span><span>练习 <b>4 题</b></span>
         </div>
+        <button type="button" class="btn-ghost classroom-btn" data-classroom-toggle>课堂模式</button>
       </div>
       <aside class="keyformula">
         <div class="kf-label">核心公式</div>
@@ -68,6 +69,14 @@
                 <source src="assets/videos/lieju-fa-gailv.mp4" type="video/mp4">
                 你的浏览器不支持视频播放，<a href="assets/videos/lieju-fa-gailv.mp4">点此下载视频</a>。
               </video>
+              <div class="video-tools" data-video-tools>
+                <div class="vt-speed" role="group" aria-label="播放速度">
+                  <button type="button" data-rate="0.75">0.75×</button><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="1.25">1.25×</button>
+                </div>
+                
+                <button type="button" class="vt-btn" data-classroom-quiz>随堂出题</button>
+              </div>
+              
             </div>
             <div class="video-note">第 1 节从抛硬币、掷骰子、摸球引出概率，给出 P = 事件结果数 ÷ 所有等可能结果数；第 2 节直接列举：硬币正反两种，P(正面) = 1/2，骰子六个面里偶数有三个，P(偶数) = 3/6 = 1/2；第 3 节用 6×6 表格算两枚骰子和为 7 的概率，6/36 = 1/6；第 4 节用两红一白不放回摸两次的树状图，共 6 条路径，两红有 2 条，P = 1/3；第 5 节对比放回与不放回；第 6 节讲游戏公平与频率、概率的区别；第 7 节总结四个易错点。</div>
             <a class="game-entry" href="games/error-doctor.html"><span class="ge-icon">🩺</span><span class="ge-txt"><b>玩一玩 · 错因急诊室</b><small>这一课最容易错在哪？去给小粉笔的错题诊断一下</small></span><span class="ge-arrow">→</span></a>
@@ -194,6 +203,14 @@
       </aside>
     </div>
   </div>
+  <div class="classroom-quiz-overlay" data-classroom-overlay hidden role="dialog" aria-modal="true" aria-label="随堂选择题">
+    <div class="cq-card">
+      <div class="cq-top"><span class="cq-tag">随堂练一练</span><span class="cq-timer" data-cq-timer>30 秒</span><button type="button" class="cq-close" data-cq-close aria-label="关闭">×</button></div>
+      <p class="cq-prompt" data-cq-prompt></p>
+      <div class="cq-options" data-cq-options></div>
+      <div class="cq-feedback" data-cq-feedback role="status"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -231,7 +248,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/progress.js?v=2a3fa2f8"></script>
-<script src="assets/js/site.js?v=2a3fa2f8"></script>
+<script src="assets/js/subtitles.js?v=c158256b"></script>
+<script src="assets/js/classroom.js?v=c158256b"></script>
+<script src="assets/js/progress.js?v=c158256b"></script>
+<script src="assets/js/site.js?v=c158256b"></script>
 </body>
 </html>
