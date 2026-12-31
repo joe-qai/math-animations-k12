@@ -432,6 +432,10 @@ def lesson_card(lesson: dict, prefix: str = "", eager: bool = False) -> str:
     seconds = video_seconds(lesson["id"])
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in lesson["tags"][:3])
     img_loading = ' loading="eager" fetchpriority="high"' if eager else ' loading="lazy"'
+    src = lesson.get("source") or {}
+    alt = src.get("textbookAlt", "")
+    # 让人教版检索同时命中「人教版三年级上册」这种省略学段的写法
+    alt_search = alt.replace("小学数学", "").replace("初中数学", "")
     search_text = " ".join(
         [
             lesson["title"],
@@ -441,6 +445,9 @@ def lesson_card(lesson: dict, prefix: str = "", eager: bool = False) -> str:
             " ".join(lesson["tags"]),
             lesson["keyformula"],
             " ".join(k["title"] for k in lesson["knowledge"]),
+            src.get("textbook", ""),
+            alt,
+            alt_search,
         ]
     ).lower()
     poster = VIDEO_DIR / "posters" / f"{lesson['id']}.jpg"
@@ -478,14 +485,16 @@ def source_block(lesson: dict) -> str:
     src = lesson.get("source") or {}
     std = src.get("standard", "")
     book = src.get("textbook", "")
+    alt = src.get("textbookAlt", "")
     if not std and not book:
         return ""
     kind = src.get("kind", "核心")
+    alt_html = f'\n  <p><b>教材对照：</b>{esc(alt)}</p>' if alt else ""
     return f"""
 <div class="source-card">
   <div class="source-head"><span class="source-tag">依据与出处</span><span class="source-kind">{esc(kind)}</span></div>
   <p><b>课标依据：</b>{esc(std)}</p>
-  <p><b>教材依据：</b>{esc(book)}</p>
+  <p><b>教材依据：</b>{esc(book)}</p>{alt_html}
   <p class="source-more"><a href="docs/curriculum-sources.md">查看全部 171 节依据对照表 →</a></p>
 </div>"""
 
@@ -933,7 +942,7 @@ def write_if_changed(path: Path, text: str) -> bool:
     """内容没变就不重写，避免无谓的磁盘 IO。"""
     if path.exists() and path.read_text(encoding="utf-8") == text:
         return False
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
     return True
 
 

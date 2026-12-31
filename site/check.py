@@ -63,14 +63,32 @@ def check_sources() -> None:
     from lessons import LESSONS
     missing = [l["id"] for l in LESSONS
                if not (l.get("source") or {}).get("standard") or not (l.get("source") or {}).get("textbook")]
+    alt_required = [l for l in LESSONS
+                    if l["stage"] in ("xiaoxue", "chuzhong") or l.get("grade") == "初升高衔接"]
+    missing_alt = [l["id"] for l in alt_required if not (l.get("source") or {}).get("textbookAlt")]
     doc = (ROOT / "docs" / "curriculum-sources.md")
     text = doc.read_text(encoding="utf-8") if doc.exists() else ""
     not_in_doc = [l["id"] for l in LESSONS if f"`{l['id']}`" not in text]
-    print(f"[SOURCES] lessons={len(LESSONS)} missing_standard_or_textbook={len(missing)} missing_in_doc={len(not_in_doc)}")
+    alt_not_in_doc = [l["id"] for l in alt_required
+                      if (l.get("source") or {}).get("textbookAlt", "") not in text]
+    print(f"[SOURCES] lessons={len(LESSONS)} missing_standard_or_textbook={len(missing)} "
+          f"missing_textbookAlt={len(missing_alt)} alt_not_in_doc={len(alt_not_in_doc)} missing_in_doc={len(not_in_doc)}")
     for item in missing[:10]:
         print("   missing source:", item)
+    for item in missing_alt[:10]:
+        print("   missing textbookAlt:", item)
+    for item in alt_not_in_doc[:10]:
+        print("   textbookAlt not in doc:", item)
     for item in not_in_doc[:10]:
         print("   missing in doc:", item)
+    if missing:
+        ERRORS.append(f"missing source: {len(missing)}")
+    if missing_alt:
+        ERRORS.append(f"missing textbookAlt: {len(missing_alt)}")
+    if alt_not_in_doc:
+        ERRORS.append(f"textbookAlt not in doc: {len(alt_not_in_doc)}")
+    if not_in_doc:
+        ERRORS.append(f"lessons missing in doc: {len(not_in_doc)}")
 
 
 def check_progress() -> None:
