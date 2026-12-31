@@ -10,7 +10,7 @@ AIGC:
 ---
 # 数益坊 · 当前状态与待办交接
 
-> 更新时间：2026-12-31（第二轮）· 远端 `main` 仍为 `250cb38`；本轮改动在本地工作区，**尚未提交 / 推送**
+> 更新时间：2026-12-31（第二轮收尾）· 本轮改动已提交并推送上线（本地 `3b44294`，远端 `main` `0882f767`，两棵树一致 `73eb0843`）
 
 ## 一、已经完成并上线（截至 `250cb38`，无需重做）
 
@@ -38,11 +38,11 @@ AIGC:
 
 ## 三、剩余 / 说明
 
-1. **提交与推送**：数学站本轮改动未提交；英语站（`assets/app.js`、`skills/english-textbook-flashcards/templates/site/assets/app.js`、`README.md`）与语文站（`index.html`、`game/index.html`、`README.md`）同样为本地未提交改动。本机 `github.com:443` 不可直连，推送需读取 `GITHUB_TOKEN` 走 GitHub API 更新 `refs/heads/main`。
+1. **提交与推送**：数学站本轮 300 个文件（含 26 支新 mp4、198MB）已提交并推送上线，仓库 topics 已设为 `k12-math`、`education`、`math-animation`、`manim`、`static-site`、`html`、`vanilla-js`、`edtech`、`chinese`；英语站（`assets/app.js`、`skills/english-textbook-flashcards/templates/site/assets/app.js`、`README.md`）与语文站（`index.html`、`game/index.html`、`README.md`）仍为本地未提交改动。
 2. **体积**：`assets/videos` 现约 839MB（171 支，`du` 约 870M）；新视频以 CRF 24 压缩，仍在 GitHub Pages 1GB 限制内。
 3. **字幕覆盖**：剩余 117 支旧视频无独立字幕，按约定不再补做。
 4. **可选延展**：高中主依据即人教 A 版，未设 `textbookAlt`（如需要可再补北师大版高中对照）；26 节新视频为纯板书，如需要可再补函数图像 / 立体几何图。
 
 ## 四、推送方式备忘
 
-本机 `github.com:443` git 通道不可直连，需读取环境变量 `GITHUB_TOKEN` 走 GitHub API 提交并更新 `refs/heads/main`；推送后同步本地引用即可。
+本机 `github.com:443` git 通道传输 >100MB 会被重置，需读取环境变量 `GITHUB_TOKEN` 走 GitHub Git Data API（`POST /git/blobs` 逐个上传缺失 blob → `POST /git/trees` → `POST /git/commits` → `PATCH /git/refs/heads/main`）；远端树与本地树 SHA 一致即可确认无遗漏，推送后 `git fetch origin main` 同步本地引用。
