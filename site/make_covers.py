@@ -5,7 +5,8 @@
 信息量更大、也更容易吸引点击。
 
 - 统一裁切 / 缩放到 1280×720（16:9，与卡片封面比例一致）
-- 轻微提亮与增饱和，避免缩到卡片尺寸后显得发灰
+- 不做提亮 / 增饱和 / 对比度调整，保证封面与视频起播帧零色差，
+  统一的外框与暗角由 site.css 在预览层和播放器层共同承担
 
 用法：python site/make_covers.py [lesson_id ...]
 """
@@ -15,7 +16,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "site"))
@@ -44,11 +45,6 @@ def build_cover(lesson: dict) -> bool:
         return False
 
     img = fit_16x9(Image.open(poster).convert("RGB"))
-
-    # 轻微提亮/增饱和，让缩到卡片尺寸后的画面依然清晰有精神
-    img = ImageEnhance.Brightness(img).enhance(1.03)
-    img = ImageEnhance.Color(img).enhance(1.12)
-    img = ImageEnhance.Contrast(img).enhance(1.04)
 
     COVER_DIR.mkdir(parents=True, exist_ok=True)
     out = COVER_DIR / f"{lesson['id']}.jpg"

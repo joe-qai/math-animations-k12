@@ -546,13 +546,28 @@ p { margin: 0; }
     repeating-linear-gradient(90deg, rgba(244, 239, 226, 0.03) 0 1px, transparent 1px 44px);
   overflow: hidden;
 }
-.lesson-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: transform 0.5s ease, opacity 0.3s; }
-.lesson-card:hover .lesson-thumb img { transform: scale(1.04); opacity: 1; }
+.lesson-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.lesson-card:hover .lesson-thumb img { transform: scale(1.04); }
+/* 统一封面视觉框：把蓝版 / 绿黑板 / 白板三类成片帧包进同一套暗角与绿边，
+   与播放器暂停态共用同一组参数，消除列表预览与课时页播放前的观感落差 */
+.lesson-thumb::after,
+.video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(12, 30, 28, 0.24) 100%),
+    linear-gradient(180deg, rgba(12, 30, 28, 0.14) 0%, transparent 34%, transparent 66%, rgba(12, 30, 28, 0.36) 100%);
+  box-shadow: inset 0 0 0 1px rgba(22, 58, 53, 0.55), inset 0 0 0 5px rgba(22, 58, 53, 0.10);
+  transition: opacity 0.35s ease;
+}
+.video-wrap::after { opacity: 0; }
+.video-wrap:has(video:paused)::after { opacity: 1; }
 .lesson-thumb .thumb-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(12, 30, 28, 0.25) 0%, transparent 45%, rgba(12, 30, 28, 0.55) 100%);
   pointer-events: none;
 }
 .lesson-thumb .thumb-fallback {
@@ -566,6 +581,7 @@ p { margin: 0; }
 }
 .lesson-thumb .play-badge {
   position: absolute;
+  z-index: 2;
   left: 12px;
   bottom: 12px;
   display: inline-flex;
@@ -593,6 +609,7 @@ p { margin: 0; }
 }
 .lesson-thumb .stage-badge {
   position: absolute;
+  z-index: 2;
   right: 12px;
   top: 12px;
   font-size: 11.5px;
@@ -837,11 +854,11 @@ p { margin: 0; }
 .video-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #0b0e16;
+  background: var(--board);
   border-radius: 4px;
   overflow: hidden;
 }
-.video-wrap video { width: 100%; height: 100%; object-fit: contain; background: #0b0e16; }
+.video-wrap video { width: 100%; height: 100%; object-fit: contain; background: var(--board); }
 
 .video-note {
   margin-top: 12px;
