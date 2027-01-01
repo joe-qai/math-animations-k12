@@ -301,46 +301,6 @@ def mmss(seconds: float) -> str:
     return f"{seconds // 60}:{seconds % 60:02d}"
 
 
-GAME_BY_LESSON = {
-    "gougu-dingli": "grid-mover", "gougu-nidingli": "grid-mover",
-    "pingxing-mianji": "grid-mover", "tixing-mianji": "grid-mover",
-    "sanjiaoxing-mianji": "grid-mover", "changfangxing-mianji": "grid-mover",
-    "yuan-mianji": "grid-mover",
-    "jianyi-fangcheng": "balance-detective", "fangcheng-yingyong": "balance-detective",
-    "yiyuan-yici-fangcheng": "balance-detective", "daishushi-qiuzhi": "balance-detective",
-    "zimu-biaoshi": "balance-detective",
-}
-
-GAME_INFO = {
-    "grid-mover": ("🧱", "格子搬运工", "把这一课的面积图形亲手剪拼、搬一搬，公式就出来了"),
-    "balance-detective": ("⚖️", "天平侦探", "等式像天平，两边同时操作，把 x 单独称出来"),
-    "error-doctor": ("🩺", "错因急诊室", "这一课最容易错在哪？去给小粉笔的错题诊断一下"),
-}
-
-def subtitle_ids() -> set[str]:
-    """已导出逐句字幕的课时 ID。"""
-    p = ROOT / "assets" / "js" / "subtitles.js"
-    if not p.exists():
-        return set()
-    txt = p.read_text(encoding="utf-8")
-    i = txt.find("window.MATH_SUBTITLES = ")
-    if i < 0:
-        return set()
-    return set(json.loads(txt[i + len("window.MATH_SUBTITLES = "):].strip().rstrip(";")))
-
-
-def game_link(lesson: dict) -> str:
-    """在视频下方放一个轻巧的「玩一玩」入口，把课时与对应小游戏连起来。"""
-    gid = GAME_BY_LESSON.get(lesson["id"], "error-doctor")
-    icon, name, desc = GAME_INFO[gid]
-    return (
-        f'<a class="game-entry" href="games/{gid}.html">'
-        f'<span class="ge-icon">{icon}</span>'
-        f'<span class="ge-txt"><b>玩一玩 · {esc(name)}</b><small>{esc(desc)}</small></span>'
-        '<span class="ge-arrow">→</span></a>'
-    )
-
-
 def head(title: str, description: str, prefix: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -806,7 +766,6 @@ def build_lesson(lesson: dict, prev: dict | None, nxt: dict | None) -> str:
               {f'<div class="video-subtitle" data-video-subtitle hidden></div>' if lesson['id'] in SUBTITLE_IDS else ''}
             </div>
             {f'<div class="video-note">{esc(lesson["videoNote"])}</div>' if lesson.get('videoNote') else ''}
-            {game_link(lesson)}
           </div>""",
         ))
     sections.append((
